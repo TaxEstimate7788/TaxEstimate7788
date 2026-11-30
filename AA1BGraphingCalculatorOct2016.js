@@ -6707,16 +6707,35 @@ function BetaFunction(x, y){
  
         var indx = xyposition.indexOf(",");
         var listArray1 = xyposition.split(',');
+
+//alert(listArray1);
  
         if (listArray1[0] == "") { listArray1[0] = "0" };
         if (listArray1[1] == "") { listArray1[1] = "0" };
  
         document.getElementById('LocationOfMouseClickX').value = '('+ listArray1[0] + ' , ' + listArray1[1] + ')';
         //document.getElementById('LocationOfMouseClickY').value = listArray1[1];
+        
+        document.getElementById('textareaShade11BB').value += listArray1[0] + ' , ' + listArray1[1] + ';';
+
+
+        for(i=1;i<=10;i++){
+
+          if(document.getElementById('Shadingx'+i)){
+//alert(listArray1+'kkkkkk');
+          if(document.getElementById('Shadingx'+i).value == ''){
+              document.getElementById('Shadingx'+i).value = listArray1[0];
+              document.getElementById('Shadingy'+i).value = listArray1[1];
+              break;
+          }
+          }
+        }
  
     }       
  
 		
+
+
  		
  
 /*------------------------------------------------------------------------------
@@ -7052,6 +7071,8 @@ function BetaFunction(x, y){
         var valY = (270 - clickY) / dyy + CenterY;
 
         document.getElementById('LocationMouseOverChart').value = "(" + valX + " , " + valY + ")";
+
+
         if (document.getElementById("TraceON").checked == true  && document.getElementById("tracingmethod1").checked == true  ){
             var ttpp = Math.pow(10, parseInt(document.getElementById('TraceTextbox').value));
             for (var i = 1; i <= 20; i++) {
