@@ -1769,7 +1769,7 @@ alert(' InputExpression........' +  InputExpression);
 
 function ClearShadingData(){
     for(var i=1; i<= 9; i++){
-        document.getElementById('ShadingyShadingEquation' + i).value = '';
+        document.getElementById('ShadingEquation' + i).value = '';
     }
 
     for(var i=1; i<= 10; i++){
@@ -1795,7 +1795,7 @@ for(var i=1; i<= 9; i++){
 
    var xt1 = FindValue(document.getElementById('Shadingx'+i).value);
    var xt2 = FindValue(document.getElementById('Shadingx'+(i+1)).value);
-   var equNum = document.getElementById('ShadingyShadingEquation' + i).value;
+   var equNum = document.getElementById('ShadingEquation' + i).value;
  
    GenetateShadingData33(xt1, xt2, equNum);
 
@@ -4375,9 +4375,9 @@ function ShadingExample(num){
     document.getElementById('Shadingx4').value = -1.8611111111111112 ;
     document.getElementById('Shadingy4').value = 3.3333333333333335;
 
-    document.getElementById('ShadingyShadingEquation1').value = 2;
-    document.getElementById('ShadingyShadingEquation2').value = 3;
-    document.getElementById('ShadingyShadingEquation3').value = 1;
+    document.getElementById('ShadingEquation1').value = 2;
+    document.getElementById('ShadingEquation2').value = 3;
+    document.getElementById('ShadingEquation3').value = 1;
   }
 
 
@@ -4390,26 +4390,26 @@ function ShadingExample(num){
 
 
 
-    document.getElementById('Shadingx1').value = -3.2222222222222223;
-    document.getElementById('Shadingy1').value =  2.0555555555555554;
+    document.getElementById('Shadingx1').value = -3.111111111111111 ;
+    document.getElementById('Shadingy1').value =  1.9166666666666667;
 
-    document.getElementById('Shadingx2').value = -1.8333333333333333;
-    document.getElementById('Shadingy2').value =  -4.611111111111111;
+    document.getElementById('Shadingx2').value = -1.7222222222222223 ;
+    document.getElementById('Shadingy2').value =  0.1111111111111111;
 
-    document.getElementById('Shadingx3').value = 0.2222222222222222;
-    document.getElementById('Shadingy3').value =  0.2777777777777778;
+    document.getElementById('Shadingx3').value = 0.3333333333333333 ;
+    document.getElementById('Shadingy3').value =  4.055555555555555;
 
     document.getElementById('Shadingx4').value = -1.1111111111111112;
-    document.getElementById('Shadingy4').value = 4.277777777777778;;
+    document.getElementById('Shadingy4').value =  4.055555555555555;
 
-    document.getElementById('Shadingx5').value = -3.2222222222222223;
-    document.getElementById('Shadingy5').value =  2.0555555555555554;
+    document.getElementById('Shadingx5').value = -3.111111111111111 ;
+    document.getElementById('Shadingy5').value =  1.9166666666666667;
 
 
-    document.getElementById('ShadingyShadingEquation1').value = 4;
-    document.getElementById('ShadingyShadingEquation2').value = 3;
-    document.getElementById('ShadingyShadingEquation3').value = 2;
-    document.getElementById('ShadingyShadingEquation4').value = 1;
+    document.getElementById('ShadingEquation1').value = 4;
+    document.getElementById('ShadingEquation2').value = 3;
+    document.getElementById('ShadingEquation3').value = 2;
+    document.getElementById('ShadingEquation4').value = 1;
 
   }
 
@@ -4438,15 +4438,132 @@ function ShadingExample(num){
     document.getElementById('Shadingy5').value = -4.611111111111111;
 
 
-    document.getElementById('ShadingyShadingEquation1').value = 3;
-    document.getElementById('ShadingyShadingEquation2').value = 4;
-    document.getElementById('ShadingyShadingEquation3').value = 2;
-    document.getElementById('ShadingyShadingEquation4').value = 1;
+    document.getElementById('ShadingEquation1').value = 3;
+    document.getElementById('ShadingEquation2').value = 4;
+    document.getElementById('ShadingEquation3').value = 2;
+    document.getElementById('ShadingEquation4').value = 1;
 
   }
 
 
 
+}
+
+  function handleSelection(selectedValue) {
+    var num = parseInt(selectedValue);
+    ChooseEquation11(num)
+
+    return;
+
+    if (selectedValue === "1") {
+      alert("You picked Option 1!");
+    } else if (selectedValue === "2") {
+      alert("You picked Option 2!");
+    }
+
+
+
+  }
+
+
+
+
+function SelectEquation11(num){
+   //document.getElementById('ShadingEquationsDiv').style.display = 'inline-block';
+   document.getElementById('SelectedEquationBox').value = num;
+   document.getElementById('dropdownBox'+num).style.width = '222px';
+
+//alert('SelectEquation1221(');
+
+
+var text2 = '<option  id= "SelectShadingEquation0" value="0"  style="color:black; font-weight:bold; width:150px; height:30px;font-size:18px" >Select Equation</option>'
+   + '<option  id= "SelectShadingEquation1" value="1"  style="color:blue; font-weight:bold; width:150px; height:30px;font-size:24px">Equation 1</option>'
+   + '<option  id= "SelectShadingEquation2" value="2"  style="color:red; font-weight:bold; width:150px; height:30px;font-size:24px">Equation 2</option>'
+   + '<option  id= "SelectShadingEquation3" value="3"  style="color:green; font-weight:bold; width:150px; height:30px;font-size:24px">Equation 3</option>'
+   + '<option  id= "SelectShadingEquation4" value="4"  style="color:orange; font-weight:bold; width:150px; height:30px;font-size:24px">Equation 4</option>'
+   + '<option  id= "SelectShadingEquation5" value="5"  style="color:lime; font-weight:bold; width:150px; height:30px;font-size:24px">Equation 5</option>' 
+   + '<option  id= "SelectShadingEquation6" value="6"  style="color:cyan; font-weight:bold; width:150px; height:30px;font-size:24px " >Equation 6</option>'
+   + '<option  id= "SelectShadingEquation7" value="7"  style="color:magenta; font-weight:bold; width:150px; height:30px;font-size:24px" >Equation 7</option>'
+   + '<option  id= "SelectShadingEquation8" value="8"  style="color:silver; font-weight:bold; width:150px; height:30px;font-size:24px ">Equation 8</option>'
+   + '<option  id= "SelectShadingEquation9" value="9"  style="color:gray; font-weight:bold; width:150px; height:30px;font-size:24px " >Equation 9</option>';
+
+document.getElementById('dropdownBox1').innerHTML = '';
+document.getElementById('dropdownBox2').innerHTML = '';
+document.getElementById('dropdownBox3').innerHTML = '';
+document.getElementById('dropdownBox4').innerHTML = '';
+document.getElementById('dropdownBox5').innerHTML = '';
+document.getElementById('dropdownBox6').innerHTML = '';
+document.getElementById('dropdownBox7').innerHTML = '';
+document.getElementById('dropdownBox8').innerHTML = '';
+document.getElementById('dropdownBox9').innerHTML = '';
+
+
+for(var i=1; i<=9; i++){
+   document.getElementById('dropdownBox'+i).innerHTML = '';
+   document.getElementById('dropdownBox'+i).style.width = '5px';
+} 	 
+
+
+document.getElementById('dropdownBox'+num).innerHTML = text2;
+document.getElementById('dropdownBox'+num).style.width = '200px';
+
+
+
+
+return;
+
+
+//const el1 = document.getElementById('ShadingEquationsDiv');
+//const el2 = document.getElementById('SelectEquation'+num); // Your selected element
+
+// Place el1 immediately AFTER el2;
+el2.after(el1);
+
+// Or place el1 immediately BEFORE el2;
+//el2.before(el1);
+
+//var parentDiv = document.getElementById('DataForShadingDivMain551');
+//var childEl = document.getElementById('ShadingEquationsDiv');
+
+//var parentRect = parentDiv.getBoundingClientRect();
+//var childRect = childEl.getBoundingClientRect();
+//var relativeTop = childRect.top - parentRect.top +100;
+
+
+
+//document.getElementById(el2).style.top = relativeTop + 'px';
+
+return;
+
+//var topPosition = el2.getBoundingClientRect().top + 100;
+
+   //var element = document.getElementById('SelectEquation1');
+   //var topPosition = element.getBoundingClientRect().top;
+   //var leftPosition = element.getBoundingClientRect().left;
+
+
+//
+
+// Distance from the top border edge of parentDiv to the top border edge of childEl
+var relativeLeft = childRect.left - parentRect.left + 170;
+
+alert(relativeTop);
+
+
+   //document.getElementById('ShadingEquationsDiv').style.top = relativeTop + 'px';
+   //document.getElementById('ShadingEquationsDiv').style.left = relativeLeft + 'px';
+
+}
+
+function ChooseEquation11(num){
+
+//if(num == 10){
+//   document.getElementById('ShadingEquationsDiv').style.display = 'none';
+//   return;
+//}
+
+   var BoxNum = parseInt(document.getElementById('SelectedEquationBox').value);
+   document.getElementById('ShadingEquation' + BoxNum).value = num; 
 }
 
 </script>
@@ -4467,7 +4584,7 @@ function ShadingExample(num){
 
 <div id="DataForShadingDivMain00" contenteditable="true"  spellcheck="false"  style="padding:10px; width:1000px; height:1000px; position: absolute; top: 10px; left: 2050px; border: 2px solid black;; font-size:22px; text-align:left; display:inline-block; background-color:white; overflow:scroll "  >
 
-<input id=""  type="button"  value="Move Left" style=" background-color: none; height:40px;width:150px;font-size:24px"  onclick="document.getElementById('DataForShadingDivMain00').style.left = '1250px'"/>
+<input id=""  type="button"  value="Move Left" style=" background-color: none; height:40px;width:150px;font-size:24px"  onclick="document.getElementById('DataForShadingDivMain00').style.left = '1000px'"/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 <input id=""  type="button"  value="Move Right" style=" background-color: none; height:40px;width:150px;font-size:24px" onclick="document.getElementById('DataForShadingDivMain00').style.left = '2050px'"/>
@@ -4488,10 +4605,12 @@ function ShadingExample(num){
 <input  onclick="ClearShadingData()"  id=""  type="button"  value="Clear Data" style=" background-color: greenyellow; height:40px;width:150px;font-size: 24px" />
 
 
+
 <br>
 
+<br>
+<div id="DataForShadingDivMain551" contenteditable="true" spellcheck="false" style="padding:10px; width:900px; height:700px; top: 10px; left: 2050px; border: 2px solid black;; font-size:22px; text-align:left; display:inline-block; background-color:white; overflow: scroll">
 
-<div id="DataForShadingDivMain551" contenteditable="true"  spellcheck="false"  style="padding:10px; width:900px; height:700px; top: 10px; left: 2050px; border: 2px solid black;; font-size:22px; text-align:left; display:inline-block; background-color:white; overflow: scroll"  >
 
    <span style="font-size:20px; color:black">Point 1:</span>
        x1 = <input id="Shadingx1" type="text" value='' style="width:100px; height:30px; font-size:18px; background-color:beige; "  onclick=""/>
@@ -4501,9 +4620,20 @@ function ShadingExample(num){
 
 <br><br>
 
-   <span style="font-size:20px; color:maroon;margin-left:200px">From Point 1 to Point 2:</span>
+
+
+
+   <span style="font-size:20px; color:maroon;margin-left:100px">From Point 1 to Point 2:</span>
    <span style="font-size:20px; color:maroon">Use Equation </span>
-   <input id="ShadingyShadingEquation1" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+   <input id="ShadingEquation1" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+
+    <button  id= "SelectEquation1" style="color:black; width:180px; height:30px;font-size:20px" onclick = "SelectEquation11(1)">Select Equation</button>
+<select id="dropdownBox1" style="font-weight: 300; width: 5px; height: 30px; font-size: 16px;background-color: white;"  onchange="handleSelection(this.value)">
+
+<select>    
+
+
+
 <br><br>
 
    <span style="font-size:20px; color:black">Point 2:</span>
@@ -4512,11 +4642,19 @@ function ShadingExample(num){
        y2 = <input id="Shadingy2" type="text" value='' style="width:100px; height:30px; font-size:18px; background-color:beige; " onclick=""/>
        &nbsp;&nbsp;
 
+
 <br><br>
 
-   <span style="font-size:20px; color:maroon;margin-left:200px">From Point 2 to Point 3:</span>
+   <span style="font-size:20px; color:maroon;margin-left:100px">From Point 2 to Point 3:</span>
    <span style="font-size:20px; color:maroon">Use Equation </span>
-   <input id="ShadingyShadingEquation2" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+   <input id="ShadingEquation2" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+    <button  id= "SelectEquation2" style="color:black; width:180px; height:30px;font-size:20px" onclick = "SelectEquation11(2)">Select Equation</button>
+
+<select id="dropdownBox2" style="font-weight: 300; width: 5px; height: 30px; font-size: 16px;background-color: white;"  onchange="handleSelection(this.value)">
+   <option id= "" style="color:gray; font-weight:bold; width:150px; height:30px;font-size:24px " onclick="">Select Equation</option>
+
+<select>    
+
 <br><br>
 
 
@@ -4527,10 +4665,19 @@ function ShadingExample(num){
        y3 = <input id="Shadingy3" type="text" value='' style="width:100px; height:30px; font-size:18px; background-color:beige; " onclick=""/>
        &nbsp;&nbsp;
 
+
+
 <br><br>
-   <span style="font-size:20px; color:maroon;margin-left:200px">From Point 3 to Point 4:</span>
+   <span style="font-size:20px; color:maroon;margin-left:100px">From Point 3 to Point 4:</span>
    <span style="font-size:20px; color:maroon">Use Equation </span>
-   <input id="ShadingyShadingEquation3" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+   <input id="ShadingEquation3" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+
+    <button  id= "SelectEquation3" style="color:black; width:180px; height:30px;font-size:20px" onclick = "SelectEquation11(3)">Select Equation</button>
+<select id="dropdownBox3" style="font-weight: 300; width: 5px; height: 30px; font-size: 16px;background-color: white;"  onchange="handleSelection(this.value)">
+   <option id= "" style="color:gray; font-weight:bold; width:150px; height:30px;font-size:24px " onclick="">Select Equation</option>
+
+<select>    
+
 <br><br>
 
 
@@ -4542,9 +4689,16 @@ function ShadingExample(num){
 
 <br><br>
 
-   <span style="font-size:20px; color:maroon;margin-left:200px">From Point 4 to Point 5:</span>
+   <span style="font-size:20px; color:maroon;margin-left:100px">From Point 4 to Point 5:</span>
    <span style="font-size:20px; color:maroon">Use Equation </span>
-   <input id="ShadingyShadingEquation4" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+   <input id="ShadingEquation4" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+
+    <button  id= "SelectEquation4" style="color:black; width:180px; height:30px;font-size:20px" onclick = "SelectEquation11(4)">Select Equation</button>
+<select id="dropdownBox4" style="font-weight: 300; width: 5px; height: 30px; font-size: 16px;background-color: white;"  onchange="handleSelection(this.value)">
+   <option id= "" style="color:gray; font-weight:bold; width:150px; height:30px;font-size:24px " onclick="">Select Equation</option>
+
+<select>    
+
 <br><br>
 
    <span style="font-size:20px; color:black">Point 5:</span>
@@ -4555,9 +4709,16 @@ function ShadingExample(num){
 
 <br><br>
 
-   <span style="font-size:20px; color:maroon;margin-left:200px">From Point 5 to Point 6:</span>
+   <span style="font-size:20px; color:maroon;margin-left:100px">From Point 5 to Point 6:</span>
    <span style="font-size:20px; color:maroon">Use Equation </span>
-   <input id="ShadingyShadingEquation5" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+   <input id="ShadingEquation5" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+
+    <button  id= "SelectEquation5" style="color:black; width:180px; height:30px;font-size:20px" onclick = "SelectEquation11(5)">Select Equation</button>
+<select id="dropdownBox5" style="font-weight: 300; width: 5px; height: 30px; font-size: 16px;background-color: white;"  onchange="handleSelection(this.value)">
+   <option id= "" style="color:gray; font-weight:bold; width:150px; height:30px;font-size:24px " onclick="">Select Equation</option>
+
+<select>    
+
 <br><br>
 
    <span style="font-size:20px; color:black">Point 6:</span>
@@ -4568,9 +4729,16 @@ function ShadingExample(num){
 
 
 <br><br>
-   <span style="font-size:20px; color:maroon;margin-left:200px">From Point 6 to Point 7:</span>
+   <span style="font-size:20px; color:maroon;margin-left:100px">From Point 6 to Point 7:</span>
    <span style="font-size:20px; color:maroon">Use Equation </span>
-   <input id="ShadingyShadingEquation6" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+   <input id="ShadingEquation6" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+
+    <button  id= "SelectEquation6" style="color:black; width:180px; height:30px;font-size:20px" onclick = "SelectEquation11(6)">Select Equation</button>
+<select id="dropdownBox6" style="font-weight: 300; width: 5px; height: 30px; font-size: 16px;background-color: white;"  onchange="handleSelection(this.value)">
+   <option id= "" style="color:gray; font-weight:bold; width:150px; height:30px;font-size:24px " onclick="">Select Equation</option>
+
+<select>    
+
 <br><br>
 
 
@@ -4583,9 +4751,16 @@ function ShadingExample(num){
 
 <br><br>
 
-   <span style="font-size:20px; color:maroon;margin-left:200px">From Point 7 to Point 8:</span>
+   <span style="font-size:20px; color:maroon;margin-left:100px">From Point 7 to Point 8:</span>
    <span style="font-size:20px; color:maroon">Use Equation </span>
-   <input id="ShadingyShadingEquation7" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+   <input id="ShadingEquation7" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+
+    <button  id= "SelectEquation7" style="color:black; width:180px; height:30px;font-size:20px" onclick = "SelectEquation11(7)">Select Equation</button>
+<select id="dropdownBox7" style="font-weight: 300; width: 5px; height: 30px; font-size: 16px;background-color: white;"  onchange="handleSelection(this.value)">
+   <option id= "" style="color:gray; font-weight:bold; width:150px; height:30px;font-size:24px " onclick="">Select Equation</option>
+
+<select>    
+
 <br><br>
 
    <span style="font-size:20px; color:black">Point 8:</span>
@@ -4596,9 +4771,16 @@ function ShadingExample(num){
 
 <br><br>
 
-   <span style="font-size:20px; color:maroon;margin-left:200px">From Point 8 to Point 9:</span>
+   <span style="font-size:20px; color:maroon;margin-left:100px">From Point 8 to Point 9:</span>
    <span style="font-size:20px; color:maroon">Use Equation </span>
-   <input id="ShadingyShadingEquation8" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+   <input id="ShadingEquation8" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+
+    <button  id= "SelectEquation8" style="color:black; width:180px; height:30px;font-size:20px" onclick = "SelectEquation11(8)">Select Equation</button>
+<select id="dropdownBox8" style="font-weight: 300; width: 5px; height: 30px; font-size: 16px;background-color: white;"  onchange="handleSelection(this.value)">
+   <option id= "" style="color:gray; font-weight:bold; width:150px; height:30px;font-size:24px " onclick="">Select Equation</option>
+
+<select>    
+
 <br><br>
 
    <span style="font-size:20px; color:black">Point 9:</span>
@@ -4608,9 +4790,16 @@ function ShadingExample(num){
        &nbsp;&nbsp;
 
 <br><br>
-   <span style="font-size:20px; color:maroon;margin-left:200px">From Point 9 to Point 10:</span>
+   <span style="font-size:20px; color:maroon;margin-left:100px">From Point 9 to Point 10:</span>
    <span style="font-size:20px; color:maroon">Use Equation </span>
-   <input id="ShadingyShadingEquation9" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+   <input id="ShadingEquation9" type="text" value='' style="width:50px; height:30px; font-size:18px; background-color:beige;" />
+
+    <button  id= "SelectEquation9" style="color:black; width:180px; height:30px;font-size:20px" onclick = "SelectEquation11(9)">Select Equation</button>
+<select id="dropdownBox9" style="font-weight: 300; width: 5px; height: 30px; font-size: 16px;background-color: white;"  onchange="handleSelection(this.value)">
+   <option id= "" style="color:gray; font-weight:bold; width:150px; height:30px;font-size:24px " onclick="">Select Equation</option>
+
+<select>    
+
 <br><br>
 
 
@@ -4620,14 +4809,17 @@ function ShadingExample(num){
        y10 = <input id="Shadingy10" type="text" value='' style="width:100px; height:30px; font-size:18px; background-color:beige; " onclick=""/>
        &nbsp;&nbsp;
 
-<br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br>
 
 
-
+Selected Equation Box: <input id="SelectedEquationBox" type="text" value='' style="width:30px; height:30px; font-size:18px; background-color:beige; " onclick=""/>
+<br>
 
 
 
 </div>
+
+
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 <div id="DataForShadingDivMain1" contenteditable="true"  spellcheck="false"  style="padding:10px; width:650px; height:350px; top: 10px; left: 2050px; border: 2px solid black;; font-size:22px; text-align:left; display:inline-block; background-color:white; "  >
