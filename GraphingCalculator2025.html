@@ -218,13 +218,83 @@
  		
 </html>		
  		
- 
+<script>
+function showGraphType(num){
+    if(num == 1){
+        document.getElementById('panel1div').scrollIntoView();
+        document.getElementById('CartesianGraphsMarker').scrollIntoView();
+        document.getElementById('tabletype1').scrollIntoView();
+
+    }
+
+    if(num == 2){
+        document.getElementById('plotpoints').scrollIntoView();
+        document.getElementById('CartesianGraphsMarker').scrollIntoView();
+        document.getElementById('tabletype2').scrollIntoView();
+    }
+
+    if(num == 3){
+        document.getElementById('GraphingPolarEquations').scrollIntoView();
+        document.getElementById('CartesianGraphsMarker').scrollIntoView();
+        document.getElementById('tabletype3').scrollIntoView();
+
+    }
+
+    if(num == 4){
+        document.getElementById('plotpoints').style.display = 'inline-block';
+        document.getElementById('plotpoints').scrollIntoView();
+        document.getElementById('CartesianGraphsMarker').scrollIntoView();
+    }
+
+    if(num == 5){
+        document.getElementById('PlottingPointspolar').style.display = 'inline-block';
+        document.getElementById('PlottingPointspolar').scrollIntoView();
+        document.getElementById('CartesianGraphsMarker').scrollIntoView();
+    }
+
+    if(num == 6){
+        document.getElementById('drawvector').style.display = 'inline-block';
+        document.getElementById('drawvector').scrollIntoView();
+        document.getElementById('CartesianGraphsMarker').scrollIntoView();
+    }
+
+
+}
+
+
+</script>
 
 	
 
 
-<form id = "RightSideForm" style=" position: absolute;left: 590px;top: 5px; width: 800px; background-color: white;">
+    <br><br> 
 
+
+
+<form id = "RightSideForm" style=" position: absolute;left: 590px;top: 5px; width: 800px; background-color: white;border-style: solid; border-color: black; padding-left:40px; overflow:scroll">
+<br>
+<div style="left: 610px; top: 10px; width: 700px; height:50px; background-color: white; ">
+
+<input id="CartesianGraphsMarker" type="button" value= "Cartesian Graphs"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showGraphType(1)"/>
+
+<input type="button" value= "Parametric Graphs"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showGraphType(2)"/>
+	    
+<input type="button" value= "Polar Graphs"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showGraphType(3)"/>
+
+<input id="" type="button" value= "Cartesian Points"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showGraphType(4)"/>
+
+
+<input type="button" value= "Polar Points"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showGraphType(5)"/>
+
+<br>
+<input type="button" value= "Shading"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="openShading()"/>
+
+<input type="button" value= "Draw Vector"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showGraphType(6)"/>
+
+
+
+</div>
+<br>
 <!--tracing options-->
 <div id="tracingpanel" style="z-index: 98;height: 800px;padding-left:5px;position: absolute;top: 10px;left: 1px;background-color:white;display: none; color: black; font-family: black; font-weight: bold; font-size: 20px; border-style: solid; border-color: green">		
 </div>
@@ -308,7 +378,7 @@
 </div>	
 
 
-<div id="panel1" style="background-color: white;  width: 640px; height: 1000px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid"  >
+<div id="panel1" style="background-color: white;  width: 700px; height: 1000px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid"  >
    <!--Input fields for functions/relations--->     
    <div  id="panel1div" style="width: 580px; height: 500px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	<br><br><br><br><br><br>	
 
@@ -1121,9 +1191,9 @@ x vs y'(x)
 
 
 
-    <span style="font-size: 24px"> Plotting Points (x, y)</span> 
-    <input type="button"  value="Show" onclick="document.getElementById('plotpoints').style.display ='inline-block'" class="btswhite" style="color:green;background-color: #eae6e0; height:30px; left:1000px" />		
-    <input type="button"  value="Hide" onclick="document.getElementById('plotpoints').style.display ='none'" class="btswhite" style="color:green;background-color:  #eae6e0; height:30px; left:1000px" />		
+    <span style="font-size: 24px;display:none"> Plotting Points (x, y)</span> 
+    <input type="button"  value="Show" onclick="document.getElementById('plotpoints').style.display ='inline-block'" class="btswhite" style="color:green;background-color: #eae6e0; height:30px; left:1000px;display:none" />		
+    <input type="button"  value="Hide" onclick="document.getElementById('plotpoints').style.display ='none'" class="btswhite" style="color:green;background-color:  #eae6e0; height:30px; left:1000px;display:none" />		
     
 
     <br/><br/>
@@ -1200,9 +1270,11 @@ x vs y'(x)
 
 
     </fieldset>
-    <span style="font-size: 24px"> Plotting Points in polar coordinates (r, &theta;)</span> 
-    <input type="button"  value="Show" onclick="document.getElementById('PlottingPointspolar').style.display ='inline-block'"  style="color:green;background-color: #eae6e0; height:30px; left:1000px" />		
-    <input type="button"  value="Hide" onclick="document.getElementById('PlottingPointspolar').style.display ='none'"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px" />		
+
+
+    <span style="font-size: 24px ;display:none"> Plotting Points in polar coordinates (r, &theta;)</span> 
+    <input type="button"  value="Show" onclick="document.getElementById('PlottingPointspolar').style.display ='none'"  style="color:green;background-color: #eae6e0; height:30px; left:1000px ;display:none" />		
+    <input type="button"  value="Hide" onclick="document.getElementById('PlottingPointspolar').style.display ='none'"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px ;display:none" />		
     
     <br/><br/>	 
 
@@ -1225,7 +1297,6 @@ x vs y'(x)
 
 
             <br>
-        <marquee behavior="scroll" direction="left"  scrollamount="3"  style="color: black; font-size: large"><span id="scrollcircle" style="color:orange"></span></marquee>
 
         </fieldset> 
            
@@ -1288,9 +1359,9 @@ x vs y'(x)
         </div>         
 
     </fieldset> 
-    <span style="font-size: 24px">Graphing equation of circle</span> 
-    <input type="button"  value="Show" onclick="document.getElementById('Graphingequationcircle').style.display ='inline-block'"   style="color:green;background-color: #eae6e0; height:30px; left:1000px" />		
-    <input type="button"  value="Hide" onclick="document.getElementById('Graphingequationcircle').style.display ='none'"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px" />		
+    <span style="font-size: 24px ;display:none">Graphing equation of circle</span> 
+    <input type="button"  value="Show" onclick="document.getElementById('Graphingequationcircle').style.display ='inline-block'"   style="color:green;background-color: #eae6e0; height:30px; left:1000px ;display:none" />		
+    <input type="button"  value="Hide" onclick="document.getElementById('Graphingequationcircle').style.display ='none'"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px ;display:none" />		
         
     <br/><br/>	
 
@@ -1299,13 +1370,13 @@ x vs y'(x)
     <fieldset id='Graphingellipsehyperbola' style="display:none;width: 552px; height: 360px;" >
 
     </fieldset>
-    <span style="font-size: 24px">Graphing ellipse and hyperbola</span> 
-    <input type="button"  value="Show" onclick="document.getElementById('Graphingellipsehyperbola').style.display ='inline-block'"   style="color:green;background-color: #eae6e0; height:30px; left:1000px" />		
-    <input type="button"  value="Hide" onclick="document.getElementById('Graphingellipsehyperbola').style.display ='none'"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px" />		
+    <span style="font-size: 24px ;display:none">Graphing ellipse and hyperbola</span> 
+    <input type="button"  value="Show" onclick="document.getElementById('Graphingellipsehyperbola').style.display ='inline-block'"   style="color:green;background-color: #eae6e0; height:30px; left:1000px ;display:none" />		
+    <input type="button"  value="Hide" onclick="document.getElementById('Graphingellipsehyperbola').style.display ='none'"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px ;display:none" />		
 
     <br/><br/>
 
-<fieldset id='GraphingParametricEquations' style="display:none;width: 552px; height: 750px;" >
+<fieldset id='GraphingParametricEquations' style="display:inline-block;width: 552px; height: 750px;" >
     <fieldset style="width: 540px; height: 100px; background-color: white; border-style: solid; border-color: black"   >
         <span style="font-size: x-large"  >
         Parametric Equations     
@@ -1356,9 +1427,9 @@ x vs y'(x)
     <img src="doublearrowup.png" alt="blank" title="collapse panel" onclick="document.getElementById('panelparametric').style.height ='20px'"/> &nbsp;  &nbsp;  
     <img src="doublearrowdown.png" alt="blank" title="expand panel"  onclick="document.getElementById('panelparametric').style.height='230px'"/>     		
     -->
-    <span style="font-size: 24px">Graphing Parametric Equations x(t) and y(t)</span> 
-    <input type="button"  value="Show" onclick="document.getElementById('GraphingParametricEquations').style.display ='inline-block'"   style="color:green;background-color: #eae6e0; height:30px; left:1000px" />		
-    <input type="button"  value="Hide" onclick="document.getElementById('GraphingParametricEquations').style.display ='none'"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px" />	
+    <span style="font-size: 24px ; display:none">Graphing Parametric Equations x(t) and y(t)</span> 
+    <input type="button"  value="Show" onclick="document.getElementById('GraphingParametricEquations').style.display ='inline-block'"   style="color:green;background-color: #eae6e0; height:30px; left:1000px ; display:none" />		
+    <input type="button"  value="Hide" onclick="document.getElementById('GraphingParametricEquations').style.display ='none'"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px ; display:none" />	
 
 	
 
@@ -1493,10 +1564,10 @@ x vs y'(x)
     <img src="doublearrowup.png" alt="blank" title="collapse panel" onclick="document.getElementById('panelpolar').style.height ='20px'"/> &nbsp;  &nbsp;  
     <img src="doublearrowdown.png" alt="blank" title="expand panel"  onclick="document.getElementById('panelpolar').style.height='230px'"/>     		
     --->
-    <span style="font-size: 24px">Graphing Polar Equations r(&theta;)</span> 
-    <input type="button"  value="Show" onclick="document.getElementById('GraphingPolarEquations').style.display ='inline-block'"   style="color:green;background-color: #eae6e0; height:30px; left:1000px" />		
-    <input type="button"  value="Hide" onclick="document.getElementById('GraphingPolarEquations').style.display ='none'"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px" />	
-    <input type="button"  value="Shading" onclick="openShading()"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px" />	
+    <span style="font-size: 24px ; display:none">Graphing Polar Equations r(&theta;)</span> 
+    <input type="button"  value="Show" onclick="document.getElementById('GraphingPolarEquations').style.display ='inline-block'"   style="color:green;background-color: #eae6e0; height:30px; left:1000px ; display:none" />		
+    <input type="button"  value="Hide" onclick="document.getElementById('GraphingPolarEquations').style.display ='none'"   style="color:green;background-color:  #eae6e0; height:30px; left:1000px ; display:none" />	
+
 
     <br><br> 
 
@@ -1504,7 +1575,6 @@ x vs y'(x)
 
     <!--Input field for drawing vectors --->  
     <div id="drawvector" style="display: none;width: 550px; height: 300px;" ></div>
-
 
     <span style="font-size: 24px"> Draw Vector</span> 
     <input type="button"  value="Show" onclick="document.getElementById('drawvector').style.display ='inline-block'" class="btswhite" style="color:green;background-color: #eae6e0; height:30px; left:1000px" />		
@@ -1886,17 +1956,20 @@ function GenetateShadingData33(x1, x2, num){
 
 <!--....stat plot   -->
 
-<form id = "RightSideForm22" style=" position: absolute;left: 1335px;top: 5px; width: 700x; background-color: white;overflow-y: hidden">
-   <div id="tablenew" style="top:5px ; left: 1100px; width: 680px; height: 1000px; border-style: solid; border-color: black;overflow-y: hidden"  >
+<form id = "RightSideForm22" style=" position: absolute;left: 1335px;top: 5px; width: 700x; background-color: white;overflow-y: scroll">
+   <div id="tablenew" style="top:5px ; left: 1100px; width: 680px; height: 1000px; border-style: solid; border-color: black;overflow-y: scroll"  >
       <span style="color: black; font-family: black; font-weight: bold; font-size: 22px;"  onmouseout="display2()" onmouseover="display('25b')" >Table of Values</span>  
       &nbsp;&nbsp;&nbsp;&nbsp;
       <input   type="button"  value="Close" onclick="ShowTable(2)" style="background-color: greenyellow; height:30px;font-size: 18px;width:200px; " />
     <br>
+
+
+
       <!--Table of Values for Cartesian Equation-->
 
-      <fieldset id="tabletype1" style="width:650px; height: 920px; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black">		
+      <fieldset id="tabletype1" style="width:650px; height: 950px; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black">		
 
-                  <span style="font-weight: bold;font-size:20px">TABLE SETUP22 <br>
+                  <span style="font-weight: bold;font-size:20px">TABLE SETUP <br>
                       TblStart = <input id="TblStart" type="text" value='1' style="width:50px; height:30px; font-size:18px; background-color:beige; "/>
                       &nbsp;&nbsp;
                       TblEnd = <input id="TblEnd" type="text" value='50' style="width:50px; height:30px; font-size:18px; background-color:beige; "/>
@@ -1986,11 +2059,16 @@ Table <input  id="DataForShadingTableNum"  type="text"  value="1" style=" backgr
 
         </fieldset>         
 
+
+<br><br><br><br><br><br>
+
+
+
+
         <!--Table of Values for Parametric Equations-->
 
-        <fieldset id="tabletype2"  style="display: inline-block;border-color: black; border-style: solid;  width:600px;height: 800px;" >     
+        <fieldset id="tabletype2"  style="display: inline-block;border-color: black; border-style: solid;  width:600px;height: 900px;" >     
             <h2>Table of Values for Parametric Equations</h2>
-            <fieldset onmouseout="display2()" onmouseover="display('24')">
                 Tmin =  
                 <input id="TminParametricEqu"  type="text"  value="0" style="width:50px; font-family: black;font-weight: bold;  font-size: 16px; background-color: beige;"
                       onclick="currentID(); getCursorPosition44(this, event)" />  
@@ -2022,58 +2100,57 @@ Table <input  id="DataForShadingTableNum"  type="text"  value="1" style=" backgr
 
                 <br>
 
-            </fieldset>
 
 
-            <div  style="height: 650px; padding: 1px; width:600px; font-size: 14px; border-style: solid; border-width:1px;  background-color: white; border-color:  gray; overflow: scroll">
 
-                <div  style="height: 530px; padding: 10px; width:15000px; font-size: 14px; border-style: solid; border-width:5px;  background-color: white; border-color:  gray; overflow: no-display">
+            <div  style="height: 750px; padding: 1px; width:600px; font-size: 14px; border-style: solid; border-width:1px;  background-color: white; border-color:  gray; overflow: scroll">
 
+            <br><br>
 
-                    <div  style="height: 540px; padding: 1px; width:580px; font-size: 14px; border-style: solid; border-width:1px;  background-color: white; border-color:  gray; overflow: scroll">
                         <span style="color:blue;font-size: large "> Table of Values for Parametric Equations X(t) and Y(t) (set 1):</span><br><br>
-                        <div id="TableParametricEquationsSet1" style="height: 300px;padding:10px;  width:450px; font-size: 12px; border-style: solid; border-width:5px; background-color: white; border-color: blue; border-style:solid; overflow: scroll">ParametricEquations 1 </div>
+                        <div id="TableParametricEquationsSet1" style="height: 300px;padding:10px;  width:500px; font-size: 18px; border-style: solid; border-width:5px; background-color: white; border-color: blue; border-style:solid; overflow: scroll">ParametricEquations 1 </div>
                         <br><br>
                         <span style="color:red;font-size: large "> Table of Values for Parametric Equations X(t) and Y(t) (set 2):</span><br><br>
-                        <div id="TableParametricEquationsSet2" style="height: 300px;padding:10px;  width:450px; font-size: 12px; border-style: solid; border-width:5px; background-color: white; border-color:red;   border-style:solid; overflow: scroll">ParametricEquations 2 </div>
+                        <div id="TableParametricEquationsSet2" style="height: 300px;padding:10px;  width:500px; font-size: 20px; border-style: solid; border-width:5px; background-color: white; border-color:red;   border-style:solid; overflow: scroll">ParametricEquations 2 </div>
                         <br><br>
                         <span style="color:green;font-size: large "> Table of Values for Parametric Equations X(t) and Y(t) (set 3):</span><br><br>
-                        <div id="TableParametricEquationsSet3" style="height: 300px;padding:10px;  width:450px; font-size: 12px; border-style: solid; border-width:5px; background-color: white; border-color:green; border-style:solid; overflow: scroll">ParametricEquations 3 </div>
+                        <div id="TableParametricEquationsSet3" style="height: 300px;padding:10px;  width:500px; font-size: 20px; border-style: solid; border-width:5px; background-color: white; border-color:green; border-style:solid; overflow: scroll">ParametricEquations 3 </div>
                         <br><br>
                         <span style="color:orange;font-size: large "> Table of Values for Parametric Equations X(t) and Y(t) (set 4):</span><br>
-                        <div id="TableParametricEquationsSet4" style="height: 300px;padding:10px;  width:450px; font-size: 12px; border-style: solid; border-width:5px; background-color: white; border-color:orange; border-style:solid; overflow: scroll">ParametricEquations 4 </div>    
+                        <div id="TableParametricEquationsSet4" style="height: 300px;padding:10px;  width:500px; font-size: 20px; border-style: solid; border-width:5px; background-color: white; border-color:orange; border-style:solid; overflow: scroll">ParametricEquations 4 </div>    
                         <br><br>
                         <span style="color:lime;font-size: large "> Table of Values for Parametric Equations X(t) and Y(t) (set 5):</span><br>
-                        <div id="TableParametricEquationsSet5" style="height: 300px;padding:10px;  width:450px; font-size: 12px; border-style: solid; border-width:5px; background-color: white; border-color:lime; border-style:solid; overflow: scroll">ParametricEquations 5 </div>
+                        <div id="TableParametricEquationsSet5" style="height: 300px;padding:10px;  width:500px; font-size: 20px; border-style: solid; border-width:5px; background-color: white; border-color:lime; border-style:solid; overflow: scroll">ParametricEquations 5 </div>
                         <br><br>
                         <span style="color:cyan;font-size: large "> Table of Values for Parametric Equations X(t) and Y(t) (set 6):</span><br>
-                        <div id="TableParametricEquationsSet6" style="height: 300px;padding:10px;  width:450px; font-size: 12px; border-style: solid; border-width:5px; background-color: white; border-color:cyan; border-style:solid; overflow: scroll">ParametricEquations 6 </div>
+                        <div id="TableParametricEquationsSet6" style="height: 300px;padding:10px;  width:500px; font-size: 20px; border-style: solid; border-width:5px; background-color: white; border-color:cyan; border-style:solid; overflow: scroll">ParametricEquations 6 </div>
                         <br><br>
                         <span style="color:magenta;font-size: large "> Table of Values for Parametric Equations X(t) and Y(t) (set 7):</span><br>
-                        <div id="TableParametricEquationsSet7" style="height: 300px;padding:10px;  width:450px; font-size: 12px; border-style: solid; border-width:5px; background-color: white; border-color:magenta; border-style:solid; overflow: scroll">ParametricEquations 7 </div>
+                        <div id="TableParametricEquationsSet7" style="height: 300px;padding:10px;  width:500px; font-size: 20px; border-style: solid; border-width:5px; background-color: white; border-color:magenta; border-style:solid; overflow: scroll">ParametricEquations 7 </div>
                         <br><br>
                         <span style="color:silver;font-size: large "> Table of Values for Parametric Equations X(t) and Y(t) (set 8):</span><br>
-                        <div id="TableParametricEquationsSet8" style="height: 300px;padding:10px;  width:450px; font-size: 12px; border-style: solid; border-width:5px; background-color: white; border-color:silver; border-style:solid; overflow: scroll">ParametricEquations 8 </div>
+                        <div id="TableParametricEquationsSet8" style="height: 300px;padding:10px;  width:500px; font-size: 20px; border-style: solid; border-width:5px; background-color: white; border-color:silver; border-style:solid; overflow: scroll">ParametricEquations 8 </div>
                         <br><br>
                         <span style="color:gray;font-size: large "> Table of Values for Parametric Equations X(t) and Y(t) (set 9):</span><br>
-                        <div id="TableParametricEquationsSet9" style="height: 300px;padding:10px;  width:450px; font-size: 12px; border-style: solid; border-width:5px; background-color: white; border-color:gray; border-style:solid; overflow: scroll">ParametricEquations 9 </div>
+                        <div id="TableParametricEquationsSet9" style="height: 300px;padding:10px;  width:500px; font-size: 20px; border-style: solid; border-width:5px; background-color: white; border-color:gray; border-style:solid; overflow: scroll">ParametricEquations 9 </div>
                         <br><br>
                         <span style="color:maroon;font-size: large "> Table of Values for Parametric Equations X(t) and Y(t) (set 10):</span><br>
-                        <div id="TableParametricEquationsSet10" style="height: 300px;padding:10px;  width:450px; font-size: 12px; border-style: solid; border-width:5px; background-color: white; border-color:maroon; border-style:solid; overflow: scroll">ParametricEquations 10 </div>
+                        <div id="TableParametricEquationsSet10" style="height: 300px;padding:10px;  width:500px; font-size: 20px; border-style: solid; border-width:5px; background-color: white; border-color:maroon; border-style:solid; overflow: scroll">ParametricEquations 10 </div>
                         <br><br>
                         
-                        </div> 
+
                         
 
-                </div>
             </div>
 
         </fieldset> 
 
+<br><br><br><br><br><br>
+
+
  
-        <fieldset id="tabletype3"  style="display: none;border-color: black; border-style: solid;  width:600px;height: 900px" >    
+        <fieldset id="tabletype3"  style="display: inline-block;border-color: black; border-style: solid;  width:600px;height: 900px" >    
             <h1>Table of Values for Polar Equations</h1>
-            <fieldset onmouseout="display2()" onmouseover="display('24')">
                 &theta;min =  
                 <input id="TableStartPolarEquationTableNew"  type="text"  value="0" style="width:50px; font-family: black;font-weight: bold;  font-size: 16px; background-color: beige;"
                         onclick="currentID(); getCursorPosition44(this, event)" />
@@ -2102,83 +2179,78 @@ Table <input  id="DataForShadingTableNum"  type="text"  value="1" style=" backgr
                 Express &theta; in terms of &pi;      
                 <br>
 
-            </fieldset>
-            <div  style="height: 730px; padding: 1px; width:600px; font-size: 14px; border-style: solid; border-width:1px;  background-color: white; border-color:  gray; overflow: scroll">
-                <div  style="height: 600px; padding: 10px; width:15000px; font-size: 14px; border-style: solid; border-width:5px;  background-color: white; border-color:  gray; overflow: no-display">
+            <div  style="height: 730px; padding: 1px; width:600px; font-size: 20px; border-style: solid; border-width:1px;  background-color: white; border-color:  gray; overflow: scroll">
 
-                    <div  style="height: 600px; padding: 1px; width:540px; font-size: 14px; border-style: solid; border-width:1px;  background-color: white; border-color:  gray; overflow: scroll">
                         <span style="color:blue; font-size: 16px"> Table of Values for Polar Equation 1:</span><br>
-                        <div id="PolarEquationSet1" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color: blue; border-style:solid; overflow: scroll"> 1 </div>
+                        <div id="PolarEquationSet1" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color: blue; border-style:solid; overflow: scroll">For Polar Graph 1 </div>
                         <br><br>
                         <span style="color:red; font-size: 16px"> Table of Values for Polar Equation 2:</span><br>
-                        <div id="PolarEquationSet2" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:red;   border-style:solid; overflow: scroll"> 2 </div>
+                        <div id="PolarEquationSet2" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:red;   border-style:solid; overflow: scroll">For Polar Graph 2 </div>
                         <br><br>
                         <span style="color:green; font-size: 16px"> Table of Values for Polar Equation 3:</span><br>
-                        <div id="PolarEquationSet3" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:green; border-style:solid; overflow: scroll"> 3 </div>
+                        <div id="PolarEquationSet3" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:green; border-style:solid; overflow: scroll">For Polar Graph 3 </div>
                         <br><br>
                         <span style="color:orange; font-size: 16px"> Table of Values for Polar Equation 4:</span><br>
-                        <div id="PolarEquationSet4" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:orange; border-style:solid; overflow: scroll"> 4 </div>    
+                        <div id="PolarEquationSet4" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:orange; border-style:solid; overflow: scroll">For Polar Graph 4 </div>    
                 
                         <span style="color:lime; font-size: 16px"> Table of Values for Polar Equation 5:</span><br>
-                        <div id="PolarEquationSet5" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:lime; border-style:solid; overflow: scroll"> 5 </div>
+                        <div id="PolarEquationSet5" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:lime; border-style:solid; overflow: scroll">For Polar Graph 5 </div>
                 
                         <span style="color:cyan; font-size: 16px"> Table of Values for Polar Equation 6:</span><br>
-                        <div id="PolarEquationSet6" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:cyan; border-style:solid; overflow: scroll"> 6 </div>
+                        <div id="PolarEquationSet6" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:cyan; border-style:solid; overflow: scroll">For Polar Graph 6 </div>
                 
                         <span style="color:magenta; font-size: 16px"> Table of Values for Polar Equation 7:</span><br>
-                        <div id="PolarEquationSet7" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:magenta; border-style:solid; overflow: scroll"> 7 </div>
+                        <div id="PolarEquationSet7" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:magenta; border-style:solid; overflow: scroll">For Polar Graph 7 </div>
                 
                         <span style="color:silver; font-size: 16px"> Table of Values for Polar Equation 8:</span><br>
-                        <div id="PolarEquationSet8" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:silver; border-style:solid; overflow: scroll"> 8 </div>
+                        <div id="PolarEquationSet8" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:silver; border-style:solid; overflow: scroll">For Polar Graph 8 </div>
                 
                         <span style="color:gray; font-size: 16px"> Table of Values for Polar Equation 9:</span><br>
-                        <div id="PolarEquationSet9" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:gray; border-style:solid; overflow: scroll"> 9 </div>
+                        <div id="PolarEquationSet9" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:gray; border-style:solid; overflow: scroll">For Polar Graph 9 </div>
                 
                         <span style="color:maroon; font-size: 16px"> Table of Values for Polar Equation 10:</span><br>
-                        <div id="PolarEquationSet10" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:maroon; border-style:solid; overflow: scroll"> 10 </div>
+                        <div id="PolarEquationSet10" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:maroon; border-style:solid; overflow: scroll">For Polar Graph 10 </div>
                 
                         <span style="color:olive; font-size: 16px"> Table of Values for Polar Equation 11:</span><br>
-                        <div id="PolarEquationSet11" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:olive; border-style:solid; overflow: scroll"> 11 </div>
+                        <div id="PolarEquationSet11" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:olive; border-style:solid; overflow: scroll">For Polar Graph 11 </div>
                 
                         <span style="color:purple; font-size: 16px"> Table of Values for Polar Equation 12:</span><br>
-                        <div id="PolarEquationSet12" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:purple; border-style:solid; overflow: scroll"> 12 </div>
+                        <div id="PolarEquationSet12" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:purple; border-style:solid; overflow: scroll">For Polar Graph 12 </div>
                 
                         <span style="color:teal; font-size: 16px"> Table of Values for Polar Equation 13:</span><br>
-                        <div id="PolarEquationSet13" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:teal; border-style:solid; overflow: scroll"> 13 </div>
+                        <div id="PolarEquationSet13" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:teal; border-style:solid; overflow: scroll">For Polar Graph 13 </div>
                 
                         <span style="color:salmon; font-size: 16px"> Table of Values for Polar Equation 14:</span><br>
-                        <div id="PolarEquationSet14" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:salmon; border-style:solid; overflow: scroll"> 14 </div>
+                        <div id="PolarEquationSet14" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:salmon; border-style:solid; overflow: scroll">For Polar Graph 14 </div>
                 
                         <span style="color:gold; font-size: 16px"> Table of Values for Polar Equation 15:</span><br>
-                        <div id="PolarEquationSet15" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:gold; border-style:solid; overflow: scroll"> 15 </div>
+                        <div id="PolarEquationSet15" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:gold; border-style:solid; overflow: scroll">For Polar Graph 15 </div>
                 
                         <span style="color:khaki; font-size: 16px"> Table of Values for Polar Equation 16:</span><br>
-                        <div id="PolarEquationSet16" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:khaki; border-style:solid; overflow: scroll"> 16 </div>
+                        <div id="PolarEquationSet16" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:khaki; border-style:solid; overflow: scroll">For Polar Graph 16 </div>
                 
                         <span style="color:indigo; font-size: 16px"> Table of Values for Polar Equation 17:</span><br>
-                        <div id="PolarEquationSet17" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:indigo; border-style:solid; overflow: scroll"> 17 </div>
+                        <div id="PolarEquationSet17" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:indigo; border-style:solid; overflow: scroll">For Polar Graph 17 </div>
                 
                         <span style="color:#1E90FF; font-size: 16px"> Table of Values for Polar Equation 18:</span><br>
-                        <div id="PolarEquationSet18" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:#1E90FF; border-style:solid; overflow: scroll"> 18 </div>
+                        <div id="PolarEquationSet18" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:#1E90FF; border-style:solid; overflow: scroll">For Polar Graph 18 </div>
                 
                         <span style="color:#483D8B; font-size: 16px"> Table of Values for Polar Equation 19:</span><br>
-                        <div id="PolarEquationSet19" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:#483D8B; border-style:solid; overflow: scroll"> 19 </div>
+                        <div id="PolarEquationSet19" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:#483D8B; border-style:solid; overflow: scroll">For Polar Graph 19 </div>
                 
                         <span style="color:#B8860B; font-size: 16px"> Table of Values for Polar Equation 20:</span><br>
-                        <div id="PolarEquationSet20" style="width: 450px;  height:300px;margin:10px;  background-color:white ; border-color:#B8860B; border-style:solid; overflow: scroll"> 20 </div>
+                        <div id="PolarEquationSet20" style="width: 600px;  height:300px;margin:10px;  background-color:white ; border-color:#B8860B; border-style:solid; overflow: scroll">For Polar Graph 20 </div>
                 
                 
                 
-                    </div>
 
-
-                </div>
 
             </div> 
         </fieldset>
 
 
-<br/> <br/> <br/> 
+<br/> <br/> <br/> <br/> <br/> <br/> 
+<br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> 
 
 </div>
 
