@@ -3122,7 +3122,7 @@
 
         var numOfPoints = datapoints.length;
         for (var i = 0; i < numOfPoints; i++) {
-                var pointSize = 2;
+                var pointSize = 6;
                 ctx.font = "24px Georgia";
                 ctx.globalAlpha = 1;
                 traparentlevel = 1;
@@ -3143,9 +3143,9 @@
                 ctx.strokeStyle = "rgb(204, 0, 102)";
                 ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                 ctx.fillStyle = 'black';
-                ctx.fillStyle = 'green';
+                ctx.fillStyle = 'black';
                 ctx.fill();
-                ctx.fillStyle = 'green';
+                ctx.fillStyle = 'black';
                 if (document.getElementById('showtangentpoint').checked) {
                     ctx.fillText(Label, LocationX, LocationY);
                 }
@@ -3213,9 +3213,9 @@
                             ctx.strokeStyle = "rgb(204, 0, 102)";
                             ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                             ctx.fillStyle = 'black';
-                            ctx.fillStyle = 'green';
+                            ctx.fillStyle = 'black';
                             ctx.fill();
-                            ctx.fillStyle = 'green';
+                            ctx.fillStyle = 'black';
                             ctx.fillText(Label, LocationX, LocationY);
                             ctx.stroke();
                             ctx.closePath();                                
@@ -3226,7 +3226,7 @@
                             ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                             ctx.fillStyle = 'white';
                             ctx.fill();
-                            ctx.fillStyle = 'green';
+                            ctx.fillStyle = 'black';
                             ctx.font="12px Georgia";
                             ctx.fillText(Label, xcoord + 25, ycoord-10);
                             ctx.stroke();
@@ -6049,6 +6049,8 @@
                 break;
            }
        }
+
+      drawPoints44();
 
    }
 
@@ -9325,12 +9327,19 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
     }
     
     function Example46(){
+        ClearAllCopyClickedPoint();
+
         document.getElementById('LimitFunction2').value = 'x²';
        document.getElementById('DerivativeFunction').value = '2x';
 
         //document.getElementById('limitvalue').value = '2';
         document.getElementById('deltaX').value = '-5';
         document.getElementById('deltaXincrement').value='0.1';
+        document.getElementById('deltaXincrement22').value='0.01';
+        document.getElementById('xleftbound').value='-5';
+        document.getElementById('xrightbound').value='5';
+
+
         document.getElementById('xMinParameter').value = '-15';
         document.getElementById('xMaxParameter').value = 15;
         document.getElementById('yMinParameter').value = '-10';
@@ -9341,16 +9350,22 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
     }
 
     function Example47(){
+        ClearAllCopyClickedPoint();
+
         document.getElementById('LimitFunction2').value = '0.25x^4 + (1/3)x^3 - x^2';
         //document.getElementById('LimitFunction2').value = 'x³+x^2-2x';
         document.getElementById('DerivativeFunction').value = 'x³+x^2-2x';
         //document.getElementById('limitvalue').value = '-4,-1,0,2,5';
         document.getElementById('deltaX').value = '-5.1';
         document.getElementById('deltaXincrement').value='0.1';
-        document.getElementById('xMinParameter').value = '-15';
-        document.getElementById('xMaxParameter').value = 15;
-        document.getElementById('yMinParameter').value = '-15';
-        document.getElementById('yMaxParameter').value = 15;
+        document.getElementById('deltaXincrement22').value='0.01';
+        document.getElementById('xleftbound').value='-5';
+        document.getElementById('xrightbound').value='5';
+
+        document.getElementById('xMinParameter').value = '-7.5';
+        document.getElementById('xMaxParameter').value = 7.5;
+        document.getElementById('yMinParameter').value = '-7.5';
+        document.getElementById('yMaxParameter').value = 7.5;
         document.getElementById('functionDiv').innerHTML = "f(x) = 0.25x⁴ + (1/3)x³ - x² <br>f ′(x) = x³ + x² - 2x" ;
 
 
@@ -9360,6 +9375,8 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
  
 
     function Example48(){
+        ClearAllCopyClickedPoint();
+
         document.getElementById('LimitFunction2').value = 'sin(x)';
         document.getElementById('DerivativeFunction').value = 'cos(x)';
 
@@ -9369,12 +9386,15 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         //document.getElementById('limitvalue').value = '1,3,5';
         document.getElementById('deltaX').value = '0';
         document.getElementById('deltaXincrement').value='π/4';
-        document.getElementById('xMinParameter').value = '-15/2';
-        document.getElementById('xMaxParameter').value = 15/2;
-        document.getElementById('yMinParameter').value = '-15/2';
-        document.getElementById('yMaxParameter').value = 15/2;
+        document.getElementById('xMinParameter').value = '-7.5';
+        document.getElementById('xMaxParameter').value = 7.5;
+        document.getElementById('yMinParameter').value = '-7.5';
+        document.getElementById('yMaxParameter').value = 7.5;
         document.getElementById('functionDiv').innerHTML = "f(x) = sin(x) <br>f ′(x) = cos(x)" ;
         document.getElementById('Text2244').innerHTML = "π/4";
+        document.getElementById('xleftbound').value='-10';
+        document.getElementById('xrightbound').value='10';
+        document.getElementById('functionDiv').innerHTML = "f(x) = sin(x) <br>f ′(x) = cos(x)";
 
 
         deltachange('1');
@@ -9383,31 +9403,39 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
     }
 
         function Example49(){
-        document.getElementById('LimitFunction2').value = 'Sin(x)';
-        document.getElementById('DerivativeFunction').value = 'cos(x)';
+        document.getElementById('LimitFunction2').value = 'cos(x)';
+        document.getElementById('DerivativeFunction').value = '-sin(x)';
 
         //document.getElementById('limitvalue').value = '-4π to 4π step π/2';
         document.getElementById('deltaX').value = '0';
         document.getElementById('deltaXincrement').value='0.1';
-        document.getElementById('xMinParameter').value = '-15';
-        document.getElementById('xMaxParameter').value = 15;
-        document.getElementById('yMinParameter').value = '-15';
-        document.getElementById('yMaxParameter').value = 15;
+        document.getElementById('xMinParameter').value = '-7.5';
+        document.getElementById('xMaxParameter').value = 7.5;
+        document.getElementById('yMinParameter').value = '-7.5';
+        document.getElementById('yMaxParameter').value = 7.5;
+        document.getElementById('xleftbound').value='-10';
+        document.getElementById('xrightbound').value='10';
+        document.getElementById('functionDiv').innerHTML = "f(x) = cos(x) <br>f ′(x) = -sin(x)";
 
         deltachange('1');
     }
 
     function Example50(){
-        document.getElementById('LimitFunction2').value = 'Cos(x)+Sin(x)';
-        document.getElementById('DerivativeFunction').value = '-Sin(x) + Cos(x)';
+        document.getElementById('LimitFunction2').value = 'cos(x) + sin(x)';
+        document.getElementById('DerivativeFunction').value = '-sin(x) + cos(x)';
 
         //document.getElementById('limitvalue').value = '-4π to 4π step π';
         document.getElementById('deltaX').value = '-5.1';
         document.getElementById('deltaXincrement').value='0.1';
-        document.getElementById('xMinParameter').value = '-15';
-        document.getElementById('xMaxParameter').value = 15;
-        document.getElementById('yMinParameter').value = '-15';
-        document.getElementById('yMaxParameter').value = 15;;
+
+        document.getElementById('xMinParameter').value = '-7.5';
+        document.getElementById('xMaxParameter').value = 7.5;
+        document.getElementById('yMinParameter').value = '-7.5';
+        document.getElementById('yMaxParameter').value = 7.5;
+        document.getElementById('xleftbound').value='-10';
+        document.getElementById('xrightbound').value='10';
+        document.getElementById('functionDiv').innerHTML = "f(x) = cos(x) + sin(x) <br>f ′(x) = -sin(x) + cos(x)";
+
 
         deltachange('1');
     }
@@ -9528,13 +9556,6 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
 
 
 
-
-
-
-
-
-
-
         document.getElementById('textOnCanvas').innerHTML = text ;
 
 
@@ -9551,7 +9572,7 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         var y4 = FindValue(temp4);
         var ss = Math.round(slopetangentline2 * 1000000000000) / 1000000000000;
 
-        document.getElementById('textOnCanvas').innerHTML += '<br><i>f</i> ′(' + x1 + ') = ' + ss + text33;
+        //document.getElementById('textOnCanvas').innerHTML += '<br><i>f</i> ′(' + x1 + ') = ' + ss + text33;
 
         //var tt = parseInt(Math.PI/x1);
         //var hh = '<br><i>f</i> ′(π/' + tt + ') = ' + ss;
@@ -9580,7 +9601,7 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
           if (Math.abs(multiples - 2) < 0.001){tt = "2π"};
           if(x1 < 0){tt = '-' + tt}
 
-          document.getElementById('textOnCanvas').innerHTML += '<br><i>f</i> ′(' + tt + ') = ' + ss;
+          //document.getElementById('textOnCanvas').innerHTML += '<br><i>f</i> ′(' + tt + ') = ' + ss;
         }
 
 

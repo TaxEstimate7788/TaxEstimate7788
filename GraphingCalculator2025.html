@@ -1081,7 +1081,7 @@ function panel1div(){
         <br>
         <div  id="panel1fieldset22" contenteditable = "true" style="width: 540px; height: 300px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: white; font-size:24px" >	
 
-1,1; 2,2; 3,3; 
+0,1;0.1,0.970608;0.2,0.885691;0.3,0.751907;0.4,0.578011;0.5,0.374461;0.6,0.152956;0.7,-0.07408;0.8,-0.294009;0.9,-0.494483;1,-0.663896;1.1,-0.791762;1.2,-0.869013;1.3,-0.8882;1.4,-0.843598;1.5,-0.731215;1.6,-0.548725;1.7,-0.295328;1.8,0.028437;1.9,0.42092;2,0.879589;
 
  </div>
    <br/><br/> 
@@ -1117,7 +1117,7 @@ function panel1div(){
   <br/><br/>       <br/><br/>       <br/><br/>      
 
 <textarea style="width: 540px; height: 300px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: white; font-size:20px">
-Katherine Becker's data:<br>
+Example Data:<br>
           x	    y	           v/y'
 0	0.0	1.000000	0.000000
 1	0.1	0.970608	-0.580727
@@ -2344,9 +2344,13 @@ Table of Values for Cartesian
 
 <input type="button" value= "mr"   onmouseout="display2()" onmouseover="display('20')"  title="mr = minimum resolution; this feature is used to show hole(s) in rational function."  style=" top: 130px; left: 607px;height: 30px; width: 30px;  background-color: Transparent;border-style: solid;border-color: black ; text-align: left" onclick="mr()"/>		
 
-<input type="button" value= "&pi;x"   onmouseout="display2()" onmouseover="display('')"  title="&pi;x = turns on/off x-axis &pi; labels " style=" top: 160px; left: 575px;height: 30px; width: 30px;  background-color: Transparent;border-style: solid;border-color: black ; text-align: left;font-family: black; font-weight: bold;" onclick="labelaxiswithpi('x')"/>	
+<input type="button" value= "&pi;x"   title="labels x-axis with increment of &pi;" style=" top: 160px; left: 575px;height: 30px; width: 30px;  background-color: greenyellow;border-style: solid;border-color: black ; text-align: left;font-family: black; font-weight: bold;" onclick="labelaxiswithpi('x')"/>	
 	
-<input type="button" value= "&pi;y"   onmouseout="display2()" onmouseover="display('')"  title="&pi;y = turns on/off y-axis &pi; labels " style=" top: 160px; left: 607px;height: 30px; width: 30px;  background-color: Transparent;border-style: solid;border-color: black ; text-align: left;font-family: black; font-weight: bold;" onclick="labelaxiswithpi('y')"/>	
+<input type="button" value= "&pi;y"   title="labels y-axis with increment of &pi;" style=" top: 160px; left: 607px;height: 30px; width: 30px;  background-color: greenyellow;border-style: solid;border-color: black ; text-align: left;font-family: black; font-weight: bold;" onclick="labelaxiswithpi('y')"/>	
+
+<input type="button" value= "Labeling axis"   title="labeling axis options" style=" top: 160px; left: 607px;height: 30px; width: autopx;  background-color: greenyellow;border-style: solid;border-color: black ; text-align: left;font-family: black; font-weight: bold;" 
+
+onclick="document.getElementById('graphOptions').style.display = 'inline-block'"/>	
 
 <br>
 <input id="tabletype11" type="button" value="Cartesian" onclick="tabletype('1') " style="width:100px; height:30px; font-size:18px;background-color: #fcff10 " />	
@@ -2368,13 +2372,16 @@ Table of Values for Cartesian
 <input id="MG229844" type="button" value= "&#9668;Grid" style=" top: 5px; left: 1270px;font-size: 14px; height: 30px; width: 60px;  background-color: silver; " onclick="window.scroll(0,0)"/> 	
 
 
+
+
+
             
 </div> 
 
 <table><tr>
-<td><input id="MG2277" type="button" value= "View Window" title="move graph" class="submit" style="font-size: 20px; top: 40px; left: 575px; height: 50px; width: 140px;  background-color: silver; " onclick="windowsetting()"/></td>		
-<td><input id="VW2277" type="button" value= "Move Graph" title=" viewing window"  class="submit" style="font-size: 20px; top: 70px; left: 575px; height: 50px; width: 140px;  background-color: silver; " onclick="movinggraph()"/></td>		
-<td><input id="GM2277" type="button" value= "Grid Mode" title=" grid mode"  class="submit" style="font-size: 20px; top: 70px; left: 575px; height: 50px; width: 140px;  background-color: silver; " onclick="gridmode()"/></td>		
+<td><input id="MG2277" type="button" value= "" title="move graph" style="font-size: 20px; top: 40px; left: 575px; height: 30px; width: 10px;  background-color: silver; " onclick="windowsetting()"/></td>		
+<td><input id="VW2277" type="button" value= "" title=" viewing window"  style="font-size: 20px; top: 70px; left: 575px; height: 30px; width: 10px;  background-color: silver; " onclick="movinggraph()"/></td>		
+<td><input id="GM2277" type="button" value= "" title=" grid mode"  style="font-size: 20px; top: 70px; left: 575px; height: 30px; width: 10px;  background-color: silver; " onclick="gridmode()"/></td>		
 
 </tr></table>
 <br><br>
@@ -3286,6 +3293,8 @@ return;
 
 function shade11(){
 //alert('444555');
+
+
   if(document.getElementById('shadingbin1').checked){
      var textAreaName = "textareaShade1";
      var shadecolor = 'yellow';
@@ -3516,7 +3525,7 @@ function SolidOfRevolutionSlicing(num22){
 
    //alert('slicing2');
 
-   var InputExpression = '2√ ̅(x)';
+   var InputExpression = '2√ ̅(x)';
    var xx1 = parseFloat(document.getElementById('SolidRevolutionStep22').value);
 
    //if(num22 = 100){xx1 = 5};
@@ -3535,7 +3544,7 @@ function SolidOfRevolutionSlicing(num22){
 
    //alert('slicing3.........yy1='+yy1);
 
-   var InputExpression = aa + '√ ̅(1-(x-(' + hh + '))^2/(' + bb2 + '))';
+   var InputExpression = aa + '√ ̅(1-(x-(' + hh + '))^2/(' + bb2 + '))';
    var min = xx1 - bb;
    var max = xx1 + bb;
 
@@ -3565,7 +3574,7 @@ function SolidOfRevolutionSlicing(num22){
    shade11();//red;
 
 
-   var InputExpression = '-' + aa + '√ ̅(1-(x-(' + hh + '))^2/(' + bb2 + '))';
+   var InputExpression = '-' + aa + '√ ̅(1-(x-(' + hh + '))^2/(' + bb2 + '))';
    var data55 = GenerateCartesianDataLeftToRight(InputExpression, min, max);
    document.getElementById('textareaShade2').value = data55 + xt1 + ";" + yt1 + ";;;" + xt2 + ";" + yt2 + ";;;";
 
@@ -3687,7 +3696,7 @@ function SolidOfRevolution(){//Shading Feature ;
 
 
 
-   var InputExpression = '2√ ̅(x) ';
+   var InputExpression = '2√ ̅(x) ';
    var min = 0;
    var max = 9;
 
@@ -3729,7 +3738,7 @@ function SolidOfRevolution(){//Shading Feature ;
 
    var xx1 = 9 + tt2/10;
    if(tt2 > 10){xx1 = 10};
-   var InputExpression = '6√ ̅(1-(x-9)^2)';
+   var InputExpression = '6√ ̅(1-(x-9)^2)';
    min = 9;
    max = xx1;
    var data44 = GenerateCartesianDataLeftToRight(InputExpression, min, max);
@@ -3829,7 +3838,7 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
    if(tt2 > 20){tt2 = 20}
    tt2 = 10 - (tt2 - 10);
       var xx1 = 9 + tt2/10;
-      var InputExpression = '-6√ ̅(1-(x-9)^2)';
+      var InputExpression = '-6√ ̅(1-(x-9)^2)';
       tt = replaceAll(InputExpression, "x", "(" + xx1 + ")");
       yy1 = FindValue(tt);
 
@@ -3896,34 +3905,34 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
    document.getElementById('TextBoxForCartesianGraph4').value = '0  { 0≤ x ≤ 9}';
 
    if(tt2 == 11){
-     document.getElementById('TextBoxForCartesianGraph1').value = '(-0.76√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '(-0.76√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 12){
-     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.04√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.04√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 13){
-     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.24√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.24√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 14){
-     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.41√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.41√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 15){
-     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.55√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.55√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 16){
-     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.65√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.65√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 17){
-     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.70√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.70√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 18){
-     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.76√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.76√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 19){
-     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.81√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '(-1.81√ ̅(1.2x)){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 20){
-     document.getElementById('TextBoxForCartesianGraph1').value =  '(-2√ ̅(x)){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value =  '(-2√ ̅(x)){ 0≤ x ≤ ' + xx1 + '}';
    }   
 
 
@@ -3956,7 +3965,7 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
    if(tt2 > 30){tt2 = 30;}
    var tt3 = tt2 - 20;
       var xx1 = 9 - tt3/10;
-      var InputExpression = '-6√ ̅(1-(x-9)^2)';
+      var InputExpression = '-6√ ̅(1-(x-9)^2)';
       tt = replaceAll(InputExpression, "x", "(" + xx1 + ")");
       yy1 = FindValue(tt);
 
@@ -4007,33 +4016,33 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
    tt2 = parseFloat(document.getElementById('SolidRevolutionStep').value);
    if(tt2 > 30){tt2 = 30;}
 
-   document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
+   document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
    if(tt2 == 21){
-     document.getElementById('TextBoxForCartesianGraph1').value = '-1.82√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '-1.82√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 22){
-     document.getElementById('TextBoxForCartesianGraph1').value = '-1.8√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '-1.8√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 23){
-     document.getElementById('TextBoxForCartesianGraph1').value = '-1.78√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '-1.78√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 24){
-     document.getElementById('TextBoxForCartesianGraph1').value = '-1.70√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '-1.70√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 25){
-     document.getElementById('TextBoxForCartesianGraph1').value = '-1.62√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '-1.62√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 26){
-     document.getElementById('TextBoxForCartesianGraph1').value = '-1.5√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '-1.5√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 27){
-     document.getElementById('TextBoxForCartesianGraph1').value = '-1.36√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '-1.36√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 28){
-     document.getElementById('TextBoxForCartesianGraph1').value = '-1.15√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '-1.15√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 29){
-     document.getElementById('TextBoxForCartesianGraph1').value = '-0.83√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '-0.83√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 30){
      document.getElementById('TextBoxForCartesianGraph1').value = '0';
@@ -4056,14 +4065,14 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
 
 
 
-   InputExpression = '-6√ ̅(1-(x-9)^2)';
+   InputExpression = '-6√ ̅(1-(x-9)^2)';
    min = xx1;
    max = 9;
    var data77 = GenerateCartesianDataLeftToRight(InputExpression, min, max);
    //alert('data77......'+ data77);
 
 
-   InputExpression = '-2√ ̅(x)';
+   InputExpression = '-2√ ̅(x)';
    min = 0;
    max = 9;
    var data88 = GenerateCartesianDataRightToLeft(InputExpression, min, max);
@@ -4113,7 +4122,7 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
    if(tt2 > 40){tt2 = 40}
    var tt3 = tt2 - 30;
       var xx1 = 8 + tt3/10;
-      var InputExpression = '6√ ̅(1-(x-9)^2)';
+      var InputExpression = '6√ ̅(1-(x-9)^2)';
       tt = replaceAll(InputExpression, "x", "(" + xx1 + ")");
       yy1 = FindValue(tt);
 
@@ -4172,42 +4181,42 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
 
 
    if(tt2 == 31){    
-     document.getElementById('TextBoxForCartesianGraph1').value = '0.83√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
-     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '0.83√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
    }   
    if(tt2 == 32){
-     document.getElementById('TextBoxForCartesianGraph1').value = '1.15√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
-     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '1.15√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
    }   
    if(tt2 == 33){
-     document.getElementById('TextBoxForCartesianGraph1').value = '1.36√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
-     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '1.36√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
    }   
    if(tt2 == 34){
-     document.getElementById('TextBoxForCartesianGraph1').value = '1.54√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
-     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '1.54√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
    }   
    if(tt2 == 35){
-     document.getElementById('TextBoxForCartesianGraph1').value = '1.64√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
-     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '1.64√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
    }   
    if(tt2 == 36){
-     document.getElementById('TextBoxForCartesianGraph1').value = '1.74√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
-     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '1.74√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
    }   
    if(tt2 == 37){
-     document.getElementById('TextBoxForCartesianGraph1').value = '1.78√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
-     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '1.78√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
    }   
    if(tt2 == 38){
-     document.getElementById('TextBoxForCartesianGraph1').value = '1.8√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
-     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '1.8√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     //document.getElementById('TextBoxForCartesianGraph4').value = '-2√ ̅(x)  { 0≤ x ≤ 9}';
    }   
    if(tt2 == 39){
-     document.getElementById('TextBoxForCartesianGraph1').value = '1.82√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '1.82√ ̅(1.2x){ 0≤ x ≤ ' + xx1 + '}';
    }   
    if(tt2 == 40){
-     document.getElementById('TextBoxForCartesianGraph1').value = '2√ ̅(x){ 0≤ x ≤ ' + xx1 + '}';
+     document.getElementById('TextBoxForCartesianGraph1').value = '2√ ̅(x){ 0≤ x ≤ ' + xx1 + '}';
    }   
 
 
@@ -4222,7 +4231,7 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
    var yt2 = y0 -y2*dy;
 
 
-   InputExpression = '6√ ̅(1-(x-9)^2)';
+   InputExpression = '6√ ̅(1-(x-9)^2)';
    min = 8;
    max = xx1;
    var data88 = GenerateCartesianDataLeftToRight(InputExpression, min, max);
@@ -4279,13 +4288,13 @@ return;
 //for(var ii=0;ii<=9;ii=+ 0.1){};
 
 
-   document.getElementById('TextBoxForCartesianGraph1').value = '2√ ̅(x)  { 0≤ x ≤ 9}';
+   document.getElementById('TextBoxForCartesianGraph1').value = '2√ ̅(x)  { 0≤ x ≤ 9}';
 
    //document.getElementById('TextBoxForCartesianGraph2').value = '9 { 0≤ y ≤ 6}';
 
-   document.getElementById('TextBoxForCartesianGraph3').value = '6√ ̅(1-(x-9)^2) {9≤ x ≤ 14}';
+   document.getElementById('TextBoxForCartesianGraph3').value = '6√ ̅(1-(x-9)^2) {9≤ x ≤ 14}';
 
-   document.getElementById('TextBoxForCartesianGraph4').value = '-6√ ̅(1-(x-9)^2) {9≤ x ≤ 14}';
+   document.getElementById('TextBoxForCartesianGraph4').value = '-6√ ̅(1-(x-9)^2) {9≤ x ≤ 14}';
 
    //document.getElementById('mydropdownCartesian2').value = 5;
    //document.getElementById('TextBoxForCartesianGraph5').value = '5{9≤ x ≤ 10}';
@@ -4644,7 +4653,7 @@ function ChooseEquation11(num){
 </script>
 
 
-<div id="textDiv"   style="width:540px; height:100px; position: absolute; top: 15px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:center; display:inline-block" >
+<div id="textDiv"   style="width:540px; height:10px; position: absolute; top: 15px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:center; display:inline-block" >
 
 
 
@@ -4673,6 +4682,31 @@ function ChooseEquation11(num){
 <input id="ShadingExample2" type="button" value='Example 2' style="width:150px; height:30px; font-size:24px; "  onclick="ShadingExample(2)"/>
 <input id="ShadingExample3" type="button" value='Example 3' style="width:150px; height:30px; font-size:24px; "  onclick="ShadingExample(3)"/>
 <input id="ShadingExample4" type="button" value='Example 4' style="width:150px; height:30px; font-size:24px; "  onclick="ShadingExample(4)"/>
+<br>
+
+
+
+
+<span style="font-size:26px; color:black">Select shading color:
+<input id="ShadingcolorBB1" name="ShadingcolorBB" type="radio" style="width:20px; height:20px; font-size:24px;background-color:yellow; "  onclick="document.getElementById('shadingbin1').checked = true;" checked/>
+<input type="button" value="" onclick="" style="background-color:yellow; font-size:18px;width:25px">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="ShadingcolorBB2" name="ShadingcolorBB" type="radio" style="width:20px; height:20px; font-size:24px;background-color:yellow; "  onclick="document.getElementById('shadingbin2').checked = true;" />
+<input type="button" value="" onclick="" style="background-color:red; font-size:18px;width:25px">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="ShadingcolorBB3" name="ShadingcolorBB" type="radio" style="width:20px; height:20px; font-size:24px;background-color:yellow; "  onclick="document.getElementById('shadingbin3').checked = true;" />
+<input type="button" value="" onclick="" style="background-color:blue; font-size:18px;width:25px">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="ShadingcolorBB4" name="ShadingcolorBB" type="radio" style="width:20px; height:20px; font-size:24px;background-color:yellow; "  onclick="document.getElementById('shadingbin4').checked = true;" />
+<input type="button" value="" onclick="" style="background-color:purple; font-size:18px;width:25px">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="ShadingcolorBB5" name="ShadingcolorBB" type="radio" style="width:20px; height:20px; font-size:24px;background-color:yellow; "  onclick="document.getElementById('shadingbin5').checked = true;" />
+<input type="button" value="" onclick="" style="background-color:cyan; font-size:18px;width:25px">
+
+
+
+</span>
+
 
 <br>
 <input  onclick="GenetateShadingData22();shade11BB()"  id=""  type="button"  value="Submit" style=" background-color: greenyellow; height:40px;width:150px;font-size: 24px" />

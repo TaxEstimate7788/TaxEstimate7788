@@ -5470,6 +5470,9 @@ function SimpPowerExpr2(str) {
         else if (val == 20) {
             document.getElementById('graphOptions').style.display = 'inline-block';			
         }
+        else if (val == 33) {
+            document.getElementById('graphOptions').style.display = 'inline-block';			
+        }
 
     }
 

@@ -5208,7 +5208,7 @@ function Processparabola(Expression, type){
         }
 
          //label x-axis with multiples of PI
-        if (!document.getElementById('labelxaxispi').checked) { 
+        if (document.getElementById('labelxaxispi').checked) { 
             var stepsize3 = document.getElementById('XaxisPiStepsize').value;         
             var stepsize2 = ProcessInput(document.getElementById('XaxisPiStepsize').value);
             var stepsize = FindValue(stepsize2);
@@ -5265,7 +5265,7 @@ function Processparabola(Expression, type){
 
 
          //label y-axis with multiples of PI
-        if (!document.getElementById('labelyaxispi').checked) {
+        if (document.getElementById('labelyaxispi').checked) {
             var stepsize2 = ProcessInput(document.getElementById('YaxisPiStepsize').value);
             var stepsize = FindValue(stepsize2);
             var startPi = parseInt(yRminn / stepsize);

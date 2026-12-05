@@ -3290,7 +3290,8 @@ function CreateTextboxForpiecewisefunction(){
 function CreateTextboxForgraphOptions(){
     //alert('CreateTextboxFordrawVector');
     var myString = function(){/*
-    <fieldset  style="width:580px; border-style: solid;border-color: black;background-color: white">
+    <fieldset  style="width:750px; border-style: solid;border-color: black;background-color: white; font-size:24px">
+        <h3>Labeling Grid:  </h3>
         Label x-axis with real numbers: <input id="labelxaxisreal" type="checkbox" onclick="GraphingCalculator()"  checked/>on/off 
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    
         Draw x-axis: <input id="drawxaxis" type="checkbox" onclick="GraphingCalculator()"  checked/>on/off<br><br>
@@ -3345,7 +3346,7 @@ function CreateTextboxForgraphOptions(){
         <br> 
         <button onclick="GraphingCalculator()"  type="button" style ="text-align: center; height: 40px; width: 200px;background-color: #ffd800; font-size: 20px">Submit</button>
         &nbsp;&nbsp;&nbsp;  
-        <button onclick="document.getElementById('graphOptions').style.display ='none'"  type="button" style ="text-align: center; height: 40px; width: 200px;background-color: #ffd800; font-size: 20px">close</button>
+        <button onclick="document.getElementById('graphOptions').style.display ='none'"  type="button" style ="text-align: center; height: 40px; width: 200px;background-color: #ffd800; font-size: 20px">close</button><br><br>
 
     </fieldset>*/}.toString().slice(14, -1);       
 
