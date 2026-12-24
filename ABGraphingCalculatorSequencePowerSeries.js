@@ -9427,7 +9427,7 @@ function findSum(){
    else if(endVal < 10000){var hhh = 100}
    else {var hhh = 1000};
 
-  // alert('endVal = ' + endVal + '........hhh = ' + hhh);
+   //alert('endVal = ' + endVal + '........hhh = ' + hhh);
 
 
    //hhh = 100
@@ -9439,7 +9439,19 @@ function findSum(){
 
            //var temp1 = replace456(temp1);//replaceAll(temp1, "x", VarName);
 
+   //alert('i = ' + i + '........temp1 = ' + temp1);
+
            var y = FindValue(temp1);
+
+           if (IsNumericc(y) == false || y == null) {
+              alert('Nonnumeric value!!! Check summation expression.');
+              clearInterval(myVar);
+
+              return;
+           }
+
+
+   //alert('y = ' + y + '........temp1 = ' + temp1);
 
            summ += y;
 
