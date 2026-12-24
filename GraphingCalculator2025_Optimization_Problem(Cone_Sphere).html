@@ -950,56 +950,24 @@
     <br><br> <br><br><br><br><br><br> 
 
 
-    <span style="font-size: 32px"> Optimization: Cone Inside Sphere:<br></span> 
-
-    <input type="button"  value="Optimization: Cone Inside Sphere" onclick="SolidOfRevolution()" style="color:green;background-color: #eae6e0; height:40px; left:1000px" />
-
-    <input type="button" value="&uarr;" onclick="changeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-    <input type="button" value="&darr;" onclick="changeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-
-<input id="SolidRevolutionStep" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:35px; width:40px; left:1000px; font-size:14px" />	
-
-<input type="button" value="clear canvas" onclick="clearShading(100)" style="background-color:none; font-size:20px;height:40px">
-<input type="button" value="window 1" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
-<br>
-    <input type="button" value="Draw Sphere" onclick="document.getElementById('BothSolidsYesNo').value = 'no';SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:auto;">
-
-
-<br><br>
-
-<div id="textDiv88"   style="width:600px; height:300px; top: 650px; left: 5px; border-width: 1px; border-color: none; font-size:28px; text-align:left" >
-
-</div>
-
-
- <br><br>  
-    <span style="font-size: 32px"> Optimization: Cone Inside Sphere:<br></span> 
-    <span style="font-size: 24px"> height of cone =</span> 
- 
-    <input type="button" value="&uarr;" onclick="SlicingchangeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-    <input type="button" value="&darr;" onclick="SlicingchangeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-<input id="SolidRevolutionStep22" type="text" value="15" onclick="SolidOfRevolutionSlicing44()" style="background-color: none; height:30px; width:60px; left:1000px; font-size:14px" />	
-
-    <input type="button" value="ith Cone" onclick="SlicingchangeValue22(3)" style="background-color:none; font-size:18px;height:40px; width:auto;">
-
-    <input type="button" value="set 0" onclick="document.getElementById('SolidRevolutionStep22').value = '0'" style="background-color:none; font-size:20px;height:40px; width:auto;">
-<br>
-<span style="font-size: 24px">Step size:</span> 
-<input id="SolidRevolutionStep22Stepsize" type="text" value="0.2" onclick="" style="background-color: none; height:30px; width:30px; left:1000px; font-size:14px" />	
-
-    <input type="button" value="0.1" onclick="document.getElementById('SolidRevolutionStep22Stepsize').value = '0.1'" style="background-color:none; font-size:20px;height:40px; width:auto;">
-    <input type="button" value="0.2" onclick="document.getElementById('SolidRevolutionStep22Stepsize').value = '0.2'" style="background-color:none; font-size:20px;height:40px; width:auto;">
-    <input type="button" value="0.5" onclick="document.getElementById('SolidRevolutionStep22Stepsize').value = '0.5'" style="background-color:none; font-size:20px;height:40px; width:auto;">
-    <input type="button" value="0.01" onclick="document.getElementById('SolidRevolutionStep22Stepsize').value = '0.01'" style="background-color:none; font-size:20px;height:40px; width:auto;">
 
 
 
-<br>
-<span style="font-size: 24px">Show calculations:</span> 
-<input type="checkbox" id="showcalculations22" checked style="width:30px; height:30px">
 
 
-<textarea id="ttrr2" style="width:10px; height:10px"></textarea>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <br><br> <br><br> <br><br><br> <br><br><br> <br><br><br> <br><br><br> <br><br><br> <br>
     <input type="button" value="Draw original region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:18px;height:40px; width:auto;">
@@ -1109,7 +1077,8 @@ Volume of Cylindrical Shell = <br>2&pi; ∙(average radius)∙(height)∙(thickn
     <br><br> 
     <textarea id="runningMsg"   style="width:570px; height:150px; font-size: 24px; word-wrap:true; "/></textarea>	
     <br><br>
-    <div id="runningMsg22"   style="width:570px; height:150px; font-size: 24px; word-wrap:true; "/>
+
+    <div id="runningMsg22"   style="display:none; width:570px; height:150px; font-size: 24px; word-wrap:true; "/>
        <input id="startValue11"  type="text" value="50,000" style="position:relative; top:25px; left: 1px; height:30px; width:150px; font-size:20px; text-align: center;border:none " onclick=""/>
        <br>
        <span style="font-size:120px; margin-left:40px; text-align: center;">&Sigma;</span>
@@ -3390,6 +3359,9 @@ if(hh >0){
 
 
 
+
+
+
    var x1 = -12; 
    var y1 = yy1;
    var xt1 = x1*dx + x0; 
@@ -3403,6 +3375,52 @@ if(hh >0){
  
    document.getElementById('shadingbin13').checked = 'true';
    document.getElementById('textareaShade13').value = xt1 + ";" + yt1 + ";;;" + xt2 + ";" + yt2 + ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'blue';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+
+
+
+
+   var x1 = -12.5; 
+   var y1 = 10;
+   var xt1 = x1*dx + x0; 
+   var yt1 = y0 -y1*dy;
+
+   var x2 = -11.5; 
+   var y2 = 10;
+   var xt2 = x2*dx + x0; 
+   var yt2 = y0 -y2*dy;
+
+
+   document.getElementById('shadingbin3').checked = 'true';
+   document.getElementById('textareaShade3').value = xt1 + ';' + yt1  + ";;;" + xt2 + ';' + yt2  + ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'blue';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+
+
+   var x1 = -12.5; 
+   var y1 = yy1;
+   var xt1 = x1*dx + x0; 
+   var yt1 = y0 -y1*dy;
+
+   var x2 = -11.5; 
+   var y2 = yy1;
+   var xt2 = x2*dx + x0; 
+   var yt2 = y0 -y2*dy;
+
+
+   document.getElementById('shadingbin3').checked = 'true';
+   document.getElementById('textareaShade3').value = xt1 + ';' + yt1  + ";;;" + xt2 + ';' + yt2  + ";;;";
    document.getElementById('lineWidth').value = 4;
    document.getElementById('GlobalAlpha').value = 1;
    document.getElementById('StrokeStyle').value = 'blue';
@@ -3441,7 +3459,7 @@ document.getElementById('textDiv').innerHTML = '<br><br>';
  var VolumeCone = (1/3)*Math.PI*RadiusCone*RadiusCone*HeightCone;
  var Hmax = (4/3)*RadiusSphere;
 
- document.getElementById('textDiv88').innerHTML += 'r = radius of sphere = ' + RadiusSphere + '<br>'; 
+ document.getElementById('textDiv88').innerHTML += 'r = radius of sphere (fixed) = ' + RadiusSphere + '<br>'; 
  document.getElementById('textDiv88').innerHTML += 'h = height of cone = ' + HeightCone.toFixed(5) + '<br>'; 
  document.getElementById('textDiv88').innerHTML += 'h - r = side of triangle = ' + side.toFixed(5) + '<br>'; 
   var text = '<span style="font-size: 28px">√<span style="text-decoration:overline;">r² - (h-r)²</span> </span>';
@@ -6187,7 +6205,7 @@ volume of shell #8 = 5.65
 
 
 
-    <div id="textDiv77"   style="width:700px; height:150px; font-size: 24px; word-wrap:true; "/>
+    <div id="textDiv77"   style="display:none; width:700px; height:150px; font-size: 24px; word-wrap:true; "/>
        <input id="startValue11bb"  type="text" value="8" style="position:relative; top:25px; left: -35px; height:30px; width:150px; font-size:20px; text-align: center;border:none " onclick=""/>
        <br>
        <span style="font-size:120px; margin-left:5px; text-align: center;">&Sigma;</span>
@@ -6210,6 +6228,143 @@ volume of shell #8 = 5.65
 <br><br>
 
     </div> 
+
+
+
+
+
+
+
+<script>
+function hideshowparaboloid(num){
+   document.getElementById('GraphingCalculator2025_SolidRev6Div').style.height = "800px";
+   document.getElementById('GraphingCalculator2025_SolidRev6Div').style.width = "1500px";
+
+   if(num == 1){
+      document.getElementById('GraphingCalculator2025_SolidRev6Div').style.height = "40px";
+      document.getElementById('GraphingCalculator2025_SolidRev6Div').style.width = "80px";
+
+   }
+
+
+}
+
+
+   function originalregiononoff333(){
+       if(document.getElementById('originalregiononoff3').checked){
+           originalregion(1);
+       }
+       else{
+           originalregion(2);
+       }
+
+   }
+
+
+
+   function originalregion(num){
+      if(num == 1){
+         document.getElementById('originalregionOnOff').value = 'yes';
+         document.getElementById('originalregiononoff1').style.backgroundColor = 'yellow';
+         document.getElementById('originalregiononoff2').style.backgroundColor = "transparent";
+         document.getElementById('originalregiononoff3').checked = true;
+
+      }
+
+      if(num == 2){
+         document.getElementById('originalregionOnOff').value = 'no';
+         document.getElementById('originalregiononoff2').style.backgroundColor = 'yellow';
+         document.getElementById('originalregiononoff1').style.backgroundColor = "transparent";
+         document.getElementById('originalregiononoff3').checked = false;
+
+      }
+
+      SolidOfRevolution();
+
+   }
+
+</script>
+
+
+
+    <div id="GraphingCalculator2025_SolidRev6Div" style="position:absolute; left:630px; top:10px; width:1500px; height:1000px; font-size: 24px;padding-left:40px; word-wrap:true; border-style:solid; border-color: black;background-color:white; overflow:scroll"/>
+
+
+
+<input type="button" value="Show" onclick="hideshowparaboloid(2)" style="background-color:greenyellow; font-size:24px;height:30px; width:auto">
+
+    <input type="button" value="Hide" onclick="hideshowparaboloid(1)" style="background-color:greenyellow; font-size:24px;height:30px; width:auto;">
+
+<br><br>
+
+
+    <input type="button" value="Draw Sphere" onclick="document.getElementById('BothSolidsYesNo').value = 'no';SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:auto;">
+<input type="button" value="clear canvas" onclick="clearShading(100)" style="background-color:none; font-size:20px;height:40px">
+
+ <br><br>  
+    <span style="font-size: 32px"> Optimization: Cone Inside Sphere:<br></span> 
+    <span style="font-size: 24px"> height of cone =</span> 
+ 
+    <input type="button" value="&uarr;" onclick="SlicingchangeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+    <input type="button" value="&darr;" onclick="SlicingchangeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+<input id="SolidRevolutionStep22" type="text" value="15" onclick="SolidOfRevolutionSlicing44()" style="background-color: none; height:30px; width:60px; left:1000px; font-size:14px" />	
+
+    <input type="button" value="ith Cone" onclick="SlicingchangeValue22(3)" style="background-color:none; font-size:18px;height:40px; width:auto;">
+
+    <input type="button" value="set 0" onclick="document.getElementById('SolidRevolutionStep22').value = '0'" style="background-color:none; font-size:20px;height:40px; width:auto;">
+<br>
+<span style="font-size: 24px">Step size:</span> 
+<input id="SolidRevolutionStep22Stepsize" type="text" value="0.2" onclick="" style="background-color: none; height:30px; width:30px; left:1000px; font-size:14px" />	
+
+    <input type="button" value="0.1" onclick="document.getElementById('SolidRevolutionStep22Stepsize').value = '0.1'" style="background-color:none; font-size:20px;height:40px; width:auto;">
+    <input type="button" value="0.2" onclick="document.getElementById('SolidRevolutionStep22Stepsize').value = '0.2'" style="background-color:none; font-size:20px;height:40px; width:auto;">
+    <input type="button" value="0.5" onclick="document.getElementById('SolidRevolutionStep22Stepsize').value = '0.5'" style="background-color:none; font-size:20px;height:40px; width:auto;">
+    <input type="button" value="0.01" onclick="document.getElementById('SolidRevolutionStep22Stepsize').value = '0.01'" style="background-color:none; font-size:20px;height:40px; width:auto;">
+
+
+
+<br>
+<span style="font-size: 24px">Show calculations:</span> 
+<input type="checkbox" id="showcalculations22" checked style="width:30px; height:30px">
+
+
+<br><br>
+
+<div id="textDiv88"   style="width:600px; height:300px; top: 650px; left: 5px; border-width: 1px; border-color: none; font-size:28px; text-align:left" >
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+
+
+
+    <span style="font-size: 32px"> Optimization: Cone Inside Sphere:<br></span> 
+
+    <input type="button"  value="Optimization: Cone Inside Sphere" onclick="SolidOfRevolution()" style="color:green;background-color: #eae6e0; height:40px; left:1000px" />
+
+    <input type="button" value="&uarr;" onclick="changeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+    <input type="button" value="&darr;" onclick="changeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+
+<input id="SolidRevolutionStep" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:35px; width:40px; left:1000px; font-size:14px" />	
+
+<input type="button" value="window 1" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
+<br>
+
+<textarea id="ttrr2" style="width:10px; height:10px"></textarea>
+
+</div>
+
+
+
+
+
+
+
+
+</div>
 
 
 

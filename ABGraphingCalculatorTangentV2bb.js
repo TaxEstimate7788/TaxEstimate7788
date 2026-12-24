@@ -3144,6 +3144,24 @@
                     var pointSize = 2;
                 }
 
+                //text size;
+
+                if (document.getElementById("textsizeL").checked) {
+                    var TextSize = "30px Georgia";
+                }
+                else if (document.getElementById("textsizeM").checked) {
+                    var TextSize = "24px Georgia";
+                }
+                else if (document.getElementById("textsizeS").checked) {
+                    var TextSize = "18px Georgia";
+                }
+                else{
+                    var TextSize = "1px Georgia";
+
+                }
+
+
+
 
                 for (var i = 1; i <= 20; i++) {
                     ctx.font="12px Georgia";
@@ -3168,6 +3186,8 @@
                         var LocationX = xcoord + 25; 
                         var LocationY = ycoord - 10; 
 
+
+
                         //close point
                         if (OpenClose) {
                             var radius = pointSize;
@@ -3178,7 +3198,7 @@
                                     ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                                     ctx.strokeStyle = 'blue';
                                     Label = Cplusdeltasymbol;
-                                    ctx.font = "18px Georgia";
+                                    ctx.font = TextSize;
                                     var LocationX = xcoord;
                                     var LocationY = ycoord+20;
                                     ctx.fillStyle = 'green';
@@ -3194,7 +3214,7 @@
                                     ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                                     ctx.strokeStyle = 'blue';
                                     Label = 'x';
-                                    ctx.font = "18px Georgia";
+                                    ctx.font = TextSize;
                                     var LocationX = xcoord ;
                                     var LocationY = ycoord+20;
                                     ctx.fillStyle = 'green';
@@ -3210,7 +3230,7 @@
                                     ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                                     ctx.strokeStyle = 'blue';
                                     Label = '(x +'+ deltasymbol + 'x,'+'f(' + Cplusdeltasymbol + '))';
-                                    ctx.font = "18px Georgia";
+                                    ctx.font = TextSize;
                                     var LocationX = xcoord ;
                                     var LocationY = ycoord-15;
                                     ctx.fillStyle = 'green';
@@ -3226,7 +3246,7 @@
                                 ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                                 ctx.strokeStyle = 'blue';
                                 Label = '(x, f(x))';
-                                ctx.font = "18px Georgia";
+                                ctx.font = TextSize;
                                 var LocationX = xcoord ;
                                 var LocationY = ycoord+20;
                                 ctx.fillStyle = 'green';
@@ -3246,7 +3266,7 @@
                                     //ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                                     ctx.strokeStyle = 'red';
                                     Label = deltasymbol + 'x';
-                                    ctx.font = "18px Georgia";
+                                    ctx.font = TextSize;
                                     var LocationX = xcoord;
                                     var LocationY = ycoord - 10;
                                     ctx.fillStyle = 'red';
@@ -3264,7 +3284,7 @@
                                     //ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                                     ctx.strokeStyle = 'red';
                                     Label = deltasymbol + 'y=' + 'f(' + Cplusdeltasymbol + ') -f(x)';
-                                    ctx.font = "18px Georgia";
+                                    ctx.font = TextSize;
                                     var LocationX = xcoord + 70;
                                     var LocationY = ycoord;
                                     ctx.fillStyle = 'red';
@@ -3295,7 +3315,7 @@
                                     //ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                                     ctx.strokeStyle = 'blue';
                                     Label = deltasymbol + 'y='+'f(' + Cplusdeltasymbol + ') -f(x)';
-                                    ctx.font = "18px Georgia";
+                                    ctx.font = TextSize;
                                     var LocationX = xcoord + 75;
                                     var LocationY = ycoord;
                                     ctx.fillStyle = 'green';
@@ -3312,7 +3332,7 @@
                                     //ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                                     ctx.strokeStyle = 'blue';
                                     Label = deltasymbol + 'x';
-                                    ctx.font = "18px Georgia";
+                                    ctx.font = TextSize;
                                     var LocationX = xcoord;
                                     var LocationY = ycoord - 10;
                                     ctx.fillStyle = 'green';
@@ -3328,7 +3348,7 @@
                                     ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                                     Label = '';
                                     ctx.strokeStyle = 'aqua';
-                                    ctx.font = "18px Georgia";
+                                    ctx.font = TextSize;
                                     var LocationX = xcoord;
                                     var LocationY = ycoord + 25;
                                     ctx.fillStyle = 'green';
@@ -3387,7 +3407,7 @@
                                 ctx.strokeStyle = 'red';
                                 ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
                                 ctx.strokeStyle = 'red';
-                                ctx.font = "30px Georgia";
+                                ctx.font = TextSize;
                                 Label = '(' + x18  + ' , ' + y18  + ')' ;//'(' + Cplusdeltasymbol + ',' + 'f(' + Cplusdeltasymbol + '))';
                                 var LocationX = xcoord + 10;
                                 var LocationY = ycoord - 10;
@@ -3398,10 +3418,10 @@
 
                                 
                                 ctx.fillStyle = 'blue';
-                                Label = deltasymbol + 'x = ' + document.getElementById("deltaX").value;
-                                ctx.fillText(Label, 270, 475);
-                                Label = 'slope of secant line = ' + slopeSecant;
-                                ctx.fillText(Label, 270, 515);
+                                //Label = deltasymbol + 'x = ' + document.getElementById("deltaX").value;
+                                //ctx.fillText(Label, 270, 475);
+                                //Label = 'slope of secant line = ' + slopeSecant;
+                                //ctx.fillText(Label, 270, 515);
 
 
                                 ctx.font = "18px Georgia";
@@ -3409,13 +3429,13 @@
 
 
                             }
-                            else if (i == 19) {
+                            else if (i == 19) {//label x;
                                 ctx.beginPath();
                                 ctx.strokeStyle = 'aqua';
                                 ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
-                                ctx.strokeStyle = 'aqua';
-                                ctx.font = "18px Georgia";
-                                Label = 'c';
+                                ctx.strokeStyle = 'purple';
+                                ctx.font = TextSize;
+                                Label = 'x';
                                 var LocationX = xcoord;
                                 var LocationY = ycoord + 15;
                                 ctx.fillStyle = 'green';
@@ -3423,12 +3443,12 @@
                                 ctx.stroke();
                                 ctx.closePath();
                             }
-                            else if (i == 20) {
+                            else if (i == 20) {//label x+Δx;
                                 ctx.beginPath();
                                 ctx.strokeStyle = 'aqua';
                                 ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
-                                ctx.strokeStyle = 'aqua';
-                                ctx.font = "18px Georgia";
+                                ctx.strokeStyle = 'purple';
+                                ctx.font = TextSize;
                                 Label = Cplusdeltasymbol;
                                 var LocationX = xcoord;
                                 var LocationY = ycoord + 15;
@@ -9514,7 +9534,7 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
 
     function Example45(){
         document.getElementById('LimitFunction').value = 'Cos(x)+Sin(x)';
-        document.getElementById('limitvalue').value = '4.6';
+        document.getElementById('limitvalue2').value = '4.6';
         document.getElementById('deltaX2').value = '3';
         document.getElementById('xMinParameter').value = '-10';
         document.getElementById('xMaxParameter').value = 20;
@@ -9525,7 +9545,7 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
     
     function Example46(){
         document.getElementById('LimitFunction2').value = '0.1x²+1';
-        document.getElementById('limitvalue').value = '1';
+        document.getElementById('limitvalue2').value = '1';
         document.getElementById('deltaX').value = '6';
         document.getElementById('deltaXincrement').value='0.1';
         document.getElementById('xMinParameter').value = '-10';
@@ -9537,8 +9557,8 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
     }
 
     function Example47(){
-        document.getElementById('LimitFunction2').value = '0.3x²+1';
-        document.getElementById('limitvalue').value = '2';
+        document.getElementById('LimitFunction2').value = '0.1x³+1';
+        document.getElementById('limitvalue2').value = '2';
         document.getElementById('deltaX').value = '4.6';
         document.getElementById('deltaXincrement').value='0.1';
         document.getElementById('xMinParameter').value = '-10';
@@ -9552,34 +9572,58 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
  
 
     function Example48(){
-        document.getElementById('LimitFunction2').value = ' √ ̅(4x+2)';
-        document.getElementById('limitvalue').value = '2';
+        document.getElementById('LimitFunction2').value = ' √ ̅(x)';
+        document.getElementById('limitvalue2').value = '2';
         document.getElementById('deltaX').value = '4.6';
         document.getElementById('deltaXincrement').value='0.1';
-        document.getElementById('xMinParameter').value = '-10';
-        document.getElementById('xMaxParameter').value = 20;
+        document.getElementById('xMinParameter').value = '-5';
+        document.getElementById('xMaxParameter').value = 25;
         document.getElementById('yMinParameter').value = '-10';
         document.getElementById('yMaxParameter').value = 20;
 
         deltachange('1');
     }
 
-        function Example49(){
-        document.getElementById('LimitFunction2').value = 'Sin(x)';
-        document.getElementById('limitvalue').value = '2';
-        document.getElementById('deltaX').value = '4.6';
+  function Example49(){
+        document.getElementById('TableDeltaX55').innerHTML = 'f(x) = cos(x)';
+
+        document.getElementById('ExampleNumber44').value = 4;
+        document.getElementById('LimitFunction2').value = 'cos(x)';
+        document.getElementById('limitvalue2').value = 'π/6';
+        document.getElementById('deltaX').value = '0.1';
         document.getElementById('deltaXincrement').value='0.1';
-        document.getElementById('xMinParameter').value = '-10';
-        document.getElementById('xMaxParameter').value = 20;
-        document.getElementById('yMinParameter').value = '-10';
-        document.getElementById('yMaxParameter').value = 20;
+        document.getElementById('xMinParameter').value = -1.25;
+        document.getElementById('xMaxParameter').value = 6.25;
+        document.getElementById('yMinParameter').value = -2.5;
+        document.getElementById('yMaxParameter').value = 5;
 
         deltachange('1');
     }
 
-    function Example50(){
+
+  function Example50(){
+        document.getElementById('TableDeltaX55').innerHTML = 'f(x) = sin(x)';
+
+        document.getElementById('ExampleNumber44').value = 4;
+        document.getElementById('LimitFunction2').value = 'sin(x)';
+        document.getElementById('limitvalue2').value = 'π/6';
+        document.getElementById('deltaX').value = '0.1';
+        document.getElementById('deltaXincrement').value='0.1';
+        document.getElementById('xMinParameter').value = -1.25;
+        document.getElementById('xMaxParameter').value = 6.25;
+        document.getElementById('yMinParameter').value = -2.5;
+        document.getElementById('yMaxParameter').value = 5;
+
+        deltachange('1');
+    }
+
+
+
+
+
+    function Example51(){
         document.getElementById('LimitFunction2').value = 'Cos(x)+Sin(x)';
-        document.getElementById('limitvalue').value = '2';
+        document.getElementById('limitvalue').value = 'π/6';
         document.getElementById('deltaX').value = '3';
         document.getElementById('deltaXincrement').value='0.1';
         document.getElementById('xMinParameter').value = '-10';
@@ -9589,6 +9633,35 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
 
         deltachange('1');
     }
+
+
+
+function expandExponential(num) {
+  const str = String(num);
+  if (!str.includes('e') && !str.includes('E')) return str;
+
+  const [base, expStr] = str.toLowerCase().split('e');
+  const exp = parseInt(expStr, 10);
+  const [intPart, decPart = ''] = base.replace('-', '').split('.');
+  const sign = str.startsWith('-') ? '-' : '';
+  const digits = intPart + decPart;
+
+  if (exp > 0) {
+    const zerosNeeded = exp - decPart.length;
+    if (zerosNeeded >= 0) {
+      return sign + digits + '0'.repeat(zerosNeeded);
+    }
+    const splitIdx = intPart.length + exp;
+    return sign + digits.slice(0, splitIdx) + '.' + digits.slice(splitIdx);
+  } else {
+    const zerosNeeded = Math.abs(exp) - intPart.length;
+    if (zerosNeeded >= 0) {
+      return sign + '0.' + '0'.repeat(zerosNeeded) + digits;
+    }
+    const splitIdx = intPart.length + exp;
+    return sign + digits.slice(0, splitIdx) + '.' + digits.slice(splitIdx);
+  }
+}
 
 
     var stopmessage;
@@ -9658,14 +9731,21 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
     function deltachange(casenum) {
         //ClearGraphs();
         //clearcartesianpoint();        
-        var Cvalue = document.getElementById('limitvalue2').value;
-        var stepsize = document.getElementById('deltaXincrement').value;
-        var deltaX = document.getElementById('deltaX').value;
+
+
+        var Cvalue = FindValue(document.getElementById('limitvalue2').value);
+        var stepsize = FindValue(document.getElementById('deltaXincrement').value);
+        var deltaX = FindValue(document.getElementById('deltaX').value);
+
         var  CplusDeltaX = parseFloat(Cvalue) + parseFloat(deltaX);
+
+        //alert('deltaX11 = ' + deltaX);
 
 
         if (casenum == '1') {//manual simulation process
             deltaX = parseFloat(deltaX) + parseFloat(stepsize);
+            deltaX = Math.round(deltaX * 1000000000000) / 1000000000000;
+
             var  CplusDeltaX = parseFloat(Cvalue) + parseFloat(deltaX);
             if (parseFloat(deltaX) < 0.0001) { deltaX = 0.001; }
             document.getElementById('deltaX').value =  Math.round(deltaX * 1000000000000) / 1000000000000;
@@ -9676,12 +9756,17 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
             var  CplusDeltaX = parseFloat(Cvalue) + parseFloat(deltaX);
             document.getElementById('deltaX').value =  Math.round(deltaX * 1000000000000) / 1000000000000;
         }
-
         else if (casenum == '3') {//automatic simulation process
             //deltaX = parseFloat((deltaX).toFixed(10));
             //CplusDeltaX = parseFloat((CplusDeltaX.toString).toFixed(10));
         }
         
+       if (casenum == 4) {//automatic simulation process
+            //deltaX = parseFloat(deltaX.toFixed(10));
+            //CplusDeltaX = parseFloat((CplusDeltaX.toString).toFixed(10));
+        }
+        
+        //alert('deltaX22 = ' + deltaX);
 
         document.getElementById('Point19X').value = Cvalue;
         document.getElementById('Point19Y').value = 0;
@@ -9714,7 +9799,10 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         while (InputExpression.indexOf("Log") > -1) {
             InputExpression = processlog(InputExpression);
         }
+
         InputExpression = replaceAll(InputExpression, 'LLL', 'LOG');
+        InputExpression33 = replaceAll(InputExpression, 'x', Cvalue);
+
 
         //(c+dx, f(c+dx)
         var x2 =  CplusDeltaX;
@@ -9785,9 +9873,10 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         var dy = parseFloat(y2) - parseFloat(y1);
         CplusDeltaX = Math.round(CplusDeltaX * 10000000000) / 10000000000;
         dy = Math.round(dy * 10000000000) / 10000000000;
+
         slopesecantline = Math.round(slopesecantline * 10000000000) / 10000000000;
         document.getElementById('TableDataLimitY1D').innerHTML = '<br><br>x = ' + x1 + '<br>';
-        document.getElementById('TableDataLimitY1D').innerHTML += 'f(x) =' + y1+ '<br>';
+        document.getElementById('TableDataLimitY1D').innerHTML += 'f(x) = ' + InputExpression33 + ' = ' + y1+ '<br>';
 
         document.getElementById('TableDataLimitY1D').innerHTML += 'x +' + deltasymbol + 'x = ' + CplusDeltaX + '<br>';
         document.getElementById('TableDataLimitY1D').innerHTML += 'f(x +' + deltasymbol + 'x) = ' + y2+ '<br>';
@@ -9795,15 +9884,67 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         var text = 'Slope of secant line = ' + deltasymbol + 'y/' + deltasymbol + 'x = ' + slopesecantline+ '<br><br>';
 
         
-        document.getElementById('TableDataLimitY1D').innerHTML += '<br>' + '<img src="ABGraphingCalculatorTangentV2bbimage01.png" alt="001111" />' + '<span style="position:relative; top:-33px"> ' + slopesecantline + '</span>' + '<br><br>';
+        //document.getElementById('TableDataLimitY1D').innerHTML += '<br>9999999' + '<img src="ABGraphingCalculatorTangentV2bbimage01.png" alt="001111" />' + '<span style="position:relative; top:-33px"> ' + slopesecantline + '</span>' + '<br><br>';
+
+deltaX = Math.round(deltaX * 1000000000000) / 1000000000000;
+
+var deltaXlong = deltaX;
+
+//alert('deltaX......'+deltaX);
+
+if((deltaX.toString()).indexOf('0.0000') > -1 || (deltaX.toString()).indexOf('e') > -1 ){
+
+
+
+
+//alert('ppppppppppppp');
+
+
+
+
+    var deltaXlong = expandExponential(deltaX);
+}
+
+
+var dyLong = expandExponential(dy);
+
+
+
+document.getElementById('fx7788').innerHTML =  dyLong ;
+
+document.getElementById('fx7799').innerHTML =  deltaXlong ;//Math.round(deltaX * 10000000000) / 10000000000;
+
+document.getElementById('fx7766').innerHTML =  ' = ' + Math.round(slopesecantline * 10000000000) / 10000000000;
+
+document.getElementById('TableDeltaX44').innerHTML = 'Δx = ' + deltaXlong + '<br><br>';
+document.getElementById('TableDeltaX44').innerHTML += 'slope of secant line = ' + Math.round(slopesecantline * 10000000000) / 10000000000;
+
+if(document.getElementById('ExampleNumber44').value == 1){
+    var yy = Math.pow(2.718281828459045, Cvalue);   
+    document.getElementById('TableDataLimitY1D33').innerHTML = 'Note: e<sup>x</sup> = e<sup>' + Cvalue + '</sup> = ' + yy;
+}
+
+if(document.getElementById('ExampleNumber44').value == 2){
+    var yy = 1/Cvalue;    
+
+    document.getElementById('TableDataLimitY1D33').innerHTML = 'Note: 1/x = 1/' + Cvalue + ' = ' + yy;
+
+}
+
+if(document.getElementById('ExampleNumber44').value == 3){
+    var yy = Math.cos(Cvalue);  
+    document.getElementById('TableDataLimitY1D33').innerHTML = 'Note: cos(x) = cos(' + Cvalue + ') = ' + yy;
+}
+
 
 
 
 
         var text22 = '<br><br>Note: As '+deltasymbol+'x approaches 0, the secant line approaches the tangent line. ';
-        document.getElementById('TableDataLimitY1D').innerHTML += text22;
+        document.getElementById('TableDataLimitY1D22').innerHTML = text22;
+
         var text22 = '<br>Hence, slope of the secant line approaches the slope of tangent line.<br><br>';
-        document.getElementById('TableDataLimitY1D').innerHTML += text22;
+        document.getElementById('TableDataLimitY1D22').innerHTML += text22;
 
 
          //document.getElementById('TableDataLimitY1D').innerHTML += text;

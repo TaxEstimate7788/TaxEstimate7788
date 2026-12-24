@@ -5698,23 +5698,61 @@ volume of shell #8 = 106.3969
 
 
 <script>
+
 function hideshowparaboloid(num){
-   document.getElementById('SolidofRevolutionDiv').style.height = "800px";
-   document.getElementById('SolidofRevolutionDiv').style.width = "1500px";
+   document.getElementById('GraphingCalculator2025_SolidRev6Div').style.height = "800px";
+   document.getElementById('GraphingCalculator2025_SolidRev6Div').style.width = "1500px";
 
    if(num == 1){
-      document.getElementById('SolidofRevolutionDiv').style.height = "40px";
-      document.getElementById('SolidofRevolutionDiv').style.width = "80px";
+      document.getElementById('GraphingCalculator2025_SolidRev6Div').style.height = "40px";
+      document.getElementById('GraphingCalculator2025_SolidRev6Div').style.width = "80px";
 
    }
 
 
 }
 
+
+   function originalregiononoff333(){
+       if(document.getElementById('originalregiononoff3').checked){
+           originalregion(1);
+       }
+       else{
+           originalregion(2);
+       }
+
+   }
+
+
+
+   function originalregion(num){
+      if(num == 1){
+         document.getElementById('originalregionOnOff').value = 'yes';
+         document.getElementById('originalregiononoff1').style.backgroundColor = 'yellow';
+         document.getElementById('originalregiononoff2').style.backgroundColor = "transparent";
+         document.getElementById('originalregiononoff3').checked = true;
+
+      }
+
+      if(num == 2){
+         document.getElementById('originalregionOnOff').value = 'no';
+         document.getElementById('originalregiononoff2').style.backgroundColor = 'yellow';
+         document.getElementById('originalregiononoff1').style.backgroundColor = "transparent";
+         document.getElementById('originalregiononoff3').checked = false;
+
+      }
+
+      SolidOfRevolution();
+
+   }
+
 </script>
 
 
-<div id="SolidofRevolutionDiv" style=" position: absolute; height:800px; left: 580px;top: 5px; width: 1500px; background-color: white;border-style: solid;border-color: black ; overflow:scroll; font-size:24px; padding:10px">
+</script>
+
+
+<div id="GraphingCalculator2025_SolidRev6Div" style=" position: absolute; height:800px; left: 580px;top: 5px; width: 1500px; background-color: white;border-style: solid;border-color: black ; overflow:scroll; font-size:24px; padding:10px">
 
     <input type="button" value="Show" onclick="hideshowparaboloid(2)" style="background-color:greenyellow; font-size:24px;height:30px; width:auto">
 
@@ -5728,54 +5766,27 @@ Volume of Cylindrical Shell = 2&pi; ∙(average radius)∙(height)∙(thickness)
 
 
 <br>
+<input type="button" value="Set View Window" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
 
-    <input type="button"  value="Draw Bounded Region" onclick="OriginalRegionOnly()" style="color:green;background-color: #eae6e0; height:40px; left:1000px" />
+    <input type="button" value="Draw Enclosed Region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:20px;height:40px; width:auto;">
 
-    <input type="button" value="&uarr;" onclick="changeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-    <input type="button" value="&darr;" onclick="changeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-
-<input id="SolidRevolutionStep" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:35px; width:40px; left:1000px; font-size:14px" />	
-    <input type="button" value="ith Cylindrical shell" onclick="SlicingchangeValue22(3)" style="background-color:none; font-size:24px;height:40px; width:auto;">
-
-<input type="button" value="clear canvas" onclick="clearShading(100)" style="background-color:none; font-size:20px;height:40px">
-<input type="button" value="window 1" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
-<input id="innercylinderflag" type="text" value="gray" onclick="" style="color:white; background-color:white; width:10px; font-size:20px;height:10px">
-
-
+    <input type="button" value="Draw Solid of Revolution" onclick="document.getElementById('BothSolidsYesNo').value = 'no';SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:auto;">
 
 
 <br><br> 
-    <input type="button" value="Inner Solid" onclick="document.getElementById('BothSolidsYesNo').value = 'no'; paraboloidOnly()" style="background-color:none; font-size:22px;height:40px; width:200px;">
 
-    <input type="button" value="Outer Solid" onclick="document.getElementById('BothSolidsYesNo').value = 'no'; SolidOfRevolution44()" style="background-color:none; font-size:22px;height:40px; width:200px;">
+    <input id="originalregiononoff1" type="button" value="Turn on original region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:22px;height:40px; width:250px;">
 
-
-    <input type="button" value="Both Solids" onclick="document.getElementById('BothSolidsYesNo').value = 'no';SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:200px;">
-
-    <input type="button" value="Paraboloid Only" onclick="paraboloidOnly()" style="background-color:none; font-size:22px;height:40px; width:200px;">
+    <input id="originalregiononoff2"  type="button" value="Turn off original region" onclick="document.getElementById('BothSolidsYesNo').value = 'no';SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:250px;">
 
 
- <br><br>  
+    <input id="originalregiononoff3"  type="checkbox" onclick="originalregiononoff333()" style="height: 25px; width: 25px;">
 
-    <input type="button" value="Draw original region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:20px;height:40px; width:auto;">
-    <input type="button" value="Draw original region(2)" onclick="OriginalRegionOnly22()" style="background-color:none; font-size:20px;height:40px; width:auto;">
+<br><br>
 
-    <input type="button" value="clear textDiv2" onclick="document.getElementById('textDiv2').innerHTML = ''" style="background-color:none; font-size:20px;height:40px; width:auto;">
-
+<input type = 'text' id="originalregionOnOff" value = 'no'  style="width:10px; height:10px; display:none">
 
 
-<br><br> 
-    <input type="button" id="Turnonoriginalregion" value="Turn on original region" onclick="originalregion(1)" style="background-color:none; font-size:22px;height:40px; width:250px;">
-
-
-    <input type="button" id="Turnofforiginalregion"  value="Turn off original region" onclick="originalregion(2)" style="background-color:none; font-size:22px;height:40px; width:250px;">
-<input type = 'text' id="originalregionOnOff" value = 'no'  style="width:50px; height:10px">
-   <input type = 'text' id="BothSolidsYesNo" value = 'no'  style="width:10px; height:10px">
-
-
-
-
- <br><br>  
     <span style="font-size: 32px"> Slicing Solid of Revolution Into Cylindrical Shells:<br></span> 
     <input type="button" value="&uarr;" onclick="SlicingchangeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
     <input type="button" value="&darr;" onclick="SlicingchangeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
@@ -5891,6 +5902,82 @@ Volume of Cylindrical Shell = 2&pi; ∙(average radius)∙(height)∙(thickness)
 
 <h1>Summary:</h1>
     <img src="solidofrevolution11image01.png" alt="solidofrevolution1image01" style=""/>
+
+
+
+
+<div style="font-size: 24px; width:1000px">
+google colab revolve region bounded by y= 0.5x^2 + 2, y = 0, x = 0 and x = 4 around the vertical line x = 0 from x = 0  to x = 4
+<br>
+<img src="Google_Colab_SOR_11.png" alt="Google_Colab_SOR_11" />
+
+<br><br><br><br><br><br><br><br><br>
+</div>
+
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+    <input type="button" value="Draw original region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:20px;height:40px; width:auto;">
+    <input type="button" value="Draw original region(2)" onclick="OriginalRegionOnly22()" style="background-color:none; font-size:20px;height:40px; width:auto;">
+
+    <input type="button" value="clear textDiv2" onclick="document.getElementById('textDiv2').innerHTML = ''" style="background-color:none; font-size:20px;height:40px; width:auto;">
+
+
+<br><br>
+
+    <input type="button"  value="Draw Bounded Region" onclick="OriginalRegionOnly()" style="color:green;background-color: #eae6e0; height:40px; left:1000px" />
+
+
+
+    <input type="button" value="&uarr;" onclick="changeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+    <input type="button" value="&darr;" onclick="changeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+
+
+
+
+
+
+<input id="SolidRevolutionStep" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:35px; width:40px; left:1000px; font-size:14px" />	
+    <input type="button" value="ith Cylindrical shell" onclick="SlicingchangeValue22(3)" style="background-color:none; font-size:24px;height:40px; width:auto;">
+
+<input type="button" value="clear canvas" onclick="clearShading(100)" style="background-color:none; font-size:20px;height:40px">
+
+
+
+
+<input id="innercylinderflag" type="text" value="gray" onclick="" style="color:white; background-color:white; width:10px; font-size:20px;height:10px">
+
+
+
+
+<br><br> 
+    <input type="button" value="Inner Solid" onclick="document.getElementById('BothSolidsYesNo').value = 'no'; paraboloidOnly()" style="background-color:none; font-size:22px;height:40px; width:200px;">
+
+    <input type="button" value="Outer Solid" onclick="document.getElementById('BothSolidsYesNo').value = 'no'; SolidOfRevolution44()" style="background-color:none; font-size:22px;height:40px; width:200px;">
+
+
+
+    <input type="button" value="Paraboloid Only" onclick="paraboloidOnly()" style="background-color:none; font-size:22px;height:40px; width:200px;">
+
+
+ <br><br>  
+
+
+
+<br><br> 
+    <input type="button" id="Turnonoriginalregion" value="Turn on original region" onclick="originalregion(1)" style="background-color:none; font-size:22px;height:40px; width:250px;">
+
+
+    <input type="button" id="Turnofforiginalregion"  value="Turn off original region" onclick="originalregion(2)" style="background-color:none; font-size:22px;height:40px; width:250px;">
+<input type = 'text' id="originalregionOnOff" value = 'no'  style="width:50px; height:10px">
+   <input type = 'text' id="BothSolidsYesNo" value = 'no'  style="width:10px; height:10px">
 
 
 

@@ -226,7 +226,7 @@
 	
 
 
-<form id = "RightSideForm" method="post" action="" style=" position: absolute;left: 640px;top: 5px; width: 620px; background-color: white;">
+<form id = "RightSideForm" method="post" action="" style=" position: absolute;left: 640px;top: 5px; width: 620px; background-color: white; height:1000px; overflow:scroll ">
 <!--tracing options-->
 <div id="tracingpanel" style="z-index: 98;height: 800px;padding-left:5px;position: absolute;top: 10px;left: 1px;background-color:white;display: none; color: black; font-family: black; font-weight: bold; font-size: 20px; border-style: solid; border-color: green">		
 </div>
@@ -964,14 +964,15 @@ function delay(time) {
 
 
 function Subinterval(nn){//image 31;
+
    document.getElementById('textDiv22').style.display = 'none';
   
    document.getElementById('SolidRevolutionStep').value = 34; 
 
    delay(2000).then(() => Subinterval22(nn));
+   //Subinterval22(nn);
 
    document.getElementById('textDiv22').style.display = 'none';
-
 
    SolidOfRevolution();
 
@@ -979,7 +980,247 @@ function Subinterval(nn){//image 31;
 }
 
 
+function draw9slices(){//estimate;Slice solid of revolution into
+   //alert('draw9slices');
+
+   document.getElementById('limitvalue3').value = '9';
+   document.getElementById('textDiv22').style.display = 'none';
+
+   var xRminn = parseFloat(document.getElementById('xMinParameter').value);
+   var xRmaxx = parseFloat(document.getElementById('xMaxParameter').value);
+   var yRminn = parseFloat(document.getElementById('yMinParameter').value);
+   var yRmaxx = parseFloat(document.getElementById('yMaxParameter').value);
+
+   var dy = 540 / (yRmaxx - yRminn);
+   var dx = 540 / (xRmaxx - xRminn);
+
+   var x0 = Math.abs(xRminn * dx);
+   var y0 = Math.abs(yRmaxx * dy);
+
+   var InputExpression = document.getElementById('LimitFunction').value;
+   var aa = parseFloat(document.getElementById('limitvalue1').value);
+   var bb = parseFloat(document.getElementById('limitvalue2').value);
+   var nn = parseInt(document.getElementById('limitvalue3').value);
+   var deltaX = (bb - aa) / nn;
+   var deltaX22 = 8 / nn;
+   nn = 9;
+
+
+var i = 2;
+        var leftval = aa + (i - 1) * deltaX22+0.40;
+        var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+        var radius = FindValue(temp1);
+ 	var hh2 = (i-1)*deltaX22+0.10;
+  	var kk2 = 0;
+  	var aa2 = 0.6;
+  	var bb2 = radius;
+  	var Tmin = 2.5;
+  	var Tmax = 3.8;
+
+  	var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+  	document.getElementById('shadingbin13').checked = 'true';//purple;
+   	document.getElementById('textareaShade13').value = data88 +  ";;;";
+   	document.getElementById('lineWidth').value = 4;
+   	document.getElementById('GlobalAlpha').value = 1;
+   	document.getElementById('StrokeStyle').value = 'black';
+   	document.getElementById('DashedLine').value = 'no';
+   	shade22();
+
+
+
+var i = 3;
+        var leftval = aa + (i - 1) * deltaX22+0.40;
+        var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+        var radius = FindValue(temp1);
+ 	var hh2 = (i-1)*deltaX22+0.23;
+  	var kk2 = 0;
+  	var aa2 = 0.6;
+  	var bb2 = radius;
+  	var Tmin = 2.0;
+  	var Tmax = 4.3;
+
+  	var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+  	document.getElementById('shadingbin13').checked = 'true';//purple;
+   	document.getElementById('textareaShade13').value = data88 +  ";;;";
+   	document.getElementById('lineWidth').value = 4;
+   	document.getElementById('GlobalAlpha').value = 1;
+   	document.getElementById('StrokeStyle').value = 'black';
+   	document.getElementById('DashedLine').value = 'no';
+   	shade22();
+
+
+
+
+var i = 4;
+        var leftval = aa + (i - 1) * deltaX22+0.40;
+        var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+        var radius = FindValue(temp1);
+ 	var hh2 = (i-1)*deltaX22+0.33;
+  	var kk2 = 0;
+  	var aa2 = 0.6;
+  	var bb2 = radius;
+  	var Tmin = 1.8;
+  	var Tmax = 4.5;
+
+  	var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+  	document.getElementById('shadingbin13').checked = 'true';//purple;
+   	document.getElementById('textareaShade13').value = data88 +  ";;;";
+   	document.getElementById('lineWidth').value = 4;
+   	document.getElementById('GlobalAlpha').value = 1;
+   	document.getElementById('StrokeStyle').value = 'black';
+   	document.getElementById('DashedLine').value = 'no';
+   	shade22();
+
+
+
+
+var i = 5;
+        var leftval = aa + (i - 1) * deltaX22+0.40;
+        var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+        var radius = FindValue(temp1);
+ 	var hh2 = (i-1)*deltaX22+0.47;
+  	var kk2 = 0;
+  	var aa2 = 0.6;
+  	var bb2 = radius;
+  	var Tmin = 1.6;
+  	var Tmax = 4.6;
+
+  	var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+  	document.getElementById('shadingbin13').checked = 'true';//purple;
+   	document.getElementById('textareaShade13').value = data88 +  ";;;";
+   	document.getElementById('lineWidth').value = 4;
+   	document.getElementById('GlobalAlpha').value = 1;
+   	document.getElementById('StrokeStyle').value = 'black';
+   	document.getElementById('DashedLine').value = 'no';
+   	shade22();
+
+
+
+var i = 6;
+        var leftval = aa + (i - 1) * deltaX22+0.40;
+        var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+        var radius = FindValue(temp1);
+ 	var hh2 = (i-1)*deltaX22+0.57;
+  	var kk2 = 0;
+  	var aa2 = 0.6;
+  	var bb2 = radius;
+  	var Tmin = 1.6;
+  	var Tmax = 4.6;
+
+  	var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+  	document.getElementById('shadingbin13').checked = 'true';//purple;
+   	document.getElementById('textareaShade13').value = data88 +  ";;;";
+   	document.getElementById('lineWidth').value = 4;
+   	document.getElementById('GlobalAlpha').value = 1;
+   	document.getElementById('StrokeStyle').value = 'black';
+   	document.getElementById('DashedLine').value = 'no';
+   	shade22();
+
+
+
+
+var i = 7;
+        var leftval = aa + (i - 1) * deltaX22+0.40;
+        var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+        var radius = FindValue(temp1);
+ 	var hh2 = (i-1)*deltaX22+0.57;
+  	var kk2 = 0;
+  	var aa2 = 0.6;
+  	var bb2 = radius;
+  	var Tmin = 1.6;
+  	var Tmax = 4.6;
+
+  	var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+  	document.getElementById('shadingbin13').checked = 'true';//purple;
+   	document.getElementById('textareaShade13').value = data88 +  ";;;";
+   	document.getElementById('lineWidth').value = 4;
+   	document.getElementById('GlobalAlpha').value = 1;
+   	document.getElementById('StrokeStyle').value = 'black';
+   	document.getElementById('DashedLine').value = 'no';
+   	shade22();
+
+
+
+
+
+var i = 8;
+        var leftval = aa + (i - 1) * deltaX22+0.40;
+        var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+        var radius = FindValue(temp1);
+ 	var hh2 = (i-1)*deltaX22+0.57;
+  	var kk2 = 0;
+  	var aa2 = 0.6;
+  	var bb2 = radius;
+  	var Tmin = 1.6;
+  	var Tmax = 4.6;
+
+  	var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+  	document.getElementById('shadingbin13').checked = 'true';//purple;
+   	document.getElementById('textareaShade13').value = data88 +  ";;;";
+   	document.getElementById('lineWidth').value = 4;
+   	document.getElementById('GlobalAlpha').value = 1;
+   	document.getElementById('StrokeStyle').value = 'black';
+   	document.getElementById('DashedLine').value = 'no';
+   	shade22();
+
+
+
+
+var i = 9;
+        var leftval = aa + (i - 1) * deltaX22+0.40;
+        var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+        var radius = FindValue(temp1);
+ 	var hh2 = (i-1)*deltaX22+0.57;
+  	var kk2 = 0;
+  	var aa2 = 0.6;
+  	var bb2 = radius;
+  	var Tmin = 1.6;
+  	var Tmax = 4.6;
+
+  	var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+  	document.getElementById('shadingbin13').checked = 'true';//purple;
+   	document.getElementById('textareaShade13').value = data88 +  ";;;";
+   	document.getElementById('lineWidth').value = 4;
+   	document.getElementById('GlobalAlpha').value = 1;
+   	document.getElementById('StrokeStyle').value = 'black';
+   	document.getElementById('DashedLine').value = 'no';
+   	shade22();
+
+
+
+
+
+return;
+
+      for (var i = 2; i <= nn; i++){
+        var leftval = aa + (i - 1) * deltaX22+0.40;
+        var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+        var radius = FindValue(temp1);
+ 	var hh2 = (i-1)*deltaX22+0.43;
+  	var kk2 = 0;
+  	var aa2 = 0.6;
+  	var bb2 = radius;
+  	var Tmin = 1.6;
+  	var Tmax = 4.6;
+  	var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+  	document.getElementById('shadingbin6').checked = 'true';//purple;
+   	document.getElementById('textareaShade6').value = data88 +  ";;;";
+   	document.getElementById('lineWidth').value = 2;
+   	document.getElementById('GlobalAlpha').value = 1;
+   	document.getElementById('StrokeStyle').value = 'green';
+   	document.getElementById('DashedLine').value = 'no';
+   	shade22();
+      }
+
+//alert('draw9slices22222');
+
+
+}
+
+
+
 function Subinterval22(nn){//image 31;
+
    document.getElementById('textDiv22').style.display = 'none';
 
    var xRminn = parseFloat(document.getElementById('xMinParameter').value);
@@ -1068,6 +1309,8 @@ document.getElementById('textDiv66').innerHTML = '';
 
       return;
    }
+
+
 
 document.getElementById('textDiv66').innerHTML = '';
 
@@ -1336,9 +1579,9 @@ function numberWithCommas(num) {
 
 
 
+   function SlicingchangeValue22bb(num){//for thick slices estimate ;
 
-
-   function SlicingchangeValue22bb(num){//for thick slices ;
+     
 
      document.getElementById('solidofrevolution1image04').style.display = 'inline-block';
 
@@ -1354,6 +1597,7 @@ function numberWithCommas(num) {
 
       //SolidOfRevolutionSlicing();//image 31;
       document.getElementById('SolidRevolutionStep').value = 34; 
+
       SolidOfRevolution();
 
    }
@@ -1782,7 +2026,7 @@ function numberWithCommas(num) {
 </fieldset>		
 
 
-<div style="position: absolute; left: 10px; top: 1730px;   width:560px; height: 155px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; " >		
+<div style="position: absolute; left: 10px; top: 920px;   width:560px; height: 155px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; " >		
 <div>
 
     <span style= "font-size:18px">Location of Mouse Over Chart:<br></span>		
@@ -2272,7 +2516,7 @@ onclick="document.getElementById('rot').style.transform='rotateX(240deg)'"/>
 </div>
 
 
-<div  style="position: absolute; top: 860px; left: 10px; width:550px; background-color: white; height:70px;font-size: 20px; border-style: solid;border-color: black ;  " />		 		
+<div  style="position: absolute; top: 840px; left: 10px; width:550px; background-color: white; height:70px;font-size: 20px; border-style: solid;border-color: black ;  " />		 		
 
 
 <input type="button"  value="Submit" onclick="GraphingCalculator()"  style=" top: 630px; left: 10px; width:100px; background-color: #ffd800; height:30px;font-size: 14px ; " />		 		
@@ -4254,9 +4498,12 @@ var slicethickness = 14;
 
 
 
-function SolidOfRevolution(){//Shading Feature ;
+function SolidOfRevolution(){//Shading Feature estimate;
 
    clearShading(100);
+
+   if(document.getElementById('Draw9slices').checked){draw9slices();}
+
    document.getElementById('TextBoxForCartesianGraph1').value = '';
    document.getElementById('TextBoxForCartesianGraph4').value = '';
 
@@ -4329,6 +4576,10 @@ function SolidOfRevolution(){//Shading Feature ;
 
    var data44 = '';
    var tt2 = parseFloat(document.getElementById('SolidRevolutionStep').value);
+
+   //alert('tt2........' + tt2);
+
+
    if(tt2 <= 0){return;}
 
    var xx1 = 9 + tt2/10;
@@ -4421,7 +4672,6 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
 
    tt2 = parseFloat(document.getElementById('SolidRevolutionStep').value);
    if(tt2 <= 10){return};
-
 
 
 
@@ -4544,10 +4794,12 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
 
 
    tt2 = parseFloat(document.getElementById('SolidRevolutionStep').value);
+ 
    if(tt2 <= 20){  return};
 
 
 
+   //alert('shading part 3............' + tt2);
 
 
 //********** shading part 3 **************************;
@@ -4706,6 +4958,7 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
 //GenerateCartesianDataRightToLeft(InputExpression, min, max);
 
 
+   //alert('shading part 4..............' + tt2);
 
 
 //********** shading part 4 **************************;
@@ -4845,8 +5098,9 @@ document.getElementById('textareaShade6').value = xt1 + ";" + yt1 + ";;;" + xt2 
    shade11();  shade11();shade11();
 
 
+   //alert('shading part 5555.........' + tt2);
 
-    var nn = document.getElementById('SolidRevolutionStep22bb').value;
+    var nn = document.getElementById('SolidRevolutionStep22bb').value;//specifies what cylinder to draw; 
 
     SolidOfRevolutionSlicing(nn);//image 31;
 
@@ -5086,9 +5340,9 @@ function GenerateCartesianDataRightToLeft(InputExpression, min, max) {
 
 
 <div id="textDiv33"   style="width:540px; height:100px; position: absolute; top: 650px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
-   0
+   
 </div>
-<div id="textDiv44"   style="width:540px; height:100px; position: absolute; top: 1400px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
+<div id="textDiv44"   style="display:none;width:540px; height:100px; position: absolute; top: 1400px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
 volume of disk 1 = 6.283185307179587 <br>
 volume of disk 2 = 18.849555921538755 <br>
 volume of disk 3 = 31.415926535897935 <br>
@@ -5104,7 +5358,7 @@ sum of volumes of disks = 508.93800988154646
 
 </div>
 
-<div id="textDiv55"   style="width:540px; height:100px; position: absolute; top: 1400px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
+<div id="textDiv55"   style="display:none; width:540px; height:100px; position: absolute; top: 1400px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
 
 <table border="1" >
 <tr><td>Number of Subintervals</td><td>Sum of Volumes of Disks</td></tr>
@@ -5129,7 +5383,7 @@ Exact Answer = 162π = 508.93800988154646
 
 
 
-<div id="textDiv66"   style="width:540px; height:250px;overflow:scroll; position: absolute; top: 400px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:left; display:none" >
+<div id="textDiv66"   style="display:none;width:540px; height:250px;overflow:scroll; position: absolute; top: 400px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:left; display:none" >
 volume of disk 4 = 43.9822971502571 <br>
 volume of disk 5 = 56.54866776461626 <br>
 volume of disk 6 = 69.11503837897546 <br>
@@ -5139,7 +5393,7 @@ volume of disk 9 = 106.81415022205297
 
 </div>
 
-    <div id="textDiv77"   style="width:700px; height:150px; font-size: 24px; word-wrap:true; "/>
+    <div id="textDiv77"   style="display:none; width:700px; height:150px; font-size: 24px; word-wrap:true; "/>
        <input id="startValue11bb"  type="text" value="9" style="position:relative; top:25px; left: -35px; height:30px; width:150px; font-size:20px; text-align: center;border:none " onclick=""/>
        <br>
        <span style="font-size:120px; margin-left:5px; text-align: center;">&Sigma;</span>
@@ -5183,7 +5437,7 @@ function hideshowparaboloid(num){
 
 
  
-<div id="SolidofRevolutionDiv" style=" position: absolute; height:800px; left: 580px;top: 5px; width: 1500px; background-color: white;border-style: solid;border-color: black ; overflow:scroll; font-size:24px">
+<div id="SolidofRevolutionDiv" style=" position: absolute; padding-left:30px ;height:800px; left: 580px;top: 5px; width: 1500px; background-color: white;border-style: solid;border-color: black ; overflow:scroll; font-size:24px">
     <input type="button" value="Show" onclick="hideshowparaboloid(2)" style="background-color:greenyellow; font-size:24px;height:30px; width:auto">
 
     <input type="button" value="Hide" onclick="hideshowparaboloid(1)" style="background-color:greenyellow; font-size:24px;height:30px; width:auto;">
@@ -5197,7 +5451,9 @@ function hideshowparaboloid(num){
     <span style="font-size: 32px"> Solid of Revolution:</span>  <br> 
 <input type="button" value="Set Graph Window" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
 
-    <input type="button"  value="Draw Bounded Region" onclick="SolidOfRevolution()" class="btswhite" style="color:green;background-color: #eae6e0; height:40px; left:1000px" />
+    <input type="button"  value="Draw Bounded Region" onclick="SolidOfRevolution()" style="background-color: none; height:40px; left:1000px; font-size:20px; width: auto" />
+
+
 
 
 <br><br>
@@ -5215,7 +5471,7 @@ function hideshowparaboloid(num){
 
 <br><br>
 
-    <span style="font-size: 24px"> Slice solid of revolution into <i>n</i> slice:</span> 
+    <span style="font-size: 24px"> Slice solid of revolution into <i>n</i> slices:</span> 
 
         <input type="button" value= "9" class="submit" style="height: 35px; width: 35px;  		
                     background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '9'; Subinterval(9)"/>   	
@@ -5240,7 +5496,10 @@ Estimate Volume of Slice/Disk With Cylinder:
     <input type="button" value="&darr;" onclick="SlicingchangeValue22bb(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
 <input id="SolidRevolutionStep22bb" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:35px; width:30px; left:1000px; font-size:14px" />	
     <input type="button" value="ith slice" onclick="document.getElementById('SolidRevolutionStep22').value = 5;SolidOfRevolutionSlicing(100)" style="background-color:none; font-size:24px;height:40px; width:auto;">
-(Only for the case with 9 slices)
+<input type="checkbox" id="Draw9slices" onclick="" style = "width:25px; height:25px"/>on/off
+
+
+<br>(Only for the case with 9 slices)
 
 <br>
 <div id="solidofrevolution1image04" style="display:none">
@@ -5281,49 +5540,49 @@ Estimate Volume of Slice/Disk With Cylinder:
     <input type="button" value= "&darr;"    title="Decrease number of segments."  style=" top: 250px; left: 575px;height: 35px; width: 35px;  background-color: Lime; text-align: left" onclick="shellrectangle('2')"/>	
     
     <br>         
-    <span style="font-size: 24px"><i>n</i> = number of disks or slices = 
+    <span style="font-size: 24px"><i>n</i> = number of disks or slices77 = 
     <input type="hidden" value= "0.25" id="ellipseFactor"   title="Decrease number of segments."  style=" top: 250px; left: 575px;height: 35px; width: 100px;  background-color: beige; text-align: left" onclick="changeNumSegments(2)"/>	
 
         <input type="button" value= "9" class="submit" style="height: 35px; width: 35px;  		
-                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '9'; Subinterval(9)"/>   	
+                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '9'; FindArea55()"/>   	
 
         <input type="button" value= "18" class="submit" style="height: 35px; width: 35px;  		
-                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '18'; Subinterval(18)"/>   	
+                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '18'; FindArea55()"/>   	
 
         <input type="button" value= "36" class="submit" style="height: 35px; width: 35px;  		
-                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '36'; Subinterval(36)"/>   	
+                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '36'; FindArea55()"/>   	
 
 
 
         <input type="button" value= "90" class="submit" style="height: 35px; width: 35px;  		
-                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '90'; Subinterval(90)"/>   			
+                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '90'; FindArea55()"/>   			
 		
         <input type="button" value= "900" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '900'; Subinterval(900)"/>   
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '900'; FindArea55()"/>   
 
         <input type="button" value= "1,800" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '1800'; Subinterval(1800)"/>   
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '1800'; FindArea55()"/>   
 
         <input type="button" value= "5,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '5000'; Subinterval(5000)"/>    
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '5000'; FindArea55()"/>    
 
         <input type="button" value= "10,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '10000'; Subinterval(10000)"/>     
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '10000'; FindArea55()"/>     
 
         <input type="button" value= "25,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '25000'; Subinterval(25000)"/>     
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '25000'; FindArea55()"/>     
 
         <input type="button" value= "50,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '50000'; Subinterval(50000)"/>     
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '50000'; FindArea55()"/>     
 
         <input type="button" value= "100,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '100000'; Subinterval(100000)"/>     
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '100000'; FindArea55()"/>     
 
         <input type="button" value= "500,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '500000'; Subinterval(500000)"/>     
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '500000'; FindArea55()"/>     
 
         <input type="button" value= "1,000,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '1000000'; Subinterval(1000000)"/>    
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '1000000'; FindArea55()"/>    
 <br><br>
     <input type="button" value="Find Volume" style=" background-color: #ffd800;height:40px;width: 150px" onclick="FindArea55()"/>
  
@@ -5379,6 +5638,15 @@ Estimate Volume of Slice/Disk With Cylinder:
     <img src="solidofrevolution1image01.png" alt="solidofrevolution1image01" style=""/>
 
 
+<div style="font-size: 24px">
+Google colab revolve y=2*sqrt(x) around the line the horizontal y = 0 from x=0 to x=9
+<br><br>
+    <img src="Google_Colab_SOR_1.png" alt="Google_Colab_SOR_1" />
+
+<br><br><br><br><br>
+</div>
+
+
 </div>
 
 <div id="" style=" position: absolute; height:100px; left: 580px;top: 850px; width: 1500px; background-color: white;border-style: solid;border-color: black ; overflow:scroll; font-size:24px;padding:10px">
@@ -5386,11 +5654,9 @@ Estimate Volume of Slice/Disk With Cylinder:
 <input type="button" value="textDiv on" onclick="document.getElementById('textDiv').style.display = 'inline-block'" style="background-color:greenyellow; font-size:24px;height:40px; width:150px;">
 <input type="button" value="textDiv off" onclick="document.getElementById('textDiv').style.display = 'none'" style="background-color:greenyellow; font-size:24px;height:40px; width:150px;">
 <br>
-
-
 </div>
 
-
-
-
+<div style="display: none">
+google colab revolve y=2*sqrt(x) around x-axis from x=0 to x=9
+</div>
 

@@ -950,49 +950,33 @@
     <br><br> <br><br><br><br><br><br> 
 
 
-    <span style="font-size: 32px"> Solid of Revolution:<br></span> 
-
-    <input type="button"  value="Solid of Revolution" onclick="SolidOfRevolution()" style="color:green;background-color: #eae6e0; height:40px; left:1000px" />
-
-    <input type="button" value="&uarr;" onclick="changeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-    <input type="button" value="&darr;" onclick="changeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-
-<input id="SolidRevolutionStep" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:35px; width:40px; left:1000px; font-size:14px" />	
-
-<input type="button" value="clear canvas" onclick="clearShading(100)" style="background-color:none; font-size:20px;height:40px">
-<input type="button" value="window 1" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
-<br><br>
- <br><br>  
-    <span style="font-size: 32px"> Slicing Solid of Revolution:<br></span> 
-    <input type="button" value="&uarr;" onclick="SlicingchangeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-    <input type="button" value="&darr;" onclick="SlicingchangeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-<input id="SolidRevolutionStep22" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:30px; width:30px; left:1000px; font-size:14px" />	
-
-    <input type="button" value="ith slice (1)" onclick="SolidOfRevolutionSlicing11()" style="background-color:none; font-size:24px;height:40px; width:auto;">
 
 
-<textarea id="ttrr2" style="width:10px; height:10px"></textarea>
-
-<br><br> 
-    <input type="button" value="Draw only original region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:22px;height:40px; width:250px;">
-
-<br><br> 
-    <input type="button" value="Turn on original region" onclick="originalregion(1)" style="background-color:none; font-size:22px;height:40px; width:250px;">
 
 
-    <input type="button" value="Turn off original region" onclick="originalregion(2)" style="background-color:none; font-size:22px;height:40px; width:250px;">
-<input type = 'text' id="originalregionOnOff" value = 'no'  style="width:10px; height:10px">
 
 
-<br><br> 
-    <input type="button" value="Inner Solid" onclick="document.getElementById('BothSolidsYesNo').value = 'no'; SolidOfRevolution22()" style="background-color:none; font-size:22px;height:40px; width:250px;">
-    <input type="button" value="ith slice (inner)" onclick="SolidOfRevolutionSlicing22()" style="background-color:none; font-size:24px;height:40px; width:auto;">
-    <br>
-    <input type="button" value="Outer Solid" onclick="document.getElementById('BothSolidsYesNo').value = 'no';SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:250px;">
-    <input type="button" value="ith slice (outer)" onclick="SolidOfRevolutionSlicing11()" style="background-color:none; font-size:24px;height:40px; width:auto;">
-    <br>
-    <input type="button" value="Both Solids" onclick="document.getElementById('BothSolidsYesNo').value = 'yes';SolidOfRevolution()" style="background-color:none; font-size:22px;height:40px; width:250px;">
-    <input type = 'text' id="BothSolidsYesNo" value = 'no'  style="width:10px; height:10px">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2767,6 +2751,29 @@ function SolidOfRevolutionSlicing11(){
    shade22();
 
 
+
+   //draws radius;
+   var x1 = 0; 
+   var y1 = 4.3;
+   var xt1 = x1*dx + x0; 
+   var yt1 = y0 -y1*dy;
+
+   var x2 = 3.2; 
+   var y2 = 4.3;
+   var xt2 = x2*dx + x0; 
+   var yt2 = y0 -y2*dy;
+ 
+ 
+   document.getElementById('shadingbin10').checked = 'true';
+   document.getElementById('textareaShade10').value = xt1 + ";" + yt1 + ";;;" + xt2 + ";" + yt2 + ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'blue';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+
 return;
 
  
@@ -2916,6 +2923,33 @@ function SolidOfRevolutionSlicing22(){
    document.getElementById('StrokeStyle').value = 'black';
    document.getElementById('DashedLine').value = 'no';
    shade22();
+
+
+
+
+   //draws radius;
+   var x1 = 0; 
+   var y1 = 4.3;
+   var xt1 = x1*dx + x0; 
+   var yt1 = y0 -y1*dy;
+
+   var x2 = 2.2; 
+   var y2 = 4.3;
+   var xt2 = x2*dx + x0; 
+   var yt2 = y0 -y2*dy;
+ 
+ 
+   document.getElementById('shadingbin10').checked = 'true';
+   document.getElementById('textareaShade10').value = xt1 + ";" + yt1 + ";;;" + xt2 + ";" + yt2 + ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'blue';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+
+
 
 
 return;
@@ -3738,11 +3772,14 @@ function GenerateCartesianDataRightToLeft(InputExpression, min, max) {
 </script>
 
 
-<div id="textDiv"   style="width:540px; height:100px; position: absolute; top: 15px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:center" >
+<div id="textDiv"   style="width:540px; height:100px; position: absolute; top: 15px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:left" >
 
 <span style="font-size: 32px">Solid of Revolution<br><br></span>
 
 <span style="font-size: 32px">Enclosed Region: y = 0.2x² + 2 <br> and y = x + 2 </span>
+<br>
+<i> c </i> =  2 and <i> d </i> =  7 and 
+
 <br><br><br><br><br><br><br><br><br><br>
 
 
@@ -3750,5 +3787,195 @@ function GenerateCartesianDataRightToLeft(InputExpression, min, max) {
 <span style="font-size: 32px">Axis of Revolution: y-axis<br></span>
 
 </div>
+
+
+
+
+
+
+
+
+<script>
+function hideshowparaboloid(num){
+   document.getElementById('GraphingCalculator2025_SolidRev7Div').style.height = "800px";
+   document.getElementById('GraphingCalculator2025_SolidRev7Div').style.width = "1500px";
+
+   if(num == 1){
+      document.getElementById('GraphingCalculator2025_SolidRev7Div').style.height = "40px";
+      document.getElementById('GraphingCalculator2025_SolidRev7Div').style.width = "80px";
+
+   }
+
+
+}
+
+
+   function originalregiononoff333(){
+       if(document.getElementById('originalregiononoff3').checked){
+           originalregion(1);
+       }
+       else{
+           originalregion(2);
+       }
+
+   }
+
+
+   function originalregion(num){
+      if(num == 1){
+         document.getElementById('originalregionOnOff').value = 'yes';
+         document.getElementById('originalregiononoff1').style.backgroundColor = 'yellow';
+         document.getElementById('originalregiononoff2').style.backgroundColor = "transparent";
+         document.getElementById('originalregiononoff3').checked = true;
+
+      }
+
+      if(num == 2){
+         document.getElementById('originalregionOnOff').value = 'no';
+         document.getElementById('originalregiononoff2').style.backgroundColor = 'yellow';
+         document.getElementById('originalregiononoff1').style.backgroundColor = "transparent";
+         document.getElementById('originalregiononoff3').checked = false;
+
+      }
+
+      SolidOfRevolution();
+
+   }
+
+
+
+</script>
+
+
+
+
+    <div id="GraphingCalculator2025_SolidRev7Div" style="position:absolute; left:630px; top:10px; width:1500px; height:1000px; font-size: 24px;padding-left:40px; word-wrap:true; border-style:solid; border-color: black;background-color:white; overflow:scroll"/>
+
+
+<input type="button" value="Show" onclick="hideshowparaboloid(2)" style="background-color:greenyellow; font-size:24px;height:30px; width:auto">
+
+    <input type="button" value="Hide" onclick="hideshowparaboloid(1)" style="background-color:greenyellow; font-size:24px;height:30px; width:auto;">
+<h2>Solid of Revolution - Disk Method</h2>
+
+<h3>Volume of Cylinder = &pi;∙(radius)²∙(height)</h3>
+
+
+    <span style="font-size: 32px"> Solid of Revolution:<br></span> 
+
+<input type="button" value="Set View Window" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
+
+    <input type="button" value="Draw shaded region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:22px;height:40px; width:autox;">
+
+
+    <input type="button" value="Draw Solid of Revolution" onclick="SolidOfRevolution()" style="background-color:none; font-size:22px;height:40px; width:auto;">
+
+<input type="button" value="clear canvas" onclick="clearShading(100)" style="background-color:none; font-size:20px;height:40px">
+
+<br><br> 
+
+    <input id="originalregiononoff1" type="button" value="Turn on original region" onclick="originalregion(1)" style="background-color:none; font-size:22px;height:40px; width:250px;">
+
+    <input id="originalregiononoff2"  type="button" value="Turn off original region" onclick="originalregion(2)" style="background-color:none; font-size:22px;height:40px; width:250px;">
+
+
+    <input id="originalregiononoff3"  type="checkbox" onclick="originalregiononoff333()" style="height: 25px; width: 25px;">
+
+
+<input type = 'text' id="originalregionOnOff" value = 'no'  style="width:10px; height:10px; display:none">
+
+<br><br> 
+    <input type="button" value="Draw Inner Solid" onclick="document.getElementById('BothSolidsYesNo').value = 'no'; SolidOfRevolution22()" style="background-color:none; font-size:22px;height:40px; width:250px;">
+
+    <input type="button" value="ith slice (inner)" onclick="SolidOfRevolutionSlicing22()" style="background-color:none; font-size:24px;height:40px; width:auto;">
+    <br>
+    <input type="button" value="Draw Outer Solid" onclick="document.getElementById('BothSolidsYesNo').value = 'no';SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:250px;">
+    <input type="button" value="ith slice (outer)" onclick="SolidOfRevolutionSlicing11()" style="background-color:none; font-size:24px;height:40px; width:auto;">
+    <br>
+    <input type="button" value="Draw Both Solids" onclick="document.getElementById('BothSolidsYesNo').value = 'yes';SolidOfRevolution()" style="background-color:none; font-size:22px;height:40px; width:250px;">
+    <input type = 'text' id="BothSolidsYesNo" value = 'no'  style="width:10px; height:10px; display: none">
+
+<br><br>
+
+<img src = "GraphingCalculator2025_SolidRev7.png" alt = "GraphingCalculator2025_SolidRev7" />
+
+
+
+
+
+<div style="font-size: 24px; width:1000px">
+google colab revolve region bounded by y= 0.2*x^2 + 2 and y = x + 2 around the vertical line x = 0 from y = 2  to y = 7
+<br>
+<img src="Google_Colab_SOR_7.png" alt="Google_Colab_SOR_7" />
+
+<br><br><br><br><br><br><br><br><br>
+</div>
+
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+    <span style="font-size: 32px"> Solid of Revolution:<br></span> 
+
+    <input type="button"  value="Solid of Revolution" onclick="SolidOfRevolution()" style="color:green;background-color: #eae6e0; height:40px; left:1000px" />
+
+    <input type="button" value="&uarr;" onclick="changeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+    <input type="button" value="&darr;" onclick="changeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+
+<input id="SolidRevolutionStep" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:35px; width:40px; left:1000px; font-size:14px" />	
+
+<input type="button" value="clear canvas" onclick="clearShading(100)" style="background-color:none; font-size:20px;height:40px">
+<input type="button" value="window 1" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
+<br><br>
+ <br><br>  
+    <span style="font-size: 32px"> Slicing Solid of Revolution:<br></span> 
+    <input type="button" value="&uarr;" onclick="SlicingchangeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+    <input type="button" value="&darr;" onclick="SlicingchangeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+<input id="SolidRevolutionStep22" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:30px; width:30px; left:1000px; font-size:14px" />	
+
+    <input type="button" value="ith slice (1)" onclick="SolidOfRevolutionSlicing11()" style="background-color:none; font-size:24px;height:40px; width:auto;">
+
+
+<textarea id="ttrr2" style="width:10px; height:10px"></textarea>
+
+<br><br> 
+    <input type="button" value="Draw only original region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:22px;height:40px; width:250px;">
+
+<br><br> 
+    <input type="button" value="Turn on original region" onclick="originalregion(1)" style="background-color:none; font-size:22px;height:40px; width:250px;">
+
+
+    <input type="button" value="Turn off original region" onclick="originalregion(2)" style="background-color:none; font-size:22px;height:40px; width:250px;">
+<input type = 'text' id="originalregionOnOff" value = 'no'  style="width:10px; height:10px">
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 

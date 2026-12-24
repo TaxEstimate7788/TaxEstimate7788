@@ -950,173 +950,45 @@
     <br><br> <br><br><br><br><br><br> 
 
 
-    <span style="font-size: 32px"> Solid of Revolution:<br></span> 
-
-    <input type="button"  value="Solid of Revolution" onclick="SolidOfRevolution()" style="color:green;background-color: #eae6e0; height:40px; left:1000px" />
-
-    <input type="button" value="&uarr;" onclick="changeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-    <input type="button" value="&darr;" onclick="changeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-
-<input id="SolidRevolutionStep" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:35px; width:40px; left:1000px; font-size:14px" />	
-
-<input type="button" value="clear canvas" onclick="clearShading(100)" style="background-color:none; font-size:20px;height:40px">
-<input type="button" value="window 1" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
-<br><br>
 
 
 
 
-<br><br> 
-    <input type="button" value="Draw only original region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:18px;height:40px; width:250px;">
-    <input type="button" value="Draw only original (2)" onclick="OriginalRegionOnly22()" style="background-color:none; font-size:18px;height:40px; width:250px;">
 
 
-<br><br> 
-    <input type="button" id="Turnonoriginalregion" value="Turn on original region" onclick="originalregion(1)" style="background-color:none; font-size:22px;height:40px; width:250px;">
 
 
-    <input type="button" id="Turnofforiginalregion"  value="Turn off original region" onclick="originalregion(2)" style="background-color:none; font-size:22px;height:40px; width:250px;">
-<input type = 'text' id="originalregionOnOff" value = 'no'  style="width:50px; height:10px">
 
 
-<br><br> 
-    <input type="button" value="Inner solid only" onclick="document.getElementById('BothSolidsYesNo').value = 'no'; SolidOfRevolution22()" style="background-color:none; font-size:22px;height:40px; width:250px;">
-    <input type="button" value="ith slice" onclick="SolidOfRevolutionSlicing22()" style="background-color:none; font-size:24px;height:40px; width:auto;">
-    <br>
-    <input type="button" value="Both Solids" onclick="document.getElementById('BothSolidsYesNo').value = 'yes';SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:250px;">
-    <input type="button" value="ith slice" onclick="SolidOfRevolutionSlicing11()" style="background-color:none; font-size:24px;height:40px; width:auto;">
-    <br>
-    <input type="button" value="" onclick="document.getElementById('BothSolidsYesNo').value = 'yes';SolidOfRevolution()" style="background-color:none; font-size:22px;height:40px; width:250px;">
-    <input type = 'text' id="BothSolidsYesNo" value = 'no'  style="width:10px; height:10px">
 
 
-<textarea id="ttrr2" style="width:10px; height:10px"></textarea>
 
 
- <br><br>  
-    <span style="font-size: 32px"> Slicing Solid of Revolution:<br></span> 
-    <input type="button" value="&uarr;" onclick="SlicingchangeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-    <input type="button" value="&darr;" onclick="SlicingchangeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
-<input id="SolidRevolutionStep22" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:30px; width:30px; left:1000px; font-size:14px" />	
-
-    <input type="button" value="ith slice (1)" onclick="SolidOfRevolutionSlicing11()" style="background-color:none; font-size:24px;height:40px; width:auto;">
-
-<br><br>
-
-<div id="textDiv88"   style="padding:10px; width:580px; height:350px;overflow:scroll;  top: 400px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:left; " >
-</div>
-
-<br><br>
 
 
-<br><br>
-    <br><br>
-    <span style="font-size: 20px">Input radius <i>r(y)</i> = <input  id="LimitFunction" value="√ ̅(y)" type="text" style="margin-bottom: 5px;width: 400px;height:25px;background-color: beige; font-size: 20px;font-family: black;  font-weight: bold"  /> </span> 
-    
-    <br><br>
-    <span style="font-size: 20px">Input value of <i>c</i> = <input  id="limitvalue1" value="0" type="text" style="margin-bottom: 5px;width: 100px;height:25px;background-color: beige; font-size: 20px;font-family: black;  font-weight: bold"  /> </span> 
-    
-    <span style="font-size: 20px; margin-left:50px">Input value of <i>d</i> = <input id="limitvalue2" value="4" type="text" style="width: 100px;height:25px;background-color: beige; font-size: 20px;font-family: black;  font-weight: bold"  /></span>  
-    <br>        
-    <span style="font-size: 20px">Input value of <i>n</i> = number of subintervals = <input id="limitvalue3" value="8" type="text" style="width: 100px;height:25px;background-color: beige; font-size: 20px;font-family: black;  font-weight: bold" /> </span> 
-    
-    <input type="button" value= "&uarr;"    title="Increase number of segments." class="submit" style=" top: 250px; left: 575px;height: 35px; width: 35px;  background-color: Lime; text-align: left" onclick="shellrectangle('1')"/>		
-    
-    <input type="button" value= "&darr;"    title="Decrease number of segments."  style=" top: 250px; left: 575px;height: 35px; width: 35px;  background-color: Lime; text-align: left" onclick="shellrectangle('2')"/>	
-    
-    <br>         
-    <span style="font-size: 20px"><i>n</i> = 
-    <input type="hidden" value= "0.25" id="ellipseFactor"   title="Decrease number of segments."  style=" top: 250px; left: 575px;height: 35px; width: 100px;  background-color: beige; text-align: left" onclick="changeNumSegments(2)"/>	
-
-        <input type="button" value= "8" class="submit" style="height: 35px; width: 35px;  		
-                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '8'; Subinterval(8)"/>   	
-
-        <input type="button" value= "16" class="submit" style="height: 35px; width: 35px;  		
-                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '16'; Subinterval(16)"/>   	
-
-        <input type="button" value= "32" class="submit" style="height: 35px; width: 35px;  		
-                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '32'; Subinterval(32)"/>   	
 
 
-        <input type="button" value= "64" class="submit" style="height: 35px; width: 35px;  		
-                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '64'; Subinterval(64)"/>   			
-		
-        <input type="button" value= "1,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '1000'; Subinterval(1000)"/>   
-
-        <input type="button" value= "2,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '2000'; Subinterval(2000)"/>   
-
-        <input type="button" value= "5,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '5000'; Subinterval(5000)"/>    
-
-        <input type="button" value= "10,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '10000'; Subinterval(10000)"/>     
-
-        <input type="button" value= "25,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '25000'; Subinterval(25000)"/>     
-
-        <input type="button" value= "50,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '50000'; Subinterval(50000)"/>     
-
-        <input type="button" value= "100,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '100000'; Subinterval(100000)"/>     
-
-        <input type="button" value= "500,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '500000'; Subinterval(500000)"/>     
-
-        <input type="button" value= "1,000,000" class="submit" style="height: 35px; width: auto;  		
-                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '1000000'; Subinterval(1000000)"/>    
-
-    <input type="button" value="Find Volume" style=" background-color: #ffd800;height:40px;width: 150px" onclick="FindArea55()"/>
- 
-    <input type="button" value="close textDiv66" style=" background-color: #ffd800;height:40px;width: 150px" onclick="document.getElementById('textDiv66').style.display='none'"/> 
-
-<br>
-<input type="button" value="clear slices" onclick="document.getElementById('SolidRevolutionStep').value = 34; SolidOfRevolution();" style="background-color:none; font-size:18px;height:40px; width:120px;">
-
-<input type="button" value="Table 55" onclick="document.getElementById('textDiv').innerHTML  = '<br><br>' + document.getElementById('textDiv55').innerHTML;" style="background-color:none; font-size:18px;height:40px; width:120px;">
 
 
-    <br><br> 
-    <textarea id="runningMsg"   style="width:800px; height:180px; font-size: 24px; word-wrap:true; "/></textarea>	
-    <br><br>
 
 
-    <div id="runningMsg22"   style="width:700px; height:150px; font-size: 24px; word-wrap:true; "/>
-       <input id="startValue11"  type="text" value="50,000" style="position:relative; top:25px; left: 1px; height:30px; width:150px; font-size:20px; text-align: center;border:none " onclick=""/>
-       <br>
-       <span style="font-size:120px; margin-left:40px; text-align: center;">&Sigma;</span>
-       <span style="font-size:34px; margin-left:1px; width:auto text-align: center;position:relative; top:-35px;">
-           &pi;
-           <span style='position:relative; top:-6px'>.</span>[
-           3 - <i>g</i>(<i>y</i><sub><sub>i</sub></sub><span style='position:relative; left:-10px;top:-5px'>*</span>
-           <span style='position:relative; left:-13px;'>)]<sup><sup> 2</sup></sup></span>
-           <span style='position:relative;left:-15px; top:-6px'>.</span>
-           <span style='position:relative;left:-15px; top:0px'>&Delta;<i>y</i></span>
 
-           
-           <span id="SumOfVolumes"  style='position:relative; top:-1px'></span>
-    </span>
-       <br>
-       <input id="startValue22"  type="text" value="i = 1" style="position:relative; top:-25px; left: 1px; height:30px; width:150px; font-size:20px; text-align: center;border:none;" onclick=""/>
-<br><br>
-    <i>y</i><sub><sub>i</sub></sub><span style='position:relative; left:-7px;top:-5px'>*</span> = midpoint of <i>i</i>th subinterval
 
-    <br><br>
-    <i>r </i>(<i>y</i><sub><sub>i</sub></sub><span style='position:relative; left:-7px;top:-5px'>*</span>
-    <span style='position:relative; left:-13px;'>)</span>
-    = 3 - <i>g </i>(<i>y</i><sub><sub>i</sub></sub><span style='position:relative; left:-7px;top:-5px'>*</span>
-    <span style='position:relative; left:-13px;'>)</span>
 
-    = radius of <i>i</i>th disk
-<br><br>
-    &Delta;<i>y</i> = thickness of <i>i</i>th disk
-<br><br>
 
-<input type="button" value="∞" onclick="document.getElementById('startValue11').value = '∞';document.getElementById('SumOfVolumes').innerHTML = ''" style="background-color:none; font-size:24px;height:40px; width:80px;">
 
-    </div> 
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1141,6 +1013,7 @@ function Subinterval(nn){//image 31;
    var y0 = Math.abs(yRmaxx * dy);
 
    var InputExpression = document.getElementById('LimitFunction').value;
+
    var aa = parseFloat(document.getElementById('limitvalue1').value);
    var bb = parseFloat(document.getElementById('limitvalue2').value);
    var nn = parseInt(document.getElementById('limitvalue3').value);
@@ -1156,7 +1029,7 @@ function Subinterval(nn){//image 31;
   document.getElementById('textDiv').innerHTML += "Δy = length of each subinterval = " + deltaX+ "<br>";
   document.getElementById('textDiv').innerHTML += "Δy = thickness of each slice = " + deltaX;
 
-
+return;
     document.getElementById('textDiv66').style.display = "inline-block";
   document.getElementById('textDiv66').innerHTML = "subinterval 1: <br>"
          + "y<sub><sub>0</sub></sub> = " + aa + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
@@ -1165,8 +1038,10 @@ function Subinterval(nn){//image 31;
          + "<br><br>";
 
 
-  if(nn > 100){
-    
+  //if(nn > 100){;
+
+  if(nn , 0){
+ 
      for (var i = 2; i <= 10; i++){
         var leftval = aa + (i - 1) * deltaX;
         var rightval = aa + i * deltaX;
@@ -1251,6 +1126,8 @@ function Subinterval(nn){//image 31;
 
      document.getElementById('textDiv66').innerHTML += "<br><br><br><br><br><br><br>";
 
+
+return;
 
     if(nn > 100){return;};
 
@@ -1380,18 +1257,24 @@ function FindArea55(){
    document.getElementById('startValue22').value = "i = 1";
    document.getElementById('SumOfVolumes').innerHTML = '';
 
+
+
+   document.getElementById('runningMsg').value = "Number of Subintervals = " + numberWithCommas(nn4) + "\n\n";
+
    if(nn < 10000){  
      for (var i = 1; i <= nn; i++){
         var leftval = aa + (i - 1) * deltaX;
         var rightval = aa + i * deltaX;
         var midpoint = (leftval + rightval) / 2;
         var temp1 = replaceAll(InputExpression, "y", "(" + midpoint + ")");
-        var radius = 3 - FindValue(temp1);
+        var radius = FindValue(temp1);
         var volume = Math.PI*radius*radius*deltaX;
-        SumVolume = SumVolume + volume;             
+        SumVolume = SumVolume + volume;         
+
+        //document.getElementById('runningMsg').value += "i = " + i + '.........volume = '  + volume + "\n\n";
+
      }
 
-     document.getElementById('runningMsg').value = "Number of Subintervals = " + numberWithCommas(nn4) + "\n\n";
 
      document.getElementById('runningMsg').value += "Δy = thickness of ith disk = " + deltaX + "\n\n";
 
@@ -1412,7 +1295,7 @@ function FindArea55(){
                 var rightval = aa + i * deltaX;
                 var midpoint = (leftval + rightval) / 2;
                 var temp1 = replaceAll(InputExpression, "y", "(" + midpoint + ")");
-                var radius = 3 - FindValue(temp1);
+                var radius = FindValue(temp1);
                 var volume = Math.PI*radius*radius*deltaX;
                 SumVolume = SumVolume + volume;             
              }
@@ -1439,6 +1322,8 @@ function FindArea55(){
              }
 
         }, 1000);
+
+
 
 
    //answer = 200π = 628.3185307179;
@@ -1487,6 +1372,17 @@ function numberWithCommas(num) {
       //SolidOfRevolution();
 
    }
+
+
+
+   function SlicingchangeValue22bb(){
+      document.getElementById('SolidRevolutionStep22').value = 2;
+      SlicingchangeValue22(1);
+      document.getElementById('textDiv88').innerHTML = '';
+      document.getElementById('textDiv33').innerHTML = '';
+
+   }
+
 
 
    function SlicingchangeValue22(num){
@@ -1941,7 +1837,7 @@ function numberWithCommas(num) {
 </fieldset>		
 
 
-<div style="position: absolute; left: 10px; top: 2000px;   width:560px; height: 155px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; " >		
+<div style="position: absolute; left: 10px; top: 800px;   width:560px; height: 155px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; " >		
     
 <table><tr>
 <td><input id="MG2277" type="button" value= "View Window" title="move graph" class="submit" style="font-size: 20px; top: 40px; left: 575px; height: 50px; width: 140px;  background-color: silver; " onclick="windowsetting()"/></td>		
@@ -4875,6 +4771,8 @@ return;
 
 
 function SolidOfRevolution(){//both solids ;
+
+
    //document.getElementById('BothSolidsYesNo').value = 'yes';
    clearShading(100);
    SolidOfRevolution22()
@@ -4885,6 +4783,8 @@ function SolidOfRevolution(){//both solids ;
 
 
    if(document.getElementById('originalregionOnOff').value == 'no'){return;};
+
+return;
 
    var InputExpression = 'x + 2';
    var min = 0;
@@ -5186,19 +5086,22 @@ function GenerateParametricDataLeftToRight(hh, kk, aa, bb, Tmin, Tmax) {//slicin
 <span style="font-size: 32px">Enclosed Region: y = x², y = 4 and x = 0  </span>
 <br>
 <span style="font-size: 32px">Axis of Revolution: x = 3<br></span>
+<span style="font-size: 32px">Axis of Revolution: <i>c</i> = 0 and  <i>d</i> = 4 <br></span>
+
 <br>
 Note: y = f(x) = x²;  x = g(y) = √<span style="text-decoration:overline;">y</span> 
 
 </div>
 
 
-<div id="textDiv22"   style="width:540px; height:100px; position: absolute; top: 900px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
+<div id="textDiv22"   style="display:none; width:540px; height:100px; position: absolute; top: 900px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
 
 <span style="font-size: 32px">Solid of Revolution<br><br></span>
 
 <span style="font-size: 32px">Enclosed Region: y = x², y = 4 and x = 0  </span>
 <br>
 <span style="font-size: 32px">Axis of Revolution: x = 3<br></span>
+
 <br>
 Note: y = f(x) = x²;  x = g(y) = √<span style="text-decoration:overline;">y</span> 
 
@@ -5209,7 +5112,7 @@ Note: y = f(x) = x²;  x = g(y) = √<span style="text-decoration:overline;">y</
 </div>
 
 
-<div id="textDiv44"   style="width:540px; height:100px; position: absolute; top: 1400px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
+<div id="textDiv44"   style="display:none;  width:540px; height:100px; position: absolute; top: 1400px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
 volume of disk 1 = 9.817477042468104 <br>
 volume of disk 2 = 7.153167047196263 <br>
 volume of disk 3 = 5.5634402530866005 <br>
@@ -5223,7 +5126,7 @@ sum of volumes of disks =  37.34240202296676
 
 </div>
 
-<div id="textDiv55"   style="width:540px; height:100px; position: absolute; top: 1700px; left: 600px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
+<div id="textDiv55"   style="display:none; width:540px; height:100px; position: absolute; top: 1700px; left: 600px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
 
 <table border="1" >
 <tr><td>Number of Subintervals</td><td>Sum of Volumes of Disks</td></tr>
@@ -5265,7 +5168,7 @@ volume of disk 9 = 106.81415022205297
 
 </div>
 
-    <div id="textDiv77"   style="width:700px; height:150px; font-size: 22px; word-wrap:true; "/>
+    <div id="textDiv77"   style="display:none;width:700px; height:150px; font-size: 22px; word-wrap:true; "/>
        <input id="startValue11bb"  type="text" value="8" style="position:relative; top:25px; left: -35px; height:30px; width:150px; font-size:20px; text-align: center;border:none " onclick=""/>
        <br>
        <span style="font-size:120px; margin-left:5px; text-align: center;">&Sigma;</span>
@@ -5287,6 +5190,317 @@ volume of disk 9 = 106.81415022205297
 <br><br>
 
     </div> 
+
+
+
+
+<script>
+function hideshowparaboloid(num){
+   document.getElementById('GraphingCalculator2025_SolidRev6Div').style.height = "800px";
+   document.getElementById('GraphingCalculator2025_SolidRev6Div').style.width = "1500px";
+
+   if(num == 1){
+      document.getElementById('GraphingCalculator2025_SolidRev6Div').style.height = "40px";
+      document.getElementById('GraphingCalculator2025_SolidRev6Div').style.width = "80px";
+
+   }
+
+
+}
+
+
+   function originalregiononoff333(){
+       if(document.getElementById('originalregiononoff3').checked){
+           originalregion(1);
+       }
+       else{
+           originalregion(2);
+       }
+
+   }
+
+
+
+   function originalregion(num){
+      if(num == 1){
+         document.getElementById('originalregionOnOff').value = 'yes';
+         document.getElementById('originalregiononoff1').style.backgroundColor = 'yellow';
+         document.getElementById('originalregiononoff2').style.backgroundColor = "transparent";
+         document.getElementById('originalregiononoff3').checked = true;
+
+      }
+
+      if(num == 2){
+         document.getElementById('originalregionOnOff').value = 'no';
+         document.getElementById('originalregiononoff2').style.backgroundColor = 'yellow';
+         document.getElementById('originalregiononoff1').style.backgroundColor = "transparent";
+         document.getElementById('originalregiononoff3').checked = false;
+
+      }
+
+      SolidOfRevolution();
+
+   }
+
+</script>
+
+
+
+    <div id="GraphingCalculator2025_SolidRev6Div" style="position:absolute; left:630px; top:10px; width:1500px; height:1000px; font-size: 24px;padding-left:40px; word-wrap:true; border-style:solid; border-color: black;background-color:white; overflow:scroll"/>
+
+
+
+<input type="button" value="Show" onclick="hideshowparaboloid(2)" style="background-color:greenyellow; font-size:24px;height:30px; width:auto">
+
+    <input type="button" value="Hide" onclick="hideshowparaboloid(1)" style="background-color:greenyellow; font-size:24px;height:30px; width:auto;">
+<h2>Solid of Revolution - Disk Method</h2>
+
+<h3>Volume of Cylinder = &pi;∙(radius)²∙(height)</h3>
+
+
+    <span style="font-size: 32px"> Solid of Revolution:<br></span> 
+
+<input type="button" value="Set View Window" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
+
+    <input type="button" value="Draw shaded region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:22px;height:40px; width:autox;">
+
+
+    <input type="button" value="Draw Solid of Revolution" onclick="SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:auto;">
+
+<input type="button" value="clear canvas" onclick="clearShading(100)" style="background-color:none; font-size:20px;height:40px">
+
+<br><br> 
+
+    <input id="originalregiononoff1" type="button" value="Turn on original region" onclick="originalregion(1)" style="background-color:none; font-size:22px;height:40px; width:250px;">
+
+    <input id="originalregiononoff2"  type="button" value="Turn off original region" onclick="originalregion(2)" style="background-color:none; font-size:22px;height:40px; width:250px;">
+
+
+    <input id="originalregiononoff3"  type="checkbox" onclick="originalregiononoff333()" style="height: 25px; width: 25px;">
+
+
+<input type = 'text' id="originalregionOnOff" value = 'no'  style="width:10px; height:10px; display:none">
+
+
+<br><br> 
+    <input type="button" value="Draw Outside Solid" onclick="SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:250px;">
+<br>  
+
+    <input type="button" value="Draw Inner Solid" onclick="SolidOfRevolution22()" style="background-color:none; font-size:22px;height:40px; width:250px;">
+
+
+    <input type="button" value="ith slice" onclick="SlicingchangeValue22bb()" style="background-color:none; font-size:24px;height:40px; width:auto;">
+
+ <br><br>  
+    <span style="font-size: 32px"> Slicing of Inner Solid of Revolution:<br></span> 
+    <input type="button" value="&uarr;" onclick="SlicingchangeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+    <input type="button" value="&darr;" onclick="SlicingchangeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+<input id="SolidRevolutionStep22" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:30px; width:30px; left:1000px; font-size:14px" />	
+
+    <input type="button" value="ith slice (1)" onclick="SolidOfRevolutionSlicing11()" style="display:none;background-color:none; font-size:24px;height:40px; width:auto;">
+
+<br><br>
+
+<div id="textDiv88"   style="padding:10px; width:1000px; height:350px;overflow:scroll;  top: 400px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:left; " >
+</div>
+
+<br><br>
+
+    <br><br>
+    <span style="font-size: 24px">Input radius <i>r(y)</i> = <input  id="LimitFunction" value="3 - √ ̅(y)" type="text" style="margin-bottom: 5px;width: 400px;height:35px;background-color: beige; font-size: 24px;font-family: black;  font-weight: bold"  /> </span> 
+    
+    <br><br>
+    <span style="font-size: 24px">Input value of <i>c</i> = <input  id="limitvalue1" value="0" type="text" style="margin-bottom: 5px;width: 100px;height:35px;background-color: beige; font-size: 24px;font-family: black;  font-weight: bold"  /> </span> 
+    
+    <span style="font-size: 24px; margin-left:50px">Input value of <i>d</i> = <input id="limitvalue2" value="4" type="text" style="width: 100px;height:35px;background-color: beige; font-size: 24px;font-family: black;  font-weight: bold"  /></span>  
+    <br>        
+    <span style="font-size: 24px">Input value of <i>n</i> = number of subintervals = <input id="limitvalue3" value="8" type="text" style="width: 100px;height:35px;background-color: beige; font-size: 24px;font-family: black;  font-weight: bold" /> </span> 
+    
+    <input type="button" value= "&uarr;"    title="Increase number of segments." class="submit" style=" top: 250px; left: 575px;height: 35px; width: 35px;  background-color: Lime; text-align: left" onclick="shellrectangle('1')"/>		
+    
+    <input type="button" value= "&darr;"    title="Decrease number of segments."  style=" top: 250px; left: 575px;height: 35px; width: 35px;  background-color: Lime; text-align: left" onclick="shellrectangle('2')"/>	
+    
+    <br>         
+    <span style="font-size: 20px"><i>n</i> = 
+    <input type="hidden" value= "0.25" id="ellipseFactor"   title="Decrease number of segments."  style=" top: 250px; left: 575px;height: 35px; width: 100px;  background-color: beige; text-align: left" onclick="changeNumSegments(2)"/>	
+
+        <input type="button" value= "8" class="submit" style="height: 35px; width: 35px;  		
+                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '8'; Subinterval(8)"/>   	
+
+        <input type="button" value= "16" class="submit" style="height: 35px; width: 35px;  		
+                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '16'; Subinterval(16)"/>   	
+
+        <input type="button" value= "32" class="submit" style="height: 35px; width: 35px;  		
+                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '32'; Subinterval(32)"/>   	
+
+
+        <input type="button" value= "64" class="submit" style="height: 35px; width: 35px;  		
+                    background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '64'; Subinterval(64)"/>   			
+		
+        <input type="button" value= "1,000" class="submit" style="height: 35px; width: auto;  		
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '1000'; Subinterval(1000)"/>   
+
+        <input type="button" value= "2,000" class="submit" style="height: 35px; width: auto;  		
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '2000'; Subinterval(2000)"/>   
+
+        <input type="button" value= "5,000" class="submit" style="height: 35px; width: auto;  		
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '5000'; Subinterval(5000)"/>    
+
+        <input type="button" value= "10,000" class="submit" style="height: 35px; width: auto;  		
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '10000'; Subinterval(10000)"/>     
+
+        <input type="button" value= "25,000" class="submit" style="height: 35px; width: auto;  		
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '25000'; Subinterval(25000)"/>     
+
+        <input type="button" value= "50,000" class="submit" style="height: 35px; width: auto;  		
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '50000'; Subinterval(50000)"/>     
+
+        <input type="button" value= "100,000" class="submit" style="height: 35px; width: auto;  		
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '100000'; Subinterval(100000)"/>     
+
+        <input type="button" value= "500,000" class="submit" style="height: 35px; width: auto;  		
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '500000'; Subinterval(500000)"/>     
+
+        <input type="button" value= "1,000,000" class="submit" style="height: 35px; width: auto;  		
+                   background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '1000000'; Subinterval(1000000)"/>    
+<br>
+    <input type="button" value="Find Volume" style=" background-color: #ffd800;height:40px;width: 150px" onclick="FindArea55()"/>
+ 
+    <input type="button" value="close textDiv66" style=" background-color: #ffd800;height:40px;width: 150px" onclick="document.getElementById('textDiv66').style.display='none'"/> 
+
+<br>
+<input type="button" value="clear slices" onclick="document.getElementById('SolidRevolutionStep').value = 34; SolidOfRevolution();" style="background-color:none; font-size:18px;height:40px; width:120px;">
+
+<input type="button" value="Table 55" onclick="document.getElementById('textDiv').innerHTML  = '<br><br>' + document.getElementById('textDiv55').innerHTML;" style="background-color:none; font-size:18px;height:40px; width:120px;">
+
+
+    <br><br> 
+    <textarea id="runningMsg"   style="width:800px; height:180px; font-size: 24px; word-wrap:true; "/></textarea>	
+    <br><br>
+
+
+    <div id="runningMsg22"   style="width:700px; height:150px; font-size: 24px; word-wrap:true; "/>
+       <input id="startValue11"  type="text" value="50,000" style="position:relative; top:25px; left: 1px; height:30px; width:150px; font-size:20px; text-align: center;border:none " onclick=""/>
+       <br>
+       <span style="font-size:120px; margin-left:40px; text-align: center;">&Sigma;</span>
+       <span style="font-size:34px; margin-left:1px; width:auto text-align: center;position:relative; top:-35px;">
+           &pi;
+           <span style='position:relative; top:-6px'>.</span>[
+           3 - <i>g</i>(<i>y</i><sub><sub>i</sub></sub><span style='position:relative; left:-10px;top:-5px'>*</span>
+           <span style='position:relative; left:-13px;'>)]<sup><sup> 2</sup></sup></span>
+           <span style='position:relative;left:-15px; top:-6px'>.</span>
+           <span style='position:relative;left:-15px; top:0px'>&Delta;<i>y</i></span>
+
+           
+           <span id="SumOfVolumes"  style='position:relative; top:-1px'></span>
+    </span>
+       <br>
+       <input id="startValue22"  type="text" value="i = 1" style="position:relative; top:-25px; left: 1px; height:30px; width:150px; font-size:20px; text-align: center;border:none;" onclick=""/>
+<br><br>
+    <i>y</i><sub><sub>i</sub></sub><span style='position:relative; left:-7px;top:-5px'>*</span> = midpoint of <i>i</i>th subinterval
+
+    <br><br>
+    <i>r </i>(<i>y</i><sub><sub>i</sub></sub><span style='position:relative; left:-7px;top:-5px'>*</span>
+    <span style='position:relative; left:-13px;'>)</span>
+    = 3 - <i>g </i>(<i>y</i><sub><sub>i</sub></sub><span style='position:relative; left:-7px;top:-5px'>*</span>
+    <span style='position:relative; left:-13px;'>)</span>
+
+    = radius of <i>i</i>th disk
+<br><br>
+    &Delta;<i>y</i> = thickness of <i>i</i>th disk
+<br><br>
+
+<input type="button" value="∞" onclick="document.getElementById('startValue11').value = '∞';document.getElementById('SumOfVolumes').innerHTML = ''" style="background-color:none; font-size:24px;height:40px; width:80px;">
+
+
+
+    </div> 
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<h2>Finding the exact area of outer solid: </h2>
+<img src = "GraphingCalculator2025_SolidRev9.png" alt = "GraphingCalculator2025_SolidRev9" />
+
+
+
+
+
+<div style="font-size: 24px; width:1000px">
+google colab revolve region bounded by y= x^2, y = 4 and x = 0 around the vertical line x = 3 from y = 0  to y = 4
+<br>
+<img src="Google_Colab_SOR_9.png" alt="Google_Colab_SOR_9" />
+
+<br><br><br><br><br><br><br><br><br>
+</div>
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>  
+
+
+
+
+    <span style="font-size: 32px"> Solid of Revolution:<br></span> 
+
+    <input type="button"  value="Solid of Revolution" onclick="SolidOfRevolution()" style="color:green;background-color: #eae6e0; height:40px; left:1000px" />
+
+    <input type="button" value="&uarr;" onclick="changeValue22(1)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+    <input type="button" value="&darr;" onclick="changeValue22(2)" style="background-color:none; font-size:24px;height:40px; width:40px;">
+
+<input id="SolidRevolutionStep" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:35px; width:40px; left:1000px; font-size:14px" />	
+
+<input type="button" value="clear canvas" onclick="clearShading(100)" style="background-color:none; font-size:20px;height:40px">
+<input type="button" value="window 1" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
+<br><br>
+
+
+
+
+<br><br> 
+    <input type="button" value="Draw only original region" onclick="OriginalRegionOnly()" style="background-color:none; font-size:18px;height:40px; width:250px;">
+    <input type="button" value="Draw only original (2)" onclick="OriginalRegionOnly22()" style="background-color:none; font-size:18px;height:40px; width:250px;">
+
+
+<br><br> 
+    <input type="button" id="Turnonoriginalregion" value="Turn on original region" onclick="originalregion(1)" style="background-color:none; font-size:22px;height:40px; width:250px;">
+
+
+    <input type="button" id="Turnofforiginalregion"  value="Turn off original region" onclick="originalregion(2)" style="background-color:none; font-size:22px;height:40px; width:250px;">
+<input type = 'text' id="originalregionOnOff" value = 'no'  style="width:50px; height:10px">
+
+
+<br><br> 
+    <input type="button" value="Inner solid only" onclick="document.getElementById('BothSolidsYesNo').value = 'no'; SolidOfRevolution22()" style="background-color:none; font-size:22px;height:40px; width:250px;">
+    <input type="button" value="ith slice" onclick="SolidOfRevolutionSlicing22()" style="background-color:none; font-size:24px;height:40px; width:auto;">
+    <br>
+    <input type="button" value="Both Solids" onclick="document.getElementById('BothSolidsYesNo').value = 'yes';SolidOfRevolution33()" style="background-color:none; font-size:22px;height:40px; width:250px;">
+    <input type="button" value="ith slice" onclick="SolidOfRevolutionSlicing11()" style="background-color:none; font-size:24px;height:40px; width:auto;">
+    <br>
+    <input type="button" value="" onclick="document.getElementById('BothSolidsYesNo').value = 'yes';SolidOfRevolution()" style="background-color:none; font-size:22px;height:40px; width:250px;">
+    <input type = 'text' id="BothSolidsYesNo" value = 'no'  style="width:10px; height:10px">
+
+
+<textarea id="ttrr2" style="width:10px; height:10px"></textarea>
+
+
+
+<br><br>
+
+
+<br><br>
+
+
+    </div> 
+
+
+
+
+
+
+
+
+
 
 
 
