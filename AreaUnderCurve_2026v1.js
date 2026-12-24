@@ -3191,8 +3191,84 @@ function alert22(){
          }
 
 
+         //draw specific rectangles;
+        if(document.getElementById("showdataforrectangle").checked){
+            var RectangleNumber = parseInt(document.getElementById('dataforrectangle').value);
+            if (RectangleNumber > 0) {
+                var data22 = document.getElementById("rectangleData2026").value;
+//alert('RectangleNumber = ' + RectangleNumber);
+//alert('data22 = ' + data22);
+
+                var ttt = "Rectangle" + RectangleNumber;
+//alert('ttt = ' + ttt);
+                ttt = ttt.toString();
+
+                var data33 = data22.split(ttt);
+
+//alert('data33 = ' + data33);
+
+                var data11 = data33[1].split(';');
+
+//alert('data11 = ' + data11);
+                var width = parseFloat(data11[2]) - parseFloat(data11[1]);
+                var area = width*parseFloat(data11[4]);
+
+                document.getElementById("SpecificRectangleData").innerHTML = "Rectangle # " + RectangleNumber + ':<br>';
+                document.getElementById("SpecificRectangleData").innerHTML += "Left endpoint = " +  data11[1]  + "<br>";
+                document.getElementById("SpecificRectangleData").innerHTML += "Right endpoint = " +  data11[2]  + "<br>";
+                document.getElementById("SpecificRectangleData").innerHTML += "Midpoint = " +  data11[3]  + "<br>";
+                document.getElementById("SpecificRectangleData").innerHTML += "Height = f(" + data11[3] + ") = " +  data11[4]  + "<br>";
+                document.getElementById("SpecificRectangleData").innerHTML += "Width = " + width + "<br>";
+                document.getElementById("SpecificRectangleData").innerHTML += "Area = " +  area + "<br>";
+
+
+                ctx.beginPath();
+                ctx.lineWidth = 5;
+                ctx.strokeStyle = 'blue';
+                ctx.fillStyle = 'gray';
+                ctx.globalAlpha = 0.5; 
+
+                ctx.beginPath();
+                xx = x0 + parseFloat(data11[1]) * dxx;
+                yy = y0 - parseFloat(0) * dyy;
+                ctx.moveTo(xx, yy);
+    
+                xx = x0 + parseFloat(data11[2]) * dxx;
+                yy = y0 - parseFloat(0) * dyy;
+                ctx.lineTo(xx, yy);
+
+                xx = x0 + parseFloat(data11[2]) * dxx;
+                yy = y0 - parseFloat(data11[4]) * dyy;
+                ctx.lineTo(xx, yy);
+
+
+                xx = x0 + parseFloat(data11[1]) * dxx;
+                yy = y0 - parseFloat(data11[4]) * dyy;
+                ctx.lineTo(xx, yy);
+
+                xx = x0 + parseFloat(data11[1]) * dxx;
+                yy = y0 - parseFloat(0) * dyy;
+                ctx.lineTo(xx, yy);
+                ctx.fill();
+                ctx.stroke();
+                ctx.closePath();
+
+
+
+                }
+
+            
+         }
+
+
+
+
 
    
+
+
+
+
 
 
 
@@ -3931,6 +4007,9 @@ function alert22(){
 
 
     function showAxes(ctx, dxx, dyy, xRminn, xRmaxx, yRminn, yRmaxx, x0, y0) {
+        var symbolPI = 'π';//String.fromCharCode(960);
+        var emdash = '—';//String.fromCharCode(8212);
+
 
         if (document.getElementById('ShadingCheckbox').checked) {//shading feature is "ON"
             return;
@@ -4134,6 +4213,111 @@ function alert22(){
             }
 
         }
+
+
+
+         //label x-axis with multiples of PI
+        if (document.getElementById('labelxaxispi').checked) {
+            var stepsize2 = ProcessInput(document.getElementById('XaxisPiStepsize').value);
+            var stepsize = FindValue(stepsize2);
+            var startPi = parseInt(xRminn / stepsize);
+            var EndPi = parseInt(xRmaxx / stepsize);
+            context.fillStyle = "green";
+            for (var i = startPi; i <= EndPi; i++) {                
+                var gg = i * stepsize / Math.PI; 
+                var gg2 = ToFraction(gg.toString());
+                if(gg2.toString() == '0'){
+                    var LabelPI = '';
+                }
+                else if(gg2.toString() == '1'){
+                    var LabelPI = symbolPI;
+                }
+                else if(gg2.toString() == '-1'){
+                    var LabelPI = '-'+symbolPI;
+                }
+                else if((gg2.toString()).indexOf('/')>-1){
+                    var gg3 = gg2.split('/');
+                    if (gg3[0] == '1') {
+                        var LabelPI = symbolPI + '/' + gg3[1];
+                    }
+                    else if (gg3[0] == '-1') {
+                        var LabelPI = '-' + symbolPI + '/' + gg3[1];
+                    }
+                    else {
+                        var LabelPI = gg3[0] + symbolPI + '/' + gg3[1];
+                    }
+                }
+                else{            
+                    var LabelPI = gg2 + symbolPI;
+                }
+                
+                xx = x0 + (i * stepsize) * dxx;
+                if (LabelLocationX > 500) {
+                    context.fillText(LabelPI, xx, LabelLocationX - 15);
+                    context.fillText('|', xx, 530);
+
+                }
+                else {
+
+                    context.fillText(LabelPI, xx, LabelLocationX + 15);
+                    context.fillText('|', xx, y0 + 2);
+                }
+            }
+            context.fillStyle = "black";
+        }
+
+
+         //label y-axis with multiples of PI
+        if (document.getElementById('labelyaxispi').checked) {
+            var stepsize2 = ProcessInput(document.getElementById('YaxisPiStepsize').value);
+            var stepsize = FindValue(stepsize2);
+            var startPi = parseInt(yRminn / stepsize);
+            var EndPi = parseInt(yRmaxx / stepsize);
+            context.fillStyle = "green";
+            for (var i = startPi; i <= EndPi; i++) {                
+                var gg = i * stepsize / Math.PI; 
+                var gg2 = ToFraction(gg.toString());
+                if(gg2.toString() == '0'){
+                    var LabelPI = '';
+                }
+                else if(gg2.toString() == '1'){
+                    var LabelPI = symbolPI;
+                }
+                else if(gg2.toString() == '-1'){
+                    var LabelPI = '-'+symbolPI;
+                }
+                else if((gg2.toString()).indexOf('/')>-1){
+                    var gg3 = gg2.split('/');
+                    if (gg3[0] == '1') {
+                        var LabelPI = symbolPI + '/' + gg3[1];
+                    }
+                    else if (gg3[0] == '-1') {
+                        var LabelPI = '-' + symbolPI + '/' + gg3[1];
+                    }
+                    else {
+                        var LabelPI = gg3[0] + symbolPI + '/' + gg3[1];
+                    }
+                }
+                else{            
+                    var LabelPI = gg2 + symbolPI;
+                }
+                
+                
+                yy = y0 - (i * stepsize) * dyy;
+                if (LabelLocationY > 500) {
+                    context.fillText(LabelPI, LabelLocationY-15, yy+2);
+                    context.fillText(emdash, 530, yy);
+                }
+                else {
+                    context.fillText(LabelPI, LabelLocationY-15, yy+2);
+                    context.fillText(emdash, x0, yy + 2);
+                }
+            }
+            context.fillStyle = "black";
+
+        }
+
+
 
 
 
@@ -7511,11 +7695,7 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
     }
 
 
- 
-
-
-
-    function clearrrYvalue() {
+     function clearCartesianPoints() {
 
         document.getElementById('Y1value').value = '';
         document.getElementById('Y2value').value = '';
@@ -7550,6 +7730,9 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         document.getElementById('X4Point5').value = '';
 
     }
+
+
+
 
 
     function clearParametricTable() {
@@ -8614,159 +8797,167 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
 
 
 
-    function FindArea() {
-        //alert('d44444 = ');
-        //clearcartesianpoint();
-        document.getElementById('panellimit').style.height = '800px';
+function FindArea() {
+    //alert('d44444 = ');
+    clearcartesianpoint();
+    document.getElementById('panellimit').style.height = '800px';
         
-        //alert('d45546444 = ');
-        var PIsymbol = String.fromCharCode(960);   //PI
-        var delta = String.fromCharCode(916); 
+    //alert('d45546444 = ');
+    var PIsymbol = String.fromCharCode(960);   //PI
+    var delta = String.fromCharCode(916); 
 
-        var ii = 1;//document.getElementById('mydropdownlimit').value;
-        //var InputExpression = document.getElementById("TextBoxForCartesianGraph" + ii).value;        
-        var InputExpression = document.getElementById('LimitFunction').value;
-        var RightSideEquation = InputExpression;
+    var ii = 1;//document.getElementById('mydropdownlimit').value;
+    //var InputExpression = document.getElementById("TextBoxForCartesianGraph" + ii).value;        
+    var InputExpression = document.getElementById('LimitFunction').value;
+    var RightSideEquation = InputExpression;
      
-        document.getElementById('TextBoxForCartesianGraph1').value = document.getElementById('LimitFunction').value;
+    document.getElementById('TextBoxForCartesianGraph1').value = document.getElementById('LimitFunction').value;
 
 
-        if (InputExpression == "") {
-            alert('Please input function f(x).');
-            return;
-        }
-        //alert('d44444 = ');
+    if (InputExpression == "") {
+        alert('Please input function f(x).');
+        return;
+    }
+    //alert('d44444 = ');
  
-        if (InputExpression.indexOf("{") > -1) {
-            InputExpression = ProcessInequality(InputExpression);
-        }
-        if (InputExpression.indexOf("|") > -1) {
-            InputExpression = ProcessAbsoluteValue(InputExpression);
-        }
+    if (InputExpression.indexOf("{") > -1) {
+        InputExpression = ProcessInequality(InputExpression);
+    }
+    
+    if (InputExpression.indexOf("|") > -1) {
+        InputExpression = ProcessAbsoluteValue(InputExpression);
+    }
  
-        var aa = document.getElementById('limitvalue1').value;
-        var bb = document.getElementById('limitvalue2').value;
-        var nn = document.getElementById('limitvalue3').value;
+    var aa = document.getElementById('limitvalue1').value;
+    var bb = document.getElementById('limitvalue2').value;
+    var nn = document.getElementById('limitvalue3').value;
 
 
-        var colorTable = 'blue';//graphcolor(selectedgraph);//graphcolor(i) 
-        document.getElementById('TableDataLimitY1').style.borderColor = colorTable;
-        document.getElementById('TableDataLimitY1B').style.borderColor = colorTable;
-        document.getElementById('leftsidelimit').innerHTML = '';
-        document.getElementById('rightsidelimit').innerHTML = '';
+    var colorTable = 'blue';//graphcolor(selectedgraph);//graphcolor(i) 
+    document.getElementById('TableDataLimitY1').style.borderColor = colorTable;
+    document.getElementById('TableDataLimitY1B').style.borderColor = colorTable;
+    document.getElementById('leftsidelimit').innerHTML = '';
+    document.getElementById('rightsidelimit').innerHTML = '';
 
-        aa = FindValue(aa);
-        bb = FindValue(bb);
-        nn = FindValue(nn);
+    aa = FindValue(aa);
+    bb = FindValue(bb);
+    nn = FindValue(nn);
 
-        var deltaX = (bb - aa) / nn;
-        var data1 = '';
-        var data2 = '';
-        var data3 = '';
-        var data4 = '';
-        var dataWidth = '';
+    var deltaX = (bb - aa) / nn;
+    var data1 = '';
+    var data2 = '';
+    var data3 = '';
+    var data4 = '';
+    var dataWidth = '';
 
-        //alert('deltaX = ' + deltaX);
-        //Approximation Method
-        if (document.getElementById('rectangletype1').checked){
-            var casenum = 1;
-        }
-        else if (document.getElementById('rectangletype2').checked){
-            var casenum = 2;
-        }
-        else if (document.getElementById('rectangletype3').checked){
-            var casenum = 3;
-        }
-        else if (document.getElementById('rectangletype4').checked){
-            var casenum = 4;
-        }
-        else if (document.getElementById('rectangletype5').checked){
-            var casenum = 5;
-        }
+    //alert('deltaX = ' + deltaX);
+    //Approximation Method
+    if (document.getElementById('rectangletype1').checked){
+        var casenum = 1;
+    }
+    else if (document.getElementById('rectangletype2').checked){
+        var casenum = 2;
+    }
+    else if (document.getElementById('rectangletype3').checked){
+        var casenum = 3;
+    }
+    else if (document.getElementById('rectangletype4').checked){
+        var casenum = 4;
+    }
+    else if (document.getElementById('rectangletype5').checked){
+        var casenum = 5;
+    }
 
-        if (document.getElementById('rectangletype6').checked){
-            var casenum = 6;
-            var RS = document.getElementById('RiemannSum').value;
-            var RSdata = RS.split(',');
-            nn = RSdata.length-1;
-            aa = RSdata[0];
-            bb = RSdata[nn];
-            var aaaa = RSdata[0];
-          
-            
-        }
+    if (document.getElementById('rectangletype6').checked){
+        //Riemann sum uses midpoint method only;
+        var casenum = 6;
+        var RS = document.getElementById('RiemannSum').value;
+        var RSdata = RS.split(',');
+        nn = RSdata.length-1;
+        aa = RSdata[0];
+        bb = RSdata[nn];
+        var aaaa = RSdata[0];
+        //alert('RS = ' + RS);         
+        document.getElementById('rectangletype5').checked = true;
+    }
                         
+    //alert('casenum= ' + casenum);         
 
-        document.getElementById('TableDataLimitY1').innerHTML = 'Table of Areas of Rectangles:<br>';
-        var text = '';
-        var SumArea = 0;
-        var text33 = '';
-        var nn1 = 1;
-        var nn2 = 1000;
-        var text44 = ''; 
-        var text55 = ''; 
-        var text66 = ''; 
+    document.getElementById('TableDataLimitY1').innerHTML = 'Table of Areas of Rectangles:<br>';
+    var text = '';
+    var SumArea = 0;
+    var text33 = '';
+    var nn1 = 1;
+    var nn2 = 1000;
+    var text44 = ''; 
+    var text55 = ''; 
+    var text66 = ''; 
 
-        if (nn > 3000 && casenum < 6) {
-            document.getElementById('datastoretable').value = '';
-            FindAreabb(nn, SumArea, casenum, nn1, nn2, deltaX, aa, InputExpression, data1, data2, data3, data4,delta);
-            return;
+    if (nn > 3000 && casenum < 6) {
+        document.getElementById('datastoretable').value = '';
+        FindAreabb(nn, SumArea, casenum, nn1, nn2, deltaX, aa, InputExpression, data1, data2, data3, data4,delta);
+        return;
+    }
+
+    document.getElementById('rectangleData2026').value = '';
+
+    for (var i = 1; i <= nn; i++){//forLoop11;
+        if (document.getElementById('rectangletype6').checked) {
+            var tt1 = parseFloat(FindValue(RSdata[i]));
+            var tt2 =  parseFloat(FindValue(RSdata[i-1]));
+            deltaX = tt1 - tt2 ;//RSdata[i] - RSdata[i - 1];
+            var leftval = tt2;//RSdata[i - 1];
+            var rightval = tt1;//RSdata[i];
+        }
+        else {
+            var leftval = aa + (i - 1) * deltaX;
+            var rightval = aa + i * deltaX;
         }
 
-        for (var i = 1; i <= nn; i++){
-            if (document.getElementById('rectangletype6').checked) {
-                var tt1 = parseFloat(FindValue(RSdata[i]));
-                var tt2 =  parseFloat(FindValue(RSdata[i-1]));
-                deltaX = tt1 - tt2 ;//RSdata[i] - RSdata[i - 1];
-                var leftval = tt2;//RSdata[i - 1];
-                var rightval = tt1;//RSdata[i];
-            }
-            else {
-                var leftval = aa + (i - 1) * deltaX;
-                var rightval = aa + i * deltaX;
-            }
+        var leftval22 = Math.round(leftval*1000000000000)/1000000000000;
+        if (i <= 20) {
+            text33 = text33 + 'x<sub>' + (i - 1) + '</sub> = ' + leftval22 + ' , ';
+        }
 
-            var leftval22 = Math.round(leftval*1000000000000)/1000000000000;
-            if (i <= 20) {
-                text33 = text33 + 'x<sub>' + (i - 1) + '</sub> = ' + leftval22 + ' , ';
-            }
-
-            deltaX = Math.round(deltaX * 10000000000) / 10000000000;
-            leftval = Math.round(leftval * 10000000000) / 10000000000;
-            rightval = Math.round(rightval * 10000000000) / 10000000000;
+        deltaX = Math.round(deltaX * 10000000000) / 10000000000;
+        leftval = Math.round(leftval * 10000000000) / 10000000000;
+        rightval = Math.round(rightval * 10000000000) / 10000000000;
 
 
-            var temp1 = replaceAll(InputExpression, "x", "(" + leftval.toString() + ")");
-            var fleft = FindValue(temp1);
-            
-            var temp1 = replaceAll(InputExpression, "x", "(" + rightval.toString() + ")");
-            var fright = FindValue(temp1);
+        var temp1 = replaceAll(InputExpression, "x", "(" + leftval.toString() + ")");
+        var fleft = FindValue(temp1);
+          
+        var temp1 = replaceAll(InputExpression, "x", "(" + rightval.toString() + ")");
+        var fright = FindValue(temp1);
 
-            fleft = Math.round(fleft * 10000000000) / 10000000000;
-            fright = Math.round(fright * 10000000000) / 10000000000;
+        fleft = Math.round(fleft * 10000000000) / 10000000000;
+        fright = Math.round(fright * 10000000000) / 10000000000;
 
-            var ss = '';
-           //case 1: Estimate area with inscribed rectangles
-            if (casenum == 1) {
-                data1 = data1 + ';' + leftval;
-                data2 = data2 + ';' + rightval;
-                data3 = data3 + ';' + Math.min(fleft, fright);
-                data4 = data4 + ';' + Math.min(fleft, fright);
-                if(fleft <= fright){
-                    var tt = leftval;
-                }
-                else{
-                    var tt = rightval;
-                }
-                var height = Math.min(fleft, fright);
-                var Area = height * deltaX;
-                SumArea += Area;
-                var text = text + '<tr>'
+        var ss = '';
+
+       //case 1: Estimate area with inscribed rectangles
+       if (casenum == 1) {
+           data1 = data1 + ';' + leftval;
+           data2 = data2 + ';' + rightval;
+           data3 = data3 + ';' + Math.min(fleft, fright);
+           data4 = data4 + ';' + Math.min(fleft, fright);
+           if(fleft <= fright){
+               var tt = leftval;
+           }
+           else{
+               var tt = rightval;
+           }
+
+           var height = Math.min(fleft, fright);
+           var Area = height * deltaX;
+           SumArea += Area;
+           var text = text + '<tr>'
                    + '<td>'
                    + 'Rectangle ' + i
                    + '</td>'
                    + '<td>'
-                   + 'width = ' + delta + 'x<sub>' + i + '</sub> = x<sub>' + i + '</sub>  &ndash; ' + 'x<sub>' + (i - 1) + '</sub> = ' + rightval + '  &ndash; (' + leftval + ')=' + deltaX
+                   + 'width = ' + delta + 'x<sub>' + i + '</sub> = x<sub>' + i + '</sub>  &ndash; ' + 'x<sub>' + (i - 1) + '</sub> = ' 
+                   + rightval + '  &ndash; (' + leftval + ')=' + deltaX
                    + '</td>'
                    + '<td>'
                    + 'height = f(' + tt + ') = ' + height
@@ -8776,33 +8967,35 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
                    + '</td>'
                    + '</tr>';
 
-                if (nn <= 10) {
-                    document.getElementById('Point' + i + 'X').value = tt;
-                    document.getElementById('Point' + i + 'Y').value = height;
-                    //draw();
-                }
+            if (nn <= 10) {
+                document.getElementById('Point' + i + 'X').value = tt;
+                document.getElementById('Point' + i + 'Y').value = height;
+                //draw();
+             }
+        }    
+        else if (casenum == 2) {
+            //case 2: Estimate area with circumscribed rectangles
+            data1 = data1 + ';' + leftval;
+            data2 = data2 + ';' + rightval;
+            data3 = data3 + ';' + Math.max(fleft, fright);
+            data4 = data4 + ';' + Math.max(fleft, fright);
+            if(fleft >= fright){
+                var tt = leftval;
             }
-            else if (casenum == 2) {
-                //case 2: Estimate area with circumscribed rectangles
-                data1 = data1 + ';' + leftval;
-                data2 = data2 + ';' + rightval;
-                data3 = data3 + ';' + Math.max(fleft, fright);
-                data4 = data4 + ';' + Math.max(fleft, fright);
-                if(fleft >= fright){
-                    var tt = leftval;
-                }
-                else{
-                    var tt = rightval;
-                }
-                var height = Math.max(fleft, fright);
-                var Area = height * deltaX;
-                SumArea += Area;
-                var text = text + '<tr>'
+            else{
+                var tt = rightval;
+            }
+            
+            var height = Math.max(fleft, fright);
+            var Area = height * deltaX;
+            SumArea += Area;
+            var text = text + '<tr>'
                    + '<td>'
                    + 'Rectangle ' + i
                    + '</td>'
                    + '<td>'
-                   + 'width = ' + delta + 'x<sub>' + i + '</sub> = x<sub>' + i + '</sub>  &ndash; ' + 'x<sub>' + (i - 1) + '</sub> = ' + rightval + '  &ndash; (' + leftval + ')=' + deltaX
+                   + 'width = ' + delta + 'x<sub>' + i + '</sub> = x<sub>' + i + '</sub>  &ndash; ' + 'x<sub>' + (i - 1) + '</sub> = ' 
+                   + rightval + '  &ndash; (' + leftval + ')=' + deltaX
                    + '</td>'
                    + '<td>'
                    + 'height = f(' + tt + ') = ' + height
@@ -8819,22 +9012,23 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
                 }
 
             }            
-            else if (casenum == 3) {
-                //case 3: Estimate area with left endpoints                
-                data1 = data1 + ';' + leftval;
-                data2 = data2 + ';' + rightval;
-                data3 = data3 + ';' + fleft;
-                data4 = data4 + ';' + fleft;
-                var tt = leftval;
-                var height = fleft;
-                var Area = height * deltaX;
-                SumArea += Area;
-                var text = text + '<tr>'
+        else if (casenum == 3) {
+           //case 3: Estimate area with left endpoints                
+           data1 = data1 + ';' + leftval;
+           data2 = data2 + ';' + rightval;
+           data3 = data3 + ';' + fleft;
+           data4 = data4 + ';' + fleft;
+           var tt = leftval;
+           var height = fleft;
+           var Area = height * deltaX;
+           SumArea += Area;
+           var text = text + '<tr>'
                    + '<td>'
                    + 'Rectangle ' + i
                    + '</td>'
                    + '<td>'
-                   + 'width = ' + delta + 'x<sub>' + i + '</sub> = x<sub>' + i + '</sub>  &ndash; ' + 'x<sub>' + (i - 1) + '</sub> = ' + rightval + '  &ndash; (' + leftval + ')=' + deltaX
+                   + 'width = ' + delta + 'x<sub>' + i + '</sub> = x<sub>' + i + '</sub>  &ndash; ' + 'x<sub>' + (i - 1) + '</sub> = ' 
+                   + rightval + '  &ndash; (' + leftval + ')=' + deltaX
                    + '</td>'
                    + '<td>'
                    + 'height = f(' + tt + ') = ' + height
@@ -8850,23 +9044,24 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
                     //draw();
                 }
 
-            }              
-            else if (casenum == 4) {
-                //case 4: Estimate area with right endpoints                
-                data1 = data1 + ';' + leftval;
-                data2 = data2 + ';' + rightval;
-                data3 = data3 + ';' + fright;
-                data4 = data4 + ';' + fright;
-                var tt = rightval;
-                var height = fright;
-                var Area = height * deltaX;
-                SumArea += Area;
-                var text = text + '<tr>'
+        }              
+        else if (casenum == 4) {
+            //case 4: Estimate area with right endpoints                
+            data1 = data1 + ';' + leftval;
+            data2 = data2 + ';' + rightval;
+            data3 = data3 + ';' + fright;
+            data4 = data4 + ';' + fright;
+            var tt = rightval;
+            var height = fright;
+            var Area = height * deltaX;
+            SumArea += Area;
+            var text = text + '<tr>'
                    + '<td>'
                    + 'Rectangle ' + i
                    + '</td>'
                    + '<td>'
-                   + 'width = ' + delta + 'x<sub>' + i + '</sub> = x<sub>' + i + '</sub>  &ndash; ' + 'x<sub>' + (i - 1) + '</sub> = ' + rightval + '  &ndash; (' + leftval + ')=' + deltaX
+                   + 'width = ' + delta + 'x<sub>' + i + '</sub> = x<sub>' + i + '</sub>  &ndash; ' + 'x<sub>' + (i - 1) + '</sub> = ' 
+                   + rightval + '  &ndash; (' + leftval + ')=' + deltaX
                    + '</td>'
                    + '<td>'
                    + 'height = f(' + tt + ') = ' + height
@@ -8876,12 +9071,12 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
                    + '</td>'
                    + '</tr>';
 
-                if (nn <= 10) {
-                    document.getElementById('Point' + i + 'X').value = tt;
-                    document.getElementById('Point' + i + 'Y').value = height;
-                    //draw();
-                }
-            }  
+            if (nn <= 10) {
+                document.getElementById('Point' + i + 'X').value = tt;
+                document.getElementById('Point' + i + 'Y').value = height;
+                //draw();
+            }
+        }  
             else if (casenum == 5) {
                 //case 5: Estimate area with midpoints        
                 tt = (leftval + rightval) / 2;
@@ -8935,39 +9130,58 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
                 
                 ss = 't<sub>' + i + '</sub> = ' + tt + '&nbsp;'
 
+                document.getElementById('rectangleData2026').value += 'Rectangle'+i+';'+leftval+';'+rightval+';'+tt+';'+height+';Rectangle'+i;
+
+
 
             }                          
-            else if (casenum == 6) {
-                //case 6: Estimate area with right endpoints; 
-               if (document.getElementById('rectangletype4').checked){
-                                              data1 = data1 + ';' + leftval;
-                                              data2 = data2 + ';' + rightval;
-                                              data3 = data3 + ';' + fright;
-                                              data4 = data4 + ';' + fright;
-                                             var tt = rightval;
-                                             var height = fright;
-                                             var Area = height * deltaX;
-                                             SumArea += Area;
-               }
+        else if (casenum == 6) {
+            document.getElementById('rectangletype5').checked = true;
+ 
+            //alert('55555555case 6 and case 5: i = ' + i);
+            tt = (leftval + rightval) / 2;
+            var temp1 = replaceAll(InputExpression, "x", "(" + tt.toString() + ")");
+            var height = FindValue(temp1);
+            data1 = data1 + ';' + leftval;
+            data2 = data2 + ';' + rightval;
+            data3 = data3 + ';' + height;
+            data4 = data4 + ';' + height;
+            var Area = height * deltaX;
+            SumArea += Area;
 
-                                        //case 6: Estimate area with left endpoints                
-               if (document.getElementById('rectangletype3').checked){
-                 data1 = data1 + ';' + leftval;
-                 data2 = data2 + ';' + rightval;
-                 data3 = data3 + ';' + fleft;
-                 data4 = data4 + ';' + fleft;
-                 var tt = leftval;
-                 var height = fleft;
-                 var Area = height * deltaX;
-                 SumArea += Area;
-               }
 
-                var text = text + '<tr>'
+
+            //case 6: Estimate area with right endpoints; 
+            if (document.getElementById('rectangletype4').checked){
+                data1 = data1 + ';' + leftval;
+                data2 = data2 + ';' + rightval;
+                data3 = data3 + ';' + fright;
+                data4 = data4 + ';' + fright;
+                var tt = rightval;
+                var height = fright;
+                var Area = height * deltaX;
+                SumArea += Area;
+           }
+
+           //case 6: Estimate area with left endpoints;                
+           if (document.getElementById('rectangletype3').checked){
+               data1 = data1 + ';' + leftval;
+               data2 = data2 + ';' + rightval;
+               data3 = data3 + ';' + fleft;
+               data4 = data4 + ';' + fleft;
+               var tt = leftval;
+               var height = fleft;
+               var Area = height * deltaX;
+               SumArea += Area;
+           }
+
+           var text = text + '<tr>'
                    + '<td>'
                    + 'Rectangle ' + i
                    + '</td>'
                    + '<td>'
-                   + 'width = ' + delta + 'x<sub>' + i + '</sub> = x<sub>' + i + '</sub>  &ndash; ' + 'x<sub>' + (i - 1) + '</sub> = ' + rightval + '  &ndash; (' + leftval + ')=' + deltaX
+                   + 'width = ' + delta + 'x<sub>' + i + '</sub> = x<sub>' + i + '</sub>  &ndash; ' + 'x<sub>' + (i - 1) + '</sub> = ' 
+                   + rightval + '  &ndash; (' + leftval + ')=' + deltaX
                    + '</td>'
                    + '<td>'
                    + 'height = f(' + tt + ') = ' + height
@@ -9001,10 +9215,12 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
                     document.getElementById('Point' + i + 'Y').value = height;
                     //draw();
                 }
-            }  
+        }  
 
-            var dataWidth = dataWidth + ';' + deltaX;
-         }
+        var dataWidth = dataWidth + ';' + deltaX;
+
+    }//forLoop11 ends;
+
 
 
 
@@ -9022,6 +9238,10 @@ if (casenum == 5) {
 if (casenum == 6) {
    text33 = text33 + 'x<sub>' + nn + '</sub> = ' + bb;
 }
+
+
+//alert('data1...' + data1);
+//alert('data2...' + data2);
 
 
 //-------------generates data for drawing shaded area-------------------------------
@@ -9068,17 +9288,19 @@ for (var i = 1; i <= 200; i++){
         document.getElementById('TableDataLimitY1C').innerHTML = '&Delta;x = (b - a)/n = ' + deltaX + '<br><br>';
         text33 = text33;
         document.getElementById('TableDataLimitY1C').innerHTML += replaceAll(text33, ',', '<br>');
-        document.getElementById('TableDataLimitY1C').innerHTML += '<br><br>Sum of Areas of Rectangles44 = ' + Math.round(SumArea*1000000000000)/1000000000000  + '<br><br><br><br><br><br><br><br><br><br>';
+        //document.getElementById('TableDataLimitY1C').innerHTML += '<br><br>Sum of Areas of Rectangles44 = ' + Math.round(SumArea*1000000000000)/1000000000000  + '<br><br><br><br><br><br><br><br><br><br>';
 
-        document.getElementById('TableDataLimitY1C').innerHTML += '<br><br>Sum of Areas of Rectangles = ' + Math.round(SumArea*1000000000000)/1000000000000 
+        //document.getElementById('TableDataLimitY1C').innerHTML += '<br><br>Sum of Areas of Rectangles = ' + Math.round(SumArea*1000000000000)/1000000000000 
 
         document.getElementById('SumAreas11').value = nn;
+        document.getElementById('nValueSummation').innerHTML = nn;
         document.getElementById('SumAreas44').innerHTML = 'i = 1';
         document.getElementById('SumResult11').innerHTML = Math.round(SumArea*100000000)/100000000;
-        document.getElementById('TableDataLimitY1').innerHTML +='<table border="1" style="white-space: nowrap">' + text44 + '<table>';   
 
 
-        document.getElementById('TableDataLimitY1').innerHTML +='<br><br><br>Rectangle Widths<br><table id="table11" border="1" style="white-space: nowrap">' + text + '<table>';
+        document.getElementById('TableDataLimitY1').innerHTML +='<br><table id="table11" border="1" style="white-space: nowrap">' + text + '</table>';
+
+
 
         var table = document.getElementById("table11"); 
         var totalRows = document.getElementById("table11").rows.length;
@@ -9086,12 +9308,13 @@ for (var i = 1; i <= 200; i++){
         //To display all values
 
         var hh = '';
-        for (var x = 0; x <= 4; x++){
-            hh = hh + '<br><br><br><br><br>f(x) = ' + InputExpression + '<br>';
+        for (var x = 0; x <nn; x++){
+            hh = hh + '<br><br><br><br><br>';
             for (var y = 0; y <= totalCol; y++){
                 hh = hh + table.rows[x].cells[y].innerHTML + '<br>';
             }
         }
+
         document.getElementById('TableDataLimitY1').innerHTML += hh+ '<br><br><br><br><br><br>';
 
 
@@ -9103,8 +9326,8 @@ for (var i = 1; i <= 200; i++){
 
 
 
-        document.getElementById('TableDataLimitY1').innerHTML +='<br><br><br>Rectangle Heights<br><table border="1" style="white-space: nowrap">' + text55 + '<table>';
-        document.getElementById('TableDataLimitY1').innerHTML +='<br><br><br>Rectangle Areas<br><table border="1" style="white-space: nowrap">' + text66 + '<table><br><br><br><br><br><br>';
+        //document.getElementById('TableDataLimitY1').innerHTML +='<br><br><br>Rectangle Heights<br><table border="1" style="white-space: nowrap">' + text55 + '<table>';
+        //document.getElementById('TableDataLimitY1').innerHTML +='<br><br><br>Rectangle Areas<br><table border="1" style="white-space: nowrap">' + text66 + '<table><br><br><br><br><br><br>';
 
 
 
@@ -9113,7 +9336,7 @@ for (var i = 1; i <= 200; i++){
 
         //document.getElementById('sumofareas').innerHTML = 'n = number of subintervals/rectangles = ' + nn;
 
-	document.getElementById('sumofareas').innerHTML = '<br><br><br><br><br><br><br>Number of Rectangles = ' + nn;
+	document.getElementById('sumofareas').innerHTML = '<br>Number of Rectangles = ' + nn;
 
         document.getElementById('sumofareas').innerHTML += '<br>Sum of Areas of Rectangles = ' + Math.round(SumArea*1000000000000)/1000000000000;
         document.getElementById('functionexpression').innerHTML = 'f(x) = ' + document.getElementById('LimitFunction').value;
