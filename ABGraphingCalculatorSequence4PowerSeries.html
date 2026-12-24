@@ -73,6 +73,25 @@
               right:50px;
               top:50px;
             }            
+
+.btnspan {
+  display: inline-block;
+  padding: 2px 2px;
+  background-color: #0066cc;
+  color: black;
+  font-family: times-roman;
+  font-size: 16px;
+  border-style: none;
+  border-color: none;
+  font-weight: 2;
+  text-align: center;
+  border-radius: 2px;
+  cursor: pointer;
+  user-select: none; /* Prevents highlighting text on double-click */
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+
         </style>	
  
         <script type="text/javascript" src="Miscellaneous.js" ></script>
@@ -388,7 +407,7 @@
             document.getElementById('TextBoxForCartesianGraph1').value = '';
         }
 
-        keyboardlayoutMain('panel2');
+        keyboardlayoutMain('panel2');shade11BB();
         Example347();
         GraphingCalculator();
         //findlimit('1');
@@ -2311,7 +2330,7 @@
 
 
 
-<div id="sequenceseriesdiv4" style="display: inline-block; top:100px; width: 800px;height:1000px; background-color: white; font-size: 18px"  >
+<div id="sequenceseriesdiv4" style="display: inline-block; top:100px; width: 1000px;height:1000px; background-color: white; font-size: 18px"  >
         <span style="font-size: 40px">Power Series<br><br></span>
 
         <button type="button"  onmouseout="display2()" onmouseover="display('')" onclick="Example44()">Example 1</button> 
@@ -2332,19 +2351,76 @@
         <input type="button" value="100,000" style=" background-color: #ffd800;height:40px;width:60px" onclick="findSumNN(100000); "/>
         <input type="button" value="1,000,000" style=" background-color: #ffd800;height:40px;width:100px" onclick="findSumNN(1000000); "/>
         <input type="button" value="all sums" style=" background-color: #ffd800;height:40px;width:60px" onclick="findSumNN(111); "/>
+<br>
+        <img src = "PowerSeriesExample1.png" alt = "PowerSeriesExample1" style = "cursor: pointer;
+"  onclick="document.getElementById('LimitFunction44').value = '2(x - 1)^n';PowerSeriesImage(1)">
+&nbsp;
 
-        <input type="button" value="Σ2(x - 1)^n" style=" background-color: #ffd800;height:40px;width:auto;" onclick="document.getElementById('LimitFunction44').value = '2(x - 1)^n';PowerSeriesImage(11)"/>
 
-        <input type="button" value="(x/4)^n" style=" background-color: #ffd800;height:40px;width:60px" onclick="document.getElementById('LimitFunction44').value = '(x/4)^n';PowerSeriesImage(22)"/>
+
+        <img src = "PowerSeriesExample2.png" alt = "PowerSeriesExample2" style = "cursor: pointer;
+"  onclick="document.getElementById('LimitFunction44').value = '(x/4)^n';PowerSeriesImage(22)">
+&nbsp;
+
+        <img src = "PowerSeriesExample3.png" alt = "PowerSeriesExample3" style = "cursor: pointer;
+"  onclick="document.getElementById('LimitFunction44').value = 'x^n';PowerSeriesImage(3)">
+&nbsp;
+
+        <img src = "PowerSeriesExample4.png" alt = "PowerSeriesExample4" style = "cursor: pointer;
+"  onclick="document.getElementById('LimitFunction44').value = '(n + 1)x^n';PowerSeriesImage(88)">
+&nbsp;
+
+        <img src = "PowerSeriesExample5.png" alt = "PowerSeriesExample5" style = "cursor: pointer;
+"  onclick="document.getElementById('LimitFunction44').value = '(-1)^(n+1)(x - 3)^n/2^n';PowerSeriesImage(99)">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+        <img src = "PowerSeriesExample10.png" alt = "PowerSeriesExample10" style = "cursor: pointer;
+"  onclick="document.getElementById('LimitFunction44').value = 'ln(x)';PowerSeriesImage(10)">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+
+        <img src = "PowerSeriesExample6.png" alt = "PowerSeriesExample6" style = "cursor: pointer;
+"  onclick="document.getElementById('LimitFunction44').value = '(-1)^n*x^n/((n+1)(n+2))';PowerSeriesImage(33)">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+        <img src = "PowerSeriesExample7.png" alt = "PowerSeriesExample7" style = "cursor: pointer;
+"  onclick="document.getElementById('LimitFunction44').value = '(x - 4)^n/n^2';PowerSeriesImage(44)">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+        <img src = "PowerSeriesExample8.png" alt = "PowerSeriesExample8" style = "cursor: pointer;
+"  onclick="document.getElementById('LimitFunction44').value = '(-1)^(n+1)*(n+1)*x^n';PowerSeriesImage(55)">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+        <img src = "PowerSeriesExample9.png" alt = "PowerSeriesExample9" style = "cursor: pointer;
+"  onclick="document.getElementById('LimitFunction44').value = '(-1)^n*x^(2n+1)/(2n+1)';PowerSeriesImage(66)">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+<br>
+
+
+        <input type="button" value="Σ2(x - 1)^n" style=" background-color: greenyellow; font-size:22px;height:40px;width:auto;" onclick="document.getElementById('LimitFunction44').value = '2(x - 1)^n';PowerSeriesImage(11)"/>
+
+
+        <input type="button" value="Σ(x/4)^n" style=" background-color: greenyellow; font-size:22px;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = '(x/4)^n';PowerSeriesImage(22)"/>
+
+        <input type="button" value="Σx^n" style=" background-color: greenyellow; font-size:22px;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = 'x^n';PowerSeriesImage(77)"/>
+
+        <input type="button" value="Σ(n + 1)x^n" style=" background-color: greenyellow; font-size:22px;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = '(n + 1)x^n';PowerSeriesImage(88)">
+
+<br>
         
-        <input type="button" value="Σ(-1)^n*x^n/((n+1)(n+2))" style=" background-color: #ffd800;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = '(-1)^n*x^n/((n+1)(n+2))';PowerSeriesImage(33)"/>
+        <input type="button" value="Σ(-1)^n*x^n/((n+1)(n+2))" style=" background-color: greenyellow; font-size:22px;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = '(-1)^n*x^n/((n+1)(n+2))';PowerSeriesImage(33)"/>
 
-        <input type="button" value="Σ(x - 4)^n/n^2" style=" background-color: #ffd800;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = '(x - 4)^n/n^2';PowerSeriesImage(44)"/>
+        <input type="button" value="Σ(x - 4)^n/n^2" style=" background-color: greenyellow; font-size:22px;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = '(x - 4)^n/n^2';PowerSeriesImage(44)"/>
 
 
-        <input type="button" value="Σ(-1)^(n+1)*(n+1)*x^n" style=" background-color: #ffd800;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = '(-1)^(n+1)*(n+1)*x^n';PowerSeriesImage(55)"/>
+        <input type="button" value="Σ(-1)^(n+1)*(n+1)*x^n" style=" background-color: greenyellow; font-size:22px;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = '(-1)^(n+1)*(n+1)*x^n';PowerSeriesImage(55)"/>
 
-        <input type="button" value="Σ(-1)^n*x^(2n+1)/(2n+1)" style=" background-color: #ffd800;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = '(-1)^n*x^(2n+1)/(2n+1)';PowerSeriesImage(66)"/>
+        <input type="button" value="Σ(-1)^n*x^(2n+1)/(2n+1)" style=" background-color: greenyellow; font-size:22px;height:40px;width:auto" onclick="document.getElementById('LimitFunction44').value = '(-1)^n*x^(2n+1)/(2n+1)';PowerSeriesImage(66)"/>
 
 
     <br><br>
@@ -2353,7 +2429,7 @@
      <br><br>
      <table>
         <tr>
-            <td><input id="LimitFunction44d" type="number" value="20" style="position:relative;top:20px;width: 60px;height:30px; background-color: rgb(219, 215, 215); font-size: 18px"  onclick="currentID()"/> </td>
+            <td><input id="LimitFunction44d" type="number" value="10" style="position:relative;top:20px;width: 60px;height:30px; background-color: rgb(219, 215, 215); font-size: 18px"  onclick="currentID()"/> </td>
             <td></td>
         </tr>
         <tr>
@@ -2443,14 +2519,17 @@ Evaluating expression (Example 2+2/3) :
 
 
 
-<div id="sequenceseriesdivpowerseries11" style="position: absolute; left:900px;  width: 800px;height:auto; top:150px; background-color: white; font-size: 28px; border-style:solid; border-color:black; padding: 10px"  >
+<div id="sequenceseriesdivpowerseries11" style="position: absolute; left:950px;  width: 1200px;height:auto; top:150px; background-color: white; font-size: 28px; border-style:solid; border-color:black; padding: 10px"  >
 Power Series
 </div>
 
 
 <br><br>
 
-<div id="sequenceseriesdiv1ResultCount2" style="background-color: white; font-size: 24px;  border-color:#0026ff;color: black">Result Section</div>
+<div id="sequenceseriesdiv1ResultCount2" style="background-color: white; font-size: 24px;  border-color:#0026ff;color: black">Result Section
+
+
+</div>
 
 
 
@@ -2497,6 +2576,93 @@ function PowerSeriesImage(num){
   var tt = "PowerSeriesImage"+num+".png"; 
 
   document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "' + tt + '" />';
+
+  if(num == 1){
+     document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "PowerSeriesImage11.png" />';
+     window.open('GraphingCalculator2025PowerSeries1.html', 'GraphingCalculator2025PowerSeries1.html');  
+
+  }
+
+  if(num == 2){
+     document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "PowerSeriesImage22.png" />';
+     window.open('GraphingCalculator2025PowerSeries2.html', 'GraphingCalculator2025PowerSeries2.html');  
+
+  }
+
+  if(num == 3){
+     document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "PowerSeriesImage77.png" />';
+     window.open('GraphingCalculator2025PowerSeries3.html', 'GraphingCalculator2025PowerSeries3.html');  
+
+  }
+
+
+  if(num == 4){
+     document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "PowerSeriesImage88.png" />';
+     window.open('GraphingCalculator2025PowerSeries4.html', 'GraphingCalculator2025PowerSeries4.html');  
+
+  }
+
+
+  if(num == 5){
+     document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "PowerSeriesImage99.png" />';
+     window.open('GraphingCalculator2025PowerSeries5.html', 'GraphingCalculator2025PowerSeries5.html');  
+
+  }
+
+  if(num == 6){
+     document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "PowerSeriesImage33.png" />';
+     window.open('GraphingCalculator2025PowerSeries6.html', 'GraphingCalculator2025PowerSeries6.html');  
+
+  }
+
+  if(num == 7){
+     document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "PowerSeriesImage44.png" />';
+     window.open('GraphingCalculator2025PowerSeries6.html', 'GraphingCalculator2025PowerSeries6.html');  
+
+  }
+
+  if(num == 8){
+     document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "PowerSeriesImage55.png" />';
+     window.open('GraphingCalculator2025PowerSeries6.html', 'GraphingCalculator2025PowerSeries6.html');  
+
+  }
+
+  if(num == 9){
+     document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "PowerSeriesImage66.png" />';
+     window.open('GraphingCalculator2025PowerSeries6.html', 'GraphingCalculator2025PowerSeries6.html');  
+
+  }
+
+  if(num == 10){
+     document.getElementById('sequenceseriesdivpowerseries11').innerHTML = '<img src = "PowerSeriesImage10.png" />';
+     window.open('GraphingCalculator2025PowerSeries6.html', 'GraphingCalculator2025PowerSeries6.html');  
+
+  }
+
+
+
+return;
+
+  if(num == 11){
+  }
+
+  if(num == 22){
+     window.open('GraphingCalculator2025PowerSeries2.html', 'GraphingCalculator2025PowerSeries2.html');  
+  }
+
+  if(num == 77){
+     window.open('GraphingCalculator2025PowerSeries3.html', 'GraphingCalculator2025PowerSeries3.html');  
+  }
+
+  if(num == 88){
+     window.open('GraphingCalculator2025PowerSeries4.html', 'GraphingCalculator2025PowerSeries4.html');  
+  }
+
+  if(num == 99){
+     window.open('GraphingCalculator2025PowerSeries5.html', 'GraphingCalculator2025PowerSeries5.html');  
+  }
+
+
 
 }
 
