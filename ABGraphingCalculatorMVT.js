@@ -3174,6 +3174,47 @@
                         //close point
                         if (OpenClose) {
                             var radius = pointSize;
+                            if (i == 13 && !document.getElementById('PlotExactCvalue').checked) {
+                                radius = 0.01;
+
+                            }
+
+                            if (i == 16 && !document.getElementById('PlotExactCvalue').checked) {
+                                radius = 0.01;
+
+                            }
+
+
+                            var Label14 = 'a';
+                            if (i == 14 && !document.getElementById('showsecantline').checked) {
+                                radius = 0.01;
+                                Label14 = '';
+                            }
+
+
+                            var Label15 = 'b';
+                            if (i == 15 && !document.getElementById('showsecantline').checked) {
+                                radius = 0.01;
+                                var Label15 = '';
+
+                            }
+
+
+                            var Label17 = '(a, f(a)) = (' + Avalue + ',' + yt + ')';
+                            if (i == 17 && !document.getElementById('showsecantline').checked) {
+                                radius = 0.01;
+                                Label17 = '';
+
+                            }
+
+                            var Label18 = '(b, f(b)) = (' + Bvalue + ',' + yt + ')';
+                            if (i == 18 && !document.getElementById('showsecantline').checked) {
+                                radius = 0.01;
+                                Label18 = '';
+
+                            }
+
+
                             ctx.beginPath();
                             ctx.strokeStyle = "rgb(204, 0, 102)";
                             ctx.arc(xcoord, ycoord, radius, 0, 2 * Math.PI, true);
@@ -3183,7 +3224,7 @@
                             ctx.font="12px Georgia";
                             if (i == 1) {
                                     ctx.font = "20px Georgia";
-                                    Label = '(c, f(c))=(' + xt.toFixed(3) + ',' + yt.toFixed(3) + ')';
+                                    Label = '(c, f(c))=(' + xt.toFixed(3) + ',' + yt.toFixed(3) + ')';//showsecantline;
                                     ctx.fillText(Label, xcoord, ycoord + 25);
                                     Label = '';//'f′(c) = slope of tangent line';
                                     ctx.fillText(Label, xcoord, ycoord + 50);
@@ -3194,46 +3235,42 @@
                                   
                                     var fprimeC = (parseFloat(document.getElementById('slopeOfTangentLine').value)).toFixed(10);
 
-                                    document.getElementById('Div77').innerHTML = 'c = ' + xt.toFixed(10) + ' <br> ' + 'ƒ(c) = ' + yt.toFixed(10);
+                                    document.getElementById('Div77').innerHTML = 'c = ' + Math.round(xt * 1000000) / 1000000 + ' <br> ' + 'ƒ(c) = ' +  Math.round(yt * 1000000) / 1000000;
 
-                                    document.getElementById('Div77').innerHTML += '<br>Slope of Tangent Line = ƒ&prime;(c) = ' + fprimeC;
+                                    document.getElementById('Div77').innerHTML += '<br>Slope of Tangent Line = ƒ&prime;(c) = ' + Math.round(fprimeC * 1000000) / 1000000;
+
+
                             }
 
                             if (i == 13) {
-                                if (document.getElementById('showtangentline').checked) {
+                                if (document.getElementById('PlotExactCvalue').checked) {
                                     ctx.font = "20px Georgia";
                                     Label = '';// '(c, f(c))=(' + xt.toFixed(3) + ',' + yt.toFixed(3) + ')';
                                     ctx.fillText(Label, xcoord, ycoord + 25);
                                     Label = '';//'f′(c) = slope of tangent line';
                                     ctx.fillText(Label, xcoord.toFixed(3), ycoord.toFixed(3) + 50);
-
-
                                     ctx.stroke();
                                     ctx.closePath();
                                 }
                             }
-                            else if (i == 14) {
+                            else if (i == 14) {//Example3ivt();
+                                ctx.fillStyle = 'blue';
                                 ctx.font="20px Georgia";
-                                Label = '';//"f '(c) = [f(b)-f(a)]/(b-a)";
-                                ctx.fillText(Label, 160 , 30);
-                                ctx.stroke();
-                                ctx.closePath();
-
-                                ctx.font="20px Georgia";
-                                Label = 'a'
-                                ctx.fillText(Label, xcoord , ycoord + 25);
+                                //Label = 'a'
+                                ctx.fillText(Label14, xcoord , ycoord + 25);
                                 ctx.stroke();
                                 ctx.closePath();
                             }
                             else if (i == 15) {
+                                ctx.fillStyle = 'blue';
                                 ctx.font="20px Georgia";
-                                Label = 'b'
-                                ctx.fillText(Label, xcoord , ycoord + 25);
+                                //Label = 'b'
+                                ctx.fillText(Label15, xcoord , ycoord + 25);
                                 ctx.stroke();
                                 ctx.closePath();
                             }
                             else if (i == 16) {
-                            if (document.getElementById('showtangentline').checked) {
+                                if (document.getElementById('PlotExactCvalue').checked) {
                                 ctx.font = "20px Georgia";
                                 Label = 'c'
                                 ctx.fillText(Label, xcoord, ycoord + 25);
@@ -3244,8 +3281,8 @@
                             else if (i == 17) {
                                 ctx.fillStyle = 'blue';
                                 ctx.font="20px Georgia";
-                                Label = '(a, f(a)) = (' + Avalue + ',' + yt + ')';
-                                ctx.fillText(Label, xcoord - 40, ycoord - 15);
+                                //Label = '(a, f(a)) = (' + Avalue + ',' + yt + ')';
+                                ctx.fillText(Label17, xcoord - 40, ycoord - 15);
                                 ctx.stroke();
                                 ctx.closePath();
                                 
@@ -3253,8 +3290,8 @@
                             else if (i == 18) {
                                 ctx.fillStyle = 'blue';
                                 ctx.font="20px Georgia";
-                                Label = '(b, f(b)) = (' + Bvalue + ',' + yt + ')';
-                                ctx.fillText(Label, xcoord + 40, ycoord - 15);
+                                //Label = '(b, f(b)) = (' + Bvalue + ',' + yt + ')';
+                                ctx.fillText(Label18, xcoord + 40, ycoord - 15);
                                 ctx.stroke();
                                 ctx.closePath();
                             }
@@ -9953,7 +9990,13 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         document.getElementById('LimitFunction').value = ' √ ̅(3x+2)';
         document.getElementById('LimitFunction2').value = '1.5(3x+2)^(-0.5)';
         document.getElementById('Avalue').value = '0';
-        document.getElementById('Bvalue').value = ' 6';
+        document.getElementById('Bvalue').value = '10';
+
+        document.getElementById('xMinParameter').value = -2.5;
+        document.getElementById('xMaxParameter').value = 12.5;
+        document.getElementById('yMinParameter').value = -2.5;
+        document.getElementById('yMaxParameter').value = 12.5;
+
 
         findIVT();
     }   
@@ -9963,6 +10006,12 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         document.getElementById('LimitFunction2').value = '-Sin(x)';
         document.getElementById('Avalue').value = '0';
         document.getElementById('Bvalue').value = ' π';
+
+        document.getElementById('xMinParameter').value = -2.5;
+        document.getElementById('xMaxParameter').value = 12.5;
+        document.getElementById('yMinParameter').value = -7.5;
+        document.getElementById('yMaxParameter').value = 7.5;
+
 
         findIVT();
     }   
@@ -10035,8 +10084,8 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         document.getElementById('LimitFunction2').value = 'x +2';
         document.getElementById('Avalue').value = '-6';
         document.getElementById('Bvalue').value = '3';
-        document.getElementById('Div88').innerHTML = 'ƒ(x) = ' +  document.getElementById('LimitFunction').value;//f(x)
-        document.getElementById('Div88').innerHTML += '<br>ƒ&prime;(x) = x + 2' + '<br>';
+        //document.getElementById('Div88').innerHTML = 'ƒ(x) = ' +  document.getElementById('LimitFunction').value;//f(x)
+        //document.getElementById('Div88').innerHTML += '<br>ƒ&prime;(x) = x + 2' + '<br>';
 
 
         GraphingCalculator();
@@ -10097,8 +10146,8 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         Bvalue =   FindValue(ProcessInput(Bvalue.toString()));
         var cc = document.getElementById('LimitFunctioncc').value;
 
-        document.getElementById('div2233').innerHTML = 'ƒ(x) = ' + InputExpression + '<br>';
-        document.getElementById('div2233').innerHTML += 'ƒ&prime;(x) = x + 2' + '<br>';
+        //document.getElementById('div2233').innerHTML = 'ƒ(x) = ' + InputExpression + '<br>';
+        //document.getElementById('div2233').innerHTML += 'ƒ&prime;(x) = x + 2' + '<br>';
 
 //alert('kkkkkkkkkkkk33');
 

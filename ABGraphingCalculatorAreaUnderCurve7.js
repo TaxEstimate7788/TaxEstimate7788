@@ -9340,6 +9340,7 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         for(theta = aa2; theta <=bb2; theta += thetastepsize){
             var pp1 =  replaceAll(InputExpression, 't', '(' + theta + ')');
             var rr1 = FindValue(pp1);
+
             var xt1 = rr1*Math.cos(theta);
             var yt1 = rr1*Math.sin(theta);
             var xt = x0 + xt1*dxx; 
@@ -9374,7 +9375,7 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         ctx.fill();
 
 
-        ctx.strokeStyle = "#0055ff";
+        ctx.strokeStyle = "black";
         ctx.lineWidth = 2;
         ctx.stroke();
 
@@ -9790,7 +9791,11 @@ function shade11(){
              }
          }
 
-        document.getElementById('TableDataLimitY1C').innerHTML = '&Delta;&theta; = central angle of <i>i</i>th sector = (&beta; - &alpha;)/n = ' + deltaX + '<br><br>';
+        var degree = deltaX*180/Math.PI;
+
+        document.getElementById('TableDataLimitY1C').innerHTML = '&Delta;&theta; = central angle <i>i</i>th sector = (&beta; - &alpha;)/n = ' + deltaX + '<br> = ' + degree + '<br><br>';
+
+
         text33 = text33 + '......';
         document.getElementById('TableDataLimitY1C').innerHTML += text33;
 
@@ -9835,9 +9840,14 @@ function shade11(){
 
 
         if(document.getElementById('ExampleNum').value == 1){
+           var degree = detaltheta*180/Math.PI;
+           degree = Math.round(degree*1000000000000)/1000000000000;
+
            document.getElementById('sumofareas').style.display = 'inline-block';
            document.getElementById('sumofareaspolarfunction').innerHTML = InputExpression;
-           document.getElementById('sumofareasdeltatheta').innerHTML = detaltheta;
+           //document.getElementById('sumofareasdeltatheta').innerHTML = detaltheta + '<br>  = ' + degree + '<sup>∘</sup>';
+           document.getElementById('polarareadiv789').innerHTML = '&Delta;&theta; = <i>i</i>th central angle = (β - α)/n <br> ' 
+            + ' = ' + detaltheta +   ' radian(s)<br>  = ' + degree + '<sup>∘</sup>';
            document.getElementById('ThetaIncrement').value = detaltheta;
            document.getElementById('sumofareas774').innerHTML = Math.round(SumArea*1000000000000)/1000000000000;
            document.getElementById('sumofareas774upper').innerHTML = Math.round(nn*100000000)/100000000;

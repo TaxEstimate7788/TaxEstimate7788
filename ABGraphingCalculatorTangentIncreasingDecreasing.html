@@ -4044,6 +4044,18 @@ function Turnonofftangentline22(){
 
 }
 
+
+
+function FindInflectionPointY11(num){
+    var InputExpression = document.getElementById('LimitFunction2').value;
+    var xx = FindValue(document.getElementById('InflectionPointX'+num).value);
+//alert('2222');
+    var tt = replaceAll(InputExpression, "x", "(" + xx + ")");
+    var yy = FindValue(tt);
+    document.getElementById('InflectionPointY'+num).value = yy;
+}
+
+
 </script>
      		
 
@@ -4076,7 +4088,10 @@ function Turnonofftangentline22(){
         <button type="button" style="font-size: 22px" onclick="Example47()">Example 2</button>    
         <button type="button" style="font-size: 22px" onclick="Example48()">Example 3</button>    
         <button type="button" style="font-size: 22px" onclick="Example49()">Example 4</button>    
-        <button type="button" style="font-size: 22px" onclick="Example50()">Example 5</button>    
+        <button type="button" style="font-size: 22px" onclick="Example50()">Example 5</button>   
+        <button type="button" style="font-size: 22px" onclick="Example51()">Example 6</button>   
+
+ 
   <br>    <br> 
 
     <span style="font-size: 24px">Input function <i>f</i> (x) = <input id="LimitFunction2" type="text" style="width: 300px;height:30px; background-color: beige; font-size: 24px"  onclick="currentID()"/>
@@ -4166,71 +4181,88 @@ Plotting points where the first derivative is either zero or undefined.
 1) x = <input id="InflectionPointX1" type="text" value= "" style="height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
    y = <input id="InflectionPointY1" type="text" value= "" style="right-margin:1px; height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <input type="button" value= "Clear" style="height: 35px; width: auto; font-size: 24px; background-color:  greenyellow;" onclick ="CopyClickedPoint(1)"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="FindInflectionPointY1" type="button" value= "Find y" style="height: 40px; width: 100px;  background-color: greenyellow; text-align: left;  font-size: 24px" onclick="FindInflectionPointY11(1)" />
+
+
 
 <br><br>		
 2) x = <input id="InflectionPointX2" type="text" value= "" style="height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
    y = <input id="InflectionPointY2" type="text" value= "" style="right-margin:1px; height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <input type="button" value= "Clear" style="height: 35px; width: auto; font-size: 24px; background-color:  greenyellow;" onclick ="CopyClickedPoint(2)"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="FindInflectionPointY1" type="button" value= "Find y" style="height: 40px; width: 100px;  background-color: greenyellow; text-align: left;  font-size: 24px" onclick="FindInflectionPointY11(2)" />
 
 <br><br>		
 3) x = <input id="InflectionPointX3" type="text" value= "" style="height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
    y = <input id="InflectionPointY3" type="text" value= "" style="right-margin:1px; height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
 <input type="button" value= "Clear" style="height: 35px; width: auto; font-size: 24px; background-color:  greenyellow;" onclick ="CopyClickedPoint(3)"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="FindInflectionPointY1" type="button" value= "Find y" style="height: 40px; width: 100px;  background-color: greenyellow; text-align: left;  font-size: 24px" onclick="FindInflectionPointY11(3)" />
 
 
 <br><br>		
 4) x = <input id="InflectionPointX4" type="text" value= "" style="height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
    y = <input id="InflectionPointY4" type="text" value= "" style="right-margin:1px; height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
-
 <input type="button" value= "clear" style="height: 35px; width: auto; font-size: 24px; background-color:  greenyellow;" onclick ="CopyClickedPoint(4)"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="FindInflectionPointY1" type="button" value= "Find y" style="height: 40px; width: 100px;  background-color: greenyellow; text-align: left;  font-size: 24px" onclick="FindInflectionPointY11(4)" />
 
 <br><br>
 
 5) x = <input id="InflectionPointX5" type="text" value= "" style="height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
    y = <input id="InflectionPointY5" type="text" value= "" style="right-margin:1px; height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
-
 <input type="button" value= "clear" style="height: 35px; width: auto; font-size: 24px; background-color:  greenyellow;" onclick ="CopyClickedPoint(5)"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="FindInflectionPointY1" type="button" value= "Find y" style="height: 40px; width: 100px;  background-color: greenyellow; text-align: left;  font-size: 24px" onclick="FindInflectionPointY11(5)" />
+
+
 <br><br>
 6) x = <input id="InflectionPointX6" type="text" value= "" style="height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
    y = <input id="InflectionPointY6" type="text" value= "" style="right-margin:1px; height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
-
 <input type="button" value= "clear" style="height: 35px; width: auto; font-size: 24px; background-color:  greenyellow;" onclick ="CopyClickedPoint(6)"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="FindInflectionPointY1" type="button" value= "Find y" style="height: 40px; width: 100px;  background-color: greenyellow; text-align: left;  font-size: 24px" onclick="FindInflectionPointY11(6)" />
+
+
 <br><br>
 7) x = <input id="InflectionPointX7" type="text" value= "" style="height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
    y = <input id="InflectionPointY7" type="text" value= "" style="right-margin:1px; height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
-
 <input type="button" value= "clear" style="height: 35px; width: auto; font-size: 24px; background-color:  greenyellow;" onclick ="CopyClickedPoint(7)"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="FindInflectionPointY1" type="button" value= "Find y" style="height: 40px; width: 100px;  background-color: greenyellow; text-align: left;  font-size: 24px" onclick="FindInflectionPointY11(7)" />
+
+
 <br><br>
 8) x = <input id="InflectionPointX8" type="text" value= "" style="height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
    y = <input id="InflectionPointY8" type="text" value= "" style="right-margin:1px; height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
-
 <input type="button" value= "clear" style="height: 35px; width: auto; font-size: 24px; background-color:  greenyellow;" onclick ="CopyClickedPoint(8)"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="FindInflectionPointY1" type="button" value= "Find y" style="height: 40px; width: 100px;  background-color: greenyellow; text-align: left;  font-size: 24px" onclick="FindInflectionPointY11(8)" />
+
+
 <br><br>
 9) x = <input id="InflectionPointX9" type="text" value= "" style="height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
    y = <input id="InflectionPointY9" type="text" value= "" style="right-margin:1px; height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
-
 <input type="button" value= "clear" style="height: 35px; width: auto; font-size: 24px; background-color:  greenyellow;" onclick ="CopyClickedPoint(9)"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="FindInflectionPointY1" type="button" value= "Find y" style="height: 40px; width: 100px;  background-color: greenyellow; text-align: left;  font-size: 24px" onclick="FindInflectionPointY11(9)" />
+
+
 <br><br>
 10) x = <input id="InflectionPointX10" type="text" value= "" style="height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
    y = <input id="InflectionPointY10" type="text" value= "" style="right-margin:1px; height: 40px; width: 200px;  background-color: beige; text-align: left;  font-size: 24px"/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
-
 <input type="button" value= "clear" style="height: 35px; width: auto; font-size: 24px; background-color:  greenyellow;" onclick ="CopyClickedPoint(10)"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input id="FindInflectionPointY1" type="button" value= "Find y" style="height: 40px; width: 100px;  background-color: greenyellow; text-align: left;  font-size: 24px" onclick="FindInflectionPointY11(10)" />
 
 	
 <br><br><br><br><br><br><br><br><br><br><br><br>

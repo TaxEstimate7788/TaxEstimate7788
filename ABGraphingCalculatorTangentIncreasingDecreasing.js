@@ -9441,6 +9441,30 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
     }
 
 
+    function Example51(){
+        document.getElementById('LimitFunction2').value = 'x^(2/3)';
+        document.getElementById('DerivativeFunction').value = '(2/3)x^(-1/3)';
+
+        //document.getElementById('limitvalue').value = '-4π to 4π step π';
+        document.getElementById('deltaX').value = '-5';
+        document.getElementById('deltaXincrement').value='0.1';
+
+        document.getElementById('xMinParameter').value = '-7.5';
+        document.getElementById('xMaxParameter').value = 7.5;
+        document.getElementById('yMinParameter').value = '-7.5';
+        document.getElementById('yMaxParameter').value = 7.5;
+        document.getElementById('xleftbound').value='-10';
+        document.getElementById('xrightbound').value='10';
+        document.getElementById('functionDiv').innerHTML = "f(x) = x<sup>2/3</sup> <br>f ′(x) = (2/3)x<sup>-1/3</sup>";
+
+
+        deltachange('1');
+    }
+
+
+
+
+
     function deltachange(casenum) {
         //clearcartesianpoint();
         //for (var i = 1; i <= 20; i++) {
@@ -9468,7 +9492,7 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
 
 
         var InputExpression = document.getElementById('LimitFunction2').value;
-        document.getElementById('TextBoxForCartesianGraph4').value = document.getElementById('LimitFunction2').value;
+        document.getElementById('TextBoxForCartesianGraph3').value = document.getElementById('LimitFunction2').value;
         while (InputExpression.indexOf("nroot") > -1) {
             InputExpression = processnroot(InputExpression);
         }
@@ -9509,6 +9533,8 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         var y3 = FindValue(temp1);
         y3 = Math.round(y3 * 1000000000000) / 1000000000000;
         var slopetangentline = (parseFloat(y3) - parseFloat(y1)) / (parseFloat(x3) - parseFloat(x1));
+
+
         var equationtangentline = slopetangentline2 + '(x - (' + x1 + ')) + (' + y1 +')';
         //document.getElementById('TextBoxForCartesianGraph19').value = equationtangentline;
         var xtt1 = FindValue(document.getElementById('xMinParameter').value);
@@ -9552,10 +9578,26 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         };
 
 
+        if (isFinite(slopetangentline2) == false) {
+            document.getElementById('TextBoxForCartesianGraph5').value = '';
+            document.getElementById('TextBoxForCartesianGraph2').value = '';
+            document.getElementById('TextBoxForCartesianGraph1').value = '';
+        };
+
+
+
+
         var text = 'Slope of tangent line = ' + (Math.round(slopetangentline2 * 1000000000000) / 1000000000000);
 
+        if(slopetangentline2 < 0){
+            document.getElementById('textOnCanvas').style.color = 'red';
+        }
+        if(slopetangentline2 > 0){
+            document.getElementById('textOnCanvas').style.color = 'blue';
+        }
 
 
+        
         document.getElementById('textOnCanvas').innerHTML = text ;
 
 

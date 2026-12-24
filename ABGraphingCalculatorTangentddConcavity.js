@@ -9536,10 +9536,10 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         document.getElementById('deltaX').value = '-4';
         document.getElementById('deltaXincrement').value='0.1';
         document.getElementById('deltaXincrement22').value='0.01';
-        document.getElementById('xMinParameter').value = '-15';
-        document.getElementById('xMaxParameter').value = 15;
-        document.getElementById('yMinParameter').value = '-15';
-        document.getElementById('yMaxParameter').value = 15;
+        document.getElementById('xMinParameter').value = '-7.5';
+        document.getElementById('xMaxParameter').value = 7.5;
+        document.getElementById('yMinParameter').value = '-7.5';
+        document.getElementById('yMaxParameter').value = 7.5;
         document.getElementById('functionDiv').innerHTML = "<i>f</i>(x) = " 
             + document.getElementById('LimitFunction2').value 
             + "<br><i>f</i> ′(x) = " 
@@ -9607,10 +9607,10 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         document.getElementById('deltaXincrement').value='π/4';
         document.getElementById('deltaXincrement22').value='0.1';
 
-        document.getElementById('xMinParameter').value = '-15/2';
-        document.getElementById('xMaxParameter').value = 15/2;
-        document.getElementById('yMinParameter').value = '-15/2';
-        document.getElementById('yMaxParameter').value = 15/2;
+        document.getElementById('xMinParameter').value = '-7.5';
+        document.getElementById('xMaxParameter').value = 7.5;
+        document.getElementById('yMinParameter').value = '-7.5';
+        document.getElementById('yMaxParameter').value = 7.5;
         //document.getElementById('functionDiv').innerHTML = "f(x) = sin(x) <br>f ′(x) = cos(x)" ;
         document.getElementById('functionDiv').innerHTML = "<i>f</i>(x) = " 
             + document.getElementById('LimitFunction2').value 
@@ -9628,7 +9628,42 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
 
     }
 
-        function Example49(){
+
+    function Example49(){
+        ClearAllCopyClickedPoint();
+
+        document.getElementById('LimitFunction2').value = 'cos(x)';
+        document.getElementById('DerivativeFunction').value = '-sin(x)';
+        document.getElementById('DerivativeFunction22').value = '-cos(x)';
+
+        document.getElementById('deltaX').value = '0';
+        document.getElementById('deltaXincrement').value='π/4';
+        document.getElementById('deltaXincrement22').value='0.1';
+
+        document.getElementById('xMinParameter').value = '-7.5';
+        document.getElementById('xMaxParameter').value = 7.5;
+        document.getElementById('yMinParameter').value = '-7.5';
+        document.getElementById('yMaxParameter').value = 7.5;
+        //document.getElementById('functionDiv').innerHTML = "f(x) = sin(x) <br>f ′(x) = cos(x)" ;
+        document.getElementById('functionDiv').innerHTML = "<i>f</i>(x) = " 
+            + document.getElementById('LimitFunction2').value 
+            + "<br><i>f</i> ′(x) = " 
+            + document.getElementById('DerivativeFunction').value
+            + "<br><i>f</i> ″(x) = " 
+            + document.getElementById('DerivativeFunction22').value;
+
+
+        document.getElementById('xleftbound').value = -10;
+        document.getElementById('xrightbound').value = 10;
+
+        deltachange('1');
+
+
+    }
+
+
+
+        function Example499(){
         ClearAllCopyClickedPoint();
 
         document.getElementById('LimitFunction2').value = 'x^3 - 6x^2 + 11x - 6';
@@ -9666,10 +9701,10 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         //document.getElementById('limitvalue').value = '-4π to 4π step π';
         document.getElementById('deltaX').value = '-5.1';
         document.getElementById('deltaXincrement').value='0.1';
-        document.getElementById('xMinParameter').value = '-15';
-        document.getElementById('xMaxParameter').value = 15;
-        document.getElementById('yMinParameter').value = '-15';
-        document.getElementById('yMaxParameter').value = 15;;
+        document.getElementById('xMinParameter').value = '-7.5';
+        document.getElementById('xMaxParameter').value = 7.5;
+        document.getElementById('yMinParameter').value = '-7.5';
+        document.getElementById('yMaxParameter').value = 7.5;;
 
         document.getElementById('functionDiv').innerHTML = "<i>f</i>(x) = " 
             + document.getElementById('LimitFunction2').value 
@@ -9678,8 +9713,8 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
             + "<br><i>f</i> ″(x) = " 
             + document.getElementById('DerivativeFunction22').value;
 
-        document.getElementById('xleftbound').value = -10;
-        document.getElementById('xrightbound').value = 10;
+        document.getElementById('xleftbound').value = -8;
+        document.getElementById('xrightbound').value = 8;
 
         deltachange('1');
     }
@@ -9731,7 +9766,7 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
         ClearAllCopyClickedPoint();
 
         document.getElementById('LimitFunction2').value = 'x^(2/3) + 1';
-        document.getElementById('DerivativeFunction').value = '(2/3)x*(-1/3)';
+        document.getElementById('DerivativeFunction').value = '(2/3)x^(-1/3)';
         document.getElementById('DerivativeFunction22').value = '(-2/9)x^(-4/3)';
 
 
@@ -9760,8 +9795,8 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
             + "<br><i>f</i> ″(x) = " 
             + document.getElementById('DerivativeFunction22').value;
 
-        document.getElementById('xleftbound').value = -10;
-        document.getElementById('xrightbound').value = 10;
+        document.getElementById('xleftbound').value = -15;
+        document.getElementById('xrightbound').value = 15;
 
 
         deltachange('1');
@@ -9784,7 +9819,7 @@ function insertAtCaret(element, text, val1, val2, val3, val4) {
 
         //document.getElementById('limitvalue').value = '-4π to 4π step π';
         document.getElementById('deltaX').value = '-5.1';
-        document.getElementById('deltaXincrement').value='0.1';
+        document.getElementById('deltaXincrement').value='0.05';
         document.getElementById('xMinParameter').value = '-7.5';
         document.getElementById('xMaxParameter').value = 7.5;
         document.getElementById('yMinParameter').value = '-7.5';
