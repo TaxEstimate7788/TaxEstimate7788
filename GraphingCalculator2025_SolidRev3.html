@@ -1018,11 +1018,14 @@ function Subinterval22(nn){//image 31;
 
 //alert('midpoint.....'+midpoint);
 
+
+
   document.getElementById('textDiv66').innerHTML = "subinterval 1: <br>"
          + "x<sub><sub>0</sub></sub> = " + aa + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
          + " x<sub><sub>1</sub></sub> = " + (aa+deltaX) + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
          + "<i>x</i><sub><sub>1</sub></sub><span style ='position:relative; left:-10px;top:-5px'>*</span> = midpoint = " + midpoint  
          + "<br><br>";
+
 
 
 
@@ -1036,11 +1039,15 @@ function Subinterval22(nn){//image 31;
         var radius = FindValue(temp1);
     //document.getElementById('textDiv66').innerHTML += "x<sub><sub>"+ (i-1) +"</sub></sub> = " + leftval + "<br>";
 
+
+/*****************************
   document.getElementById('textDiv66').innerHTML += "subinterval "+ i +": <br>"
          + "x<sub><sub>"+(i-1)+"</sub></sub> = " + leftval + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
          + " x<sub><sub>"+i+"</sub></sub> = " + rightval + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
          + "<i>x</i><sub><sub>"+ i +"</sub></sub><span style ='position:relative; left:-10px;top:-5px'>*</span> = midpoint = " + midpoint
          + "<br><br>";
+
+***************************/;
 
 
     radius = 0.1;
@@ -1064,7 +1071,7 @@ function Subinterval22(nn){//image 31;
 
      }
 //clear slices;
-  document.getElementById('textDiv66').innerHTML += "<br><br><br><br><br><br><br>";
+  document.getElementById('textDiv66').innerHTML = "";
   //document.getElementById('textDiv66').innerHTML += "x<sub><sub>"+ nn +"</sub></sub> = " + bb + "<br><br><br><br><br><br><br>";
 
     if(nn >= 100){return;};
@@ -1736,7 +1743,7 @@ function numberWithCommas(num) {
 </fieldset>		
 
 
-<div style="position: absolute; left: 10px; top: 1930px;   width:560px; height: 155px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; " >		
+<div style="position: absolute; left: 10px; top: 900px;   width:560px; height: 155px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; " >		
 <div>
 
     <span style= "font-size:18px">Location of Mouse Over Chart:<br></span>		
@@ -2234,7 +2241,7 @@ onclick="document.getElementById('rot').style.transform='rotateX(240deg)'"/>
 
 
 
-<div  style="position: absolute; top: 860px; left: 10px; width:550px; background-color: white; height:70px;font-size: 20px; border-style: solid;border-color: black ;  " />		 		
+<div  style="position: absolute; top: 800px; left: 10px; width:550px; background-color: white; height:70px;font-size: 20px; border-style: solid;border-color: black ;  " />		 		
 
 
 <input type="button"  value="Submit" onclick="GraphingCalculator()"  style=" top: 630px; left: 10px; width:100px; background-color: #ffd800; height:30px;font-size: 14px ; " />		 		
@@ -3988,11 +3995,191 @@ var slicethickness = 14;
 }
 
 
+function draw9slices(){//estimate;Slice solid of revolution into
+   //alert('draw9slices');
+
+   document.getElementById('limitvalue3').value = '9';
+   document.getElementById('textDiv22').style.display = 'none';
+
+   var xRminn = parseFloat(document.getElementById('xMinParameter').value);
+   var xRmaxx = parseFloat(document.getElementById('xMaxParameter').value);
+   var yRminn = parseFloat(document.getElementById('yMinParameter').value);
+   var yRmaxx = parseFloat(document.getElementById('yMaxParameter').value);
+
+   var dy = 540 / (yRmaxx - yRminn);
+   var dx = 540 / (xRmaxx - xRminn);
+
+   var x0 = Math.abs(xRminn * dx);
+   var y0 = Math.abs(yRmaxx * dy);
+
+   var InputExpression = document.getElementById('LimitFunction').value;
+   var aa = parseFloat(document.getElementById('limitvalue1').value);
+   var bb = parseFloat(document.getElementById('limitvalue2').value);
+   var nn = parseInt(document.getElementById('limitvalue3').value);
+   var deltaX = (bb - aa) / nn;
+   var deltaX22 = 8 / nn;
+   nn = 9;
+
+
+   var i = 2;
+   var leftval = aa + (i - 1) * deltaX22+0.40;
+   var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+   var radius = FindValue(temp1);
+   var hh2 = (i-1)*deltaX22+1.25;
+   var kk2 = 4;
+   var aa2 = 0.6;
+   var bb2 = radius;
+   var Tmin = 2.6;
+   var Tmax = 3.8;
+   var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+   document.getElementById('shadingbin6').checked = 'true';//purple;
+   document.getElementById('textareaShade6').value = data88 +  ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'black';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+
+   var i = 3;
+   var leftval = aa + (i - 1) * deltaX22+0.40;
+   var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+   var radius = FindValue(temp1);
+   var hh2 = (i-1)*deltaX22+1.35;
+   var kk2 = 4;
+   var aa2 = 0.6;
+   var bb2 = radius;
+   var Tmin = 1.8;
+   var Tmax = 4.3;
+   var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+   document.getElementById('shadingbin6').checked = 'true';//purple;
+   document.getElementById('textareaShade6').value = data88 +  ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'black';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+
+
+   var i = 4;
+   var leftval = aa + (i - 1) * deltaX22+0.40;
+   var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+   var radius = FindValue(temp1);
+   var hh2 = (i-1)*deltaX22+1.45;
+   var kk2 = 4;
+   var aa2 = 0.6;
+   var bb2 = radius;
+   var Tmin = 1.6;
+   var Tmax = 4.6;
+   var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+   document.getElementById('shadingbin6').checked = 'true';//purple;
+   document.getElementById('textareaShade6').value = data88 +  ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'black';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+   var i = 5;
+   var leftval = aa + (i - 1) * deltaX22+0.40;
+   var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+   var radius = FindValue(temp1);
+   var hh2 = (i-1)*deltaX22+1.45;
+   var kk2 = 4;
+   var aa2 = 0.6;
+   var bb2 = radius;
+   var Tmin = 1.6;
+   var Tmax = 4.6;
+   var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+   document.getElementById('shadingbin6').checked = 'true';//purple;
+   document.getElementById('textareaShade6').value = data88 +  ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'black';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+
+   var i = 6;
+   var leftval = aa + (i - 1) * deltaX22+0.40;
+   var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+   var radius = FindValue(temp1);
+   var hh2 = (i-1)*deltaX22+1.45;
+   var kk2 = 4;
+   var aa2 = 0.6;
+   var bb2 = radius;
+   var Tmin = 1.6;
+   var Tmax = 4.6;
+   var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+   document.getElementById('shadingbin6').checked = 'true';//purple;
+   document.getElementById('textareaShade6').value = data88 +  ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'black';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+   var i = 7;
+   var leftval = aa + (i - 1) * deltaX22+0.40;
+   var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+   var radius = FindValue(temp1);
+   var hh2 = (i-1)*deltaX22+1.48;
+   var kk2 = 4;
+   var aa2 = 0.6;
+   var bb2 = radius;
+   var Tmin = 1.6;
+   var Tmax = 4.6;
+   var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+   document.getElementById('shadingbin6').checked = 'true';//purple;
+   document.getElementById('textareaShade6').value = data88 +  ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'black';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+   var i = 8;
+   var leftval = aa + (i - 1) * deltaX22+0.40;
+   var temp1 = replaceAll(InputExpression, "x", "(" +leftval + ")");
+   var radius = FindValue(temp1);
+   var hh2 = (i-1)*deltaX22+1.55;
+   var kk2 = 4;
+   var aa2 = 0.6;
+   var bb2 = radius;
+   var Tmin = 1.6;
+   var Tmax = 4.6;
+   var data88 =  GenerateParametricDataLeftToRight(hh2, kk2, aa2, bb2, Tmin, Tmax) ;
+   document.getElementById('shadingbin6').checked = 'true';//purple;
+   document.getElementById('textareaShade6').value = data88 +  ";;;";
+   document.getElementById('lineWidth').value = 4;
+   document.getElementById('GlobalAlpha').value = 1;
+   document.getElementById('StrokeStyle').value = 'black';
+   document.getElementById('DashedLine').value = 'no';
+   shade22();
+
+
+return;
+
+
+
+}
+
+
 
 
 function SolidOfRevolution(){//Shading Feature ;
 
    clearShading(100);
+
+   if(document.getElementById('Draw9slices').checked){draw9slices();}
+
    document.getElementById('TextBoxForCartesianGraph1').value = '';
    document.getElementById('TextBoxForCartesianGraph4').value = '';
 
@@ -4856,7 +5043,7 @@ function GenerateCartesianDataRightToLeft(InputExpression, min, max) {
 </div>
 
 
-<div id="textDiv22"   style="width:540px; height:100px; position: absolute; top: 900px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
+<div id="textDiv22"   style="display:none; width:540px; height:100px; position: absolute; top: 900px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
 
 <span style="font-size: 32px"><br><br>Axis of Revolution: line y = 4<br></span>
 
@@ -4867,11 +5054,11 @@ function GenerateCartesianDataRightToLeft(InputExpression, min, max) {
 
 
 
-<div id="textDiv33"   style="width:540px; height:100px; position: absolute; top: 650px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
-0
+<div id="textDiv33"   style="display:none; width:540px; height:100px; position: absolute; top: 650px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
+
 
 </div>
-<div id="textDiv44"   style="width:540px; height:100px; position: absolute; top: 1400px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
+<div id="textDiv44"   style="display:none; width:540px; height:100px; position: absolute; top: 1400px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
 volume of disk 1 = 0.6347306120131935<br>
 volume of disk 2 = 4.2439440870727045<br>
 volume of disk 3 = 9.52961433046028<br>
@@ -4885,7 +5072,7 @@ sum of volumes of disks = 167.2121709994144
 
 </div>
 
-<div id="textDiv55"   style="width:540px; height:100px; position: absolute; top: 1400px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
+<div id="textDiv55"   style="display:none; width:540px; height:100px; position: absolute; top: 1400px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
 
 <table border="1" >
 <tr><td>Number of Subintervals</td><td>Sum of Volumes of Disks</td></tr>
@@ -4909,7 +5096,7 @@ Exact Answer = 160π/3 = 167.55160819145564
 </div>
 
 
-<div id="textDiv66"   style="width:540px; height:250px;overflow:scroll; position: absolute; top: 400px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:left; display:none" >
+<div id="textDiv66"   style="display:none; width:540px; height:250px;overflow:scroll; position: absolute; top: 400px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:left; display:none" >
 volume of disk 4 = 43.9822971502571 <br>
 volume of disk 5 = 56.54866776461626 <br>
 volume of disk 6 = 69.11503837897546 <br>
@@ -4919,7 +5106,7 @@ volume of disk 9 = 106.81415022205297
 
 </div>
 
-    <div id="textDiv77"   style="width:700px; height:150px; font-size: 24px; word-wrap:true; "/>
+    <div id="textDiv77"   style="display:none; width:700px; height:150px; font-size: 24px; word-wrap:true; "/>
        <input id="startValue11bb"  type="text" value="8" style="position:relative; top:25px; left: -35px; height:30px; width:150px; font-size:20px; text-align: center;border:none " onclick=""/>
        <br>
        <span style="font-size:120px; margin-left:5px; text-align: center;">&Sigma;</span>
@@ -4978,7 +5165,7 @@ function hideshowparaboloid(num){
     <span style="font-size: 32px"> Solid of Revolution:<br></span> 
 <input type="button" value="Set Graph Window" onclick="windowSetting1()" style="background-color:none; font-size:20px;height:40px">
 
-    <input type="button"  value="Draw Bounded Region" onclick="SolidOfRevolution()" style="color:green;background-color: #eae6e0; height:40px; left:1000px" />
+    <input type="button"  value="Draw Bounded Region" onclick="SolidOfRevolution()" style="background-color: none; height:40px; left:1000px; font-size:20px; width: auto" />
 
 <br><br>
     Revolve Bounded Region:
@@ -4994,7 +5181,7 @@ function hideshowparaboloid(num){
     <input type="button" value="image 2" onclick="document.getElementById('SolidRevolutionStep').value = 33; SolidOfRevolution()" style="background-color:none; font-size:24px;height:40px; width:120px;">
 
 <br><br> 
-    <span style="font-size: 24px"> Slice solid of revolution into <i>n</i> slice:</span> 
+    <span style="font-size: 24px"> Slice solid of revolution into <i>n</i> slices:</span> 
         <input type="button" value= "8" class="submit" style="height: 35px; width: 35px;  		
                     background-color:   #b6ff00;" onclick ="document.getElementById('limitvalue3').value = '8'; Subinterval(8)"/>   				
         <input type="button" value= "16" class="submit" style="height: 35px; width: 35px;  		
@@ -5013,7 +5200,8 @@ Estimate Volume of Slice/Disk With Cylinder:
 <input id="SolidRevolutionStep22" type="text" value="0" onclick="SolidOfRevolution()" style="background-color: none; height:30px; width:30px; left:1000px; font-size:14px" />	
 
     <input type="button" value="ith slice" onclick="document.getElementById('SolidRevolutionStep22').value = 5;SolidOfRevolutionSlicing(100)" style="background-color:none; font-size:24px;height:40px; width:auto;">
-
+<input type="checkbox" id="Draw9slices" onclick="" style = "width:25px; height:25px"/>on/off
+<br>
 (Only for the case with 8 slices)
 
 <br>
@@ -5029,14 +5217,14 @@ Estimate Volume of Slice/Disk With Cylinder:
 <br><br>
 <h2>Finding Exact Volume of Solid of Revolution: </h2>
 
-    <span style="font-size: 20px">Input radius <i>r(x)</i> = <input  id="LimitFunction" value="2√ ̅(x) + 2 - 4" type="text" style="margin-bottom: 5px;width: 400px;height:25px;background-color: beige; font-size: 20px;font-family: black;  font-weight: bold"  /> </span> 
+    <span style="font-size: 20px">Input radius <i>r(x)</i> = <input  id="LimitFunction" value="2√ ̅(x) + 2 - 4" type="text" style="margin-bottom: 5px;width: 400px;height:35px;background-color: beige; font-size: 24px;font-family: black;  font-weight: bold"  /> </span> 
     
     <br><br>
-    <span style="font-size: 20px">Input value of <i>a</i> = <input  id="limitvalue1" value="1" type="text" style="margin-bottom: 5px;width: 100px;height:25px;background-color: beige; font-size: 20px;font-family: black;  font-weight: bold"  /> </span> 
+    <span style="font-size: 20px">Input value of <i>a</i> = <input  id="limitvalue1" value="1" type="text" style="margin-bottom: 5px;width: 100px;height:35px;background-color: beige; font-size: 24px;font-family: black;  font-weight: bold"  /> </span> 
     
-    <span style="font-size: 20px; margin-left:50px">Input value of <i>b</i> = <input id="limitvalue2" value="9" type="text" style="width: 100px;height:25px;background-color: beige; font-size: 20px;font-family: black;  font-weight: bold"  /></span>  
+    <span style="font-size: 20px; margin-left:50px">Input value of <i>b</i> = <input id="limitvalue2" value="9" type="text" style="width: 100px;height:35px;background-color: beige; font-size: 24px;font-family: black;  font-weight: bold"  /></span>  
     <br>        
-    <span style="font-size: 20px">Input value of <i>n</i> = number of subintervals = <input id="limitvalue3" value="8" type="text" style="width: 100px;height:25px;background-color: beige; font-size: 20px;font-family: black;  font-weight: bold" /> </span> 
+    <span style="font-size: 20px">Input value of <i>n</i> = number of subintervals = <input id="limitvalue3" value="8" type="text" style="width: 100px;height:35px;background-color: beige; font-size: 24px;font-family: black;  font-weight: bold" /> </span> 
     
     <input type="button" value= "&uarr;"    title="Increase number of segments." class="submit" style=" top: 250px; left: 575px;height: 35px; width: 35px;  background-color: Lime; text-align: left" onclick="shellrectangle('1')"/>		
     
@@ -5140,18 +5328,36 @@ Estimate Volume of Slice/Disk With Cylinder:
 <h1>Summary:</h1>
     <img src="solidofrevolution1image03.png" alt="solidofrevolution1image03" style=""/>
 
+<br><br><br><br><br><br>
+
+<div style="font-size: 24px">
+Google colab revolve y=2*sqrt(x) + 2 around the line the horizontal y = 4 from x=1 to x=9
+<br><br>
+    <img src="Google_Colab_SOR_3.png" alt="Google_Colab_SOR_3" />
+
+
 </div>
+
+</div>
+
+
+
+
 
 
 
 
 <div id="textDiv22bb"   style="width:540px; height:100px; position: absolute; top: 15px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left" >
 
-   <span style="font-size: 32px">f(x) = 2√<span style="text-decoration:overline;">x</span> + 4 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-
+   <span style="font-size: 32px"><i>f</i>(x) = 2√<span style="text-decoration:overline;">x</span> + 2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+  <br>
    <span style="font-size: 32px"><i>a</i> = 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
 
    <span style="font-size: 32px"><i>b</i> = 9</span>
+  <br>
+   <span style="font-size: 32px">Axis of Revolution: y = 4</span>
+
+  <br>
 
 </div>
 
