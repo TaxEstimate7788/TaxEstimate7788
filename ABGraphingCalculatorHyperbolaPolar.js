@@ -2974,26 +2974,177 @@
 
         
         if (tt.indexOf('x') > -1) {//case 3:  directrix is vertical (x = c) and focus is right
-            document.getElementById('mydropdownCartesian2').value = 5;
-            document.getElementById('TextBoxForCartesianGraph2').value = tt2[1];
+            document.getElementById('mydropdownCartesian1').value = 5;
+            document.getElementById('TextBoxForCartesianGraph1').value = tt2[1];
 
             var dd = parseFloat(FindValue(tt2[1]));
             if (dd < 0) {
                 var rr = '((' + eccen + ')(' + (-1 * dd) + '))/(1 - (' + eccen + ')(cos(θ)))';
+                var rrxt = '((' + eccen + ')(' + (-1 * dd) + ')cos(t))/(1 - (' + eccen + ')(cos(t)))';
+                var rryt = '((' + eccen + ')(' + (-1 * dd) + ')sin(t))/(1 - (' + eccen + ')(cos(t)))';
+
                 document.getElementById('typeofDirectrix').value = '1'; //vertical directrix to the left of pole
             }
             else if (dd > 0) {
                 var rr = '((' + eccen + ')(' + dd + '))/(1 + (' + eccen + ')(cos(θ)))';
-                document.getElementById('typeofDirectrix').value = '2'; //vertical directrix to the right of pole
+                document.getElementById('typeofDirectrix').value = '2'; //vertical directrix to the right of pole;
+                var rrxt = '((' + eccen + ')(' + dd + ')cos(t))/(1 + (' + eccen + ')(cos(t)))';
+                var rryt = '((' + eccen + ')(' + dd + ')sin(t))/(1 + (' + eccen + ')(cos(t)))';
+
+
             }
 
             //alert('rr=' + rr);
             document.getElementById("PolarEquationsOnOff").checked = true;
             document.getElementById("checkboxPolarEquation1").checked = true;
-            document.getElementById("PolarTmin").value = -10;
-            document.getElementById("PolarTmax").value = 10;
+            document.getElementById("PolarTmin").value = "-1.5π";
+            document.getElementById("PolarTmax").value = "-0.5π";
             document.getElementById("PolarTstepsize").value = 0.1;
             document.getElementById("PolarEquation1").value = rr;
+            //document.getElementById("PolarEquation1").value = '';
+
+            document.getElementById("ParametricEquationsOnOff").checked = true;
+            document.getElementById('ParametricTmin').value = "-0.3π";
+            document.getElementById('ParametricTmax').value = "0.3π";
+            document.getElementById('ParametricTstepsize').value = 0.1;
+            document.getElementById("ParametricX1").value = rrxt;
+            document.getElementById("ParametricY1").value = rryt;
+            document.getElementById('checkboxParametric1').checked = true;
+
+
+            if(parseInt(tt2[1]) == -6){
+               document.getElementById('ParametricTmin').value = "-0.4π";
+               document.getElementById('ParametricTmax').value = "0.4π";
+            }
+
+            if(parseInt(tt2[1]) == -5){
+               document.getElementById('ParametricTmin').value = "-0.41π";
+               document.getElementById('ParametricTmax').value = "0.41π";
+            }
+
+            if(parseInt(tt2[1]) == -4){
+               document.getElementById('ParametricTmin').value = "-0.41π";
+               document.getElementById('ParametricTmax').value = "0.41π";
+            }
+
+
+            if(parseInt(tt2[1]) == -3){
+               document.getElementById('ParametricTmin').value = "-0.41π";
+               document.getElementById('ParametricTmax').value = "0.41π";
+               document.getElementById("PolarTmin").value = "-1.52π";
+               document.getElementById("PolarTmax").value = "-0.48π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == -2){
+               document.getElementById('ParametricTmin').value = "-0.41π";
+               document.getElementById('ParametricTmax').value = "0.41π";
+               document.getElementById("PolarTmin").value = "-1.55π";
+               document.getElementById("PolarTmax").value = "-0.46π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == -1){
+               document.getElementById('ParametricTmin').value = "-0.41π";
+               document.getElementById('ParametricTmax').value = "0.41π";
+               document.getElementById("PolarTmin").value = "-1.58π";
+               document.getElementById("PolarTmax").value = "-0.43π";
+
+            }
+
+            if(parseInt(tt2[1]) == 10){
+               document.getElementById('ParametricTmin').value = "-0.5π";
+               document.getElementById('ParametricTmax').value = "0.5π";
+               document.getElementById("PolarTmin").value = "-1.4π";
+               document.getElementById("PolarTmax").value = "-0.6π";
+
+            }
+
+            if(parseInt(tt2[1]) == 9){
+               document.getElementById('ParametricTmin').value = "-0.5π";
+               document.getElementById('ParametricTmax').value = "0.5π";
+               document.getElementById("PolarTmin").value = "-1.4π";
+               document.getElementById("PolarTmax").value = "-0.6π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == 8){
+               document.getElementById('ParametricTmin').value = "-0.5π";
+               document.getElementById('ParametricTmax').value = "0.5π";
+               document.getElementById("PolarTmin").value = "-1.4π";
+               document.getElementById("PolarTmax").value = "-0.6π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == 7){
+               document.getElementById('ParametricTmin').value = "-0.5π";
+               document.getElementById('ParametricTmax').value = "0.5π";
+               document.getElementById("PolarTmin").value = "-1.4π";
+               document.getElementById("PolarTmax").value = "-0.6π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == 6){
+               document.getElementById('ParametricTmin').value = "-0.5π";
+               document.getElementById('ParametricTmax').value = "0.5π";
+               document.getElementById("PolarTmin").value = "-1.4π";
+               document.getElementById("PolarTmax").value = "-0.6π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == 5){
+               document.getElementById('ParametricTmin').value = "-0.5π";
+               document.getElementById('ParametricTmax').value = "0.5π";
+               document.getElementById("PolarTmin").value = "-1.4π";
+               document.getElementById("PolarTmax").value = "-0.6π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == 4){
+               document.getElementById('ParametricTmin').value = "-0.5π";
+               document.getElementById('ParametricTmax').value = "0.5π";
+               document.getElementById("PolarTmin").value = "-1.4π";
+               document.getElementById("PolarTmax").value = "-0.6π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == 3){
+               document.getElementById('ParametricTmin').value = "-0.52π";
+               document.getElementById('ParametricTmax').value = "0.52π";
+               document.getElementById("PolarTmin").value = "-1.4π";
+               document.getElementById("PolarTmax").value = "-0.6π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == 2){
+               document.getElementById('ParametricTmin').value = "-0.55π";
+               document.getElementById('ParametricTmax').value = "0.55π";
+               document.getElementById("PolarTmin").value = "-1.4π";
+               document.getElementById("PolarTmax").value = "-0.6π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == 1){
+               document.getElementById('ParametricTmin').value = "-0.58π";
+               document.getElementById('ParametricTmax').value = "0.58π";
+               document.getElementById("PolarTmin").value = "-1.4π";
+               document.getElementById("PolarTmax").value = "-0.6π";
+
+            }
+
+
+
+
             var xArray = [];
             var xtt = [];
             var yArray = [];
@@ -3020,8 +3171,8 @@
             for (var i = 1; i <= 12; i++) {
                 var xxt = parseFloat(yArray[i])*Math.cos(xArray[i]);
                 var yyt = parseFloat(yArray[i])*Math.sin(xArray[i]);
-                document.getElementById('Point' + (i + 1) + 'X').value = xxt;
-                document.getElementById('Point' + (i + 1) + 'Y').value = yyt;
+                //document.getElementById('Point' + (i + 1) + 'X').value = xxt;
+                //document.getElementById('Point' + (i + 1) + 'Y').value = yyt;
 
  
                 //var dd1 = Math.sqrt(Math.pow(parseFloat(xArray[i - 4]) - parseFloat(Avalue), 2) + Math.pow(parseFloat(yArray[i - 4]) - parseFloat(Bvalue), 2));
@@ -3053,26 +3204,131 @@
             return;
         }
         else if (tt.indexOf('y') > -1) {//directrix is above or below pole
-            document.getElementById('mydropdownCartesian2').value = 0;
-            document.getElementById('TextBoxForCartesianGraph2').value = tt2[1];
+            document.getElementById('mydropdownCartesian1').value = 0;
+            document.getElementById('TextBoxForCartesianGraph1').value = tt2[1];
 
             var dd = parseFloat(FindValue(tt2[1]));
             if (dd < 0) {
                 var rr = '((' + eccen + ')(' + (-1 * dd) + '))/(1 - (' + eccen + ')(sin(θ)))';
-                document.getElementById('typeofDirectrix').value = '3'; //horizontal directrix below pole
+                document.getElementById('typeofDirectrix').value = '3'; //horizontal directrix below pole;
+                var rrxt = '((' + eccen + ')(' + (-1 * dd) + ')sin(t))/(1 - (' + eccen + ')(cos(t)))';
+                var rryt = '((' + eccen + ')(' + (-1 * dd) + ')cos(t))/(1 - (' + eccen + ')(cos(t)))';
+
+
             }
             else if (dd > 0) {
                 var rr = '((' + eccen + ')(' + dd + '))/(1 + (' + eccen + ')(sin(θ)))';
-                document.getElementById('typeofDirectrix').value = '4'; //horizontal directrix above pole
+                document.getElementById('typeofDirectrix').value = '4'; //horizontal directrix above pole;
+                var rrxt = '((' + eccen + ')(' + (-1 * dd) + ')sin(t))/(1 - (' + eccen + ')(cos(t)))';
+                var rryt = '((' + eccen + ')(' + (-1 * dd) + ')cos(t))/(1 - (' + eccen + ')(cos(t)))';
+
             }
 
             //alert('rr=' + rr);
+
             document.getElementById("PolarEquationsOnOff").checked = true;
             document.getElementById("checkboxPolarEquation1").checked = true;
-            document.getElementById("PolarTmin").value = -10;
-            document.getElementById("PolarTmax").value = 10;
+            document.getElementById("PolarTmin").value = "-0.9π";
+            document.getElementById("PolarTmax").value = "-0.1π";
             document.getElementById("PolarTstepsize").value = 0.1;
             document.getElementById("PolarEquation1").value = rr;
+            //document.getElementById("PolarEquation1").value = '';
+
+            document.getElementById("ParametricEquationsOnOff").checked = true;
+            document.getElementById('ParametricTmin').value = "-0.3π";
+            document.getElementById('ParametricTmax').value = "0.3π";
+            document.getElementById('ParametricTstepsize').value = 0.1;
+            document.getElementById("ParametricX1").value = rrxt;
+            document.getElementById("ParametricY1").value = rryt;
+            document.getElementById('checkboxParametric1').checked = true;
+
+
+            if(parseInt(tt2[1]) == -8){
+               document.getElementById("PolarTmin").value = "-0.94π";
+               document.getElementById("PolarTmax").value = "-0.05π";
+               document.getElementById('ParametricTmin').value = "-0.3π";
+               document.getElementById('ParametricTmax').value = "0.3π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == -7){
+               document.getElementById("PolarTmin").value = "-0.94π";
+               document.getElementById("PolarTmax").value = "-0.05π";
+               document.getElementById('ParametricTmin').value = "-0.3π";
+               document.getElementById('ParametricTmax').value = "0.3π";
+
+            }
+
+
+
+            if(parseInt(tt2[1]) == -6){
+               document.getElementById("PolarTmin").value = "-0.96π";
+               document.getElementById("PolarTmax").value = "-0.01π";
+               document.getElementById('ParametricTmin').value = "-0.4π";
+               document.getElementById('ParametricTmax').value = "0.4π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == -5){
+               document.getElementById("PolarTmin").value = "-0.98π";
+               document.getElementById("PolarTmax").value = "-0.01π";
+               document.getElementById('ParametricTmin').value = "-0.4π";
+               document.getElementById('ParametricTmax').value = "0.4π";
+
+            }
+
+
+
+
+            if(parseInt(tt2[1]) == -4){
+               document.getElementById("PolarTmin").value = "-1π";
+               document.getElementById("PolarTmax").value = "0";
+               document.getElementById('ParametricTmin').value = "-0.4π";
+               document.getElementById('ParametricTmax').value = "0.4π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == -3){
+               document.getElementById("PolarTmin").value = "-1.03π";
+               document.getElementById("PolarTmax").value = "0.03π";
+               document.getElementById('ParametricTmin').value = "-0.4π";
+               document.getElementById('ParametricTmax').value = "0.4π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == -2){
+               document.getElementById("PolarTmin").value = "-1.04π";
+               document.getElementById("PolarTmax").value = "0.04π";
+               document.getElementById('ParametricTmin').value = "-0.4π";
+               document.getElementById('ParametricTmax').value = "0.4π";
+
+            }
+
+
+            if(parseInt(tt2[1]) == -1){
+               document.getElementById("PolarTmin").value = "-1.06π";
+               document.getElementById("PolarTmax").value = "0.06π";
+               document.getElementById('ParametricTmin').value = "-0.4π";
+               document.getElementById('ParametricTmax').value = "0.4π";
+
+            }
+
+
+            if(parseInt(tt2[1]) >= 1){
+               document.getElementById("PolarTmin").value = "-0.08π";
+               document.getElementById("PolarTmax").value = "1.07π";
+               document.getElementById('ParametricTmin').value = "-0.4π";
+               document.getElementById('ParametricTmax').value = "0.4π";
+            }
+
+
+
+
+
             var xArray = [];
             var xtt = [];
             var yArray = [];
@@ -3096,11 +3352,14 @@
             xtt[5] = '2&pi;/3';xtt[6] = '5&pi;/6';xtt[7] = '&pi;';xtt[8] = '7&pi;/6';
             xtt[9] = '4&pi;/3';xtt[10] = '3&pi;/2';xtt[11] = '5&pi;/3';xtt[12] = '11&pi;/6';
 
+
+
+
             for (var i = 1; i <= 12; i++) {
                 var xxt = parseFloat(yArray[i])*Math.cos(xArray[i]);
                 var yyt = parseFloat(yArray[i])*Math.sin(xArray[i]);
-                document.getElementById('Point' + (i + 1) + 'X').value = xxt;
-                document.getElementById('Point' + (i + 1) + 'Y').value = yyt;
+                //document.getElementById('Point' + (i + 1) + 'X').value = xxt;
+                //document.getElementById('Point' + (i + 1) + 'Y').value = yyt;
  
                 //alert('xxt=' + xxt + '/////yyt = ' + yyt);
                 var thetar = Math.round(xArray[i] * 1000000000000) / 1000000000000;
@@ -3462,13 +3721,19 @@
         }
 
 
-       //Plot cartesian point (second set);
+
+
+//alert('segment2');
+
+     //Plot cartesian point (second set);
+     var nn = parseInt(document.getElementById('NumberOfSegments22').value);
+     if(document.getElementById('pointswithratioofE').checked && nn > 0){
         var pointSize = 4;
         var dataPointArray = document.getElementById('PointArray3').value;
         var dataPointArray22 = dataPointArray.split(';;');
 
         //alert('dataPointArray.........' + dataPointArray22.length);
-
+ 
         for (var i = 0; i < dataPointArray22.length ; i++) {
             //alert('dataPointArray.........' + dataPointArray22.length);
             var XYdata = dataPointArray22[i];
@@ -3493,7 +3758,51 @@
             ctx.closePath();
        }
 
+       var xn = dataPointArray22.length - 2;
+       XYdata = dataPointArray22[xn];
+       XYdata22 = XYdata.split(';');
+       coordX = XYdata22[0];
+       coordY = XYdata22[1];
+       xt1 = parseFloat(coordX);
+       yt1 = parseFloat(coordY);
+       xt2 = -8;
+       yt2 = yt1;
+       xt3 = 0;
+       yt3 = 0;
 
+       var xcoord1 = x0 + xt1 * dxx;
+       var ycoord1 = y0 - yt1 * dyy;
+       var xcoord2 = x0 + xt2 * dxx;
+       var ycoord2 = y0 - yt2 * dyy;
+       var xcoord3 = x0 + xt3 * dxx;
+       var ycoord3 = y0 - yt3 * dyy;
+
+       ctx.beginPath();
+       ctx.strokeStyle = "gray";
+       ctx.moveTo(xcoord1, ycoord1);
+       ctx.lineTo(xcoord2, ycoord2);
+       ctx.stroke();
+       ctx.closePath();
+
+       ctx.beginPath();
+       ctx.strokeStyle = "gray";
+       ctx.moveTo(xcoord1, ycoord1);
+       ctx.lineTo(xcoord3, ycoord3);
+       ctx.stroke();
+       ctx.closePath();
+
+       document.getElementById('textovergraphdiv').innerHTML = '<span style="position:relative; top:1px;">'
+            +  ' &nbsp;&nbsp;distance from point <i>P</i> to Focus</span><br>'
+            +  '<span style="position:relative; top:-26px;">____________________________</span>'
+            +  '<span style="position:relative; top:-10px;">  = <i>e</i> = 4</span><br>'
+            +  '<span style="position:relative; top:-20px;">distance from point <i>P</i> to directrix</span>';
+
+
+}
+
+
+
+//alert('segment33');
        //draw segment;
        if(document.getElementById('drawSegmentcheckbox').checked){
           //alert('segment');
@@ -3507,7 +3816,7 @@
           var x3 = x0 + parseFloat(dataArray22[4]) * dxx; 
           var y3 = y0 - parseFloat(dataArray22[5]) * dxx; 
 
-          //alert('segment33');
+          
           ctx.beginPath();
           ctx.strokeStyle = "red";
           ctx.moveTo(x1, y1);
@@ -3808,7 +4117,7 @@
         }
 
 
-
+//alert('for polar equations');
         //for polar equations
         if (document.getElementById("PolarEquationsOnOff").checked) {
             for (var i = 1; i <= 20; i++) {
@@ -7008,6 +7317,7 @@ $(document).ready(function(){
         var symbolpi = String.fromCharCode(960);
         document.getElementById('ParametricTmin').value = 0;
         document.getElementById('ParametricTmax').value = "2" + String.fromCharCode(960);
+
         document.getElementById('ParametricTstepsize').value = 0.1;
         document.getElementById('ParametricX1').value = "3 + 4Sin(t)";
         document.getElementById('ParametricY1').value = "2 + 4Cos(t)";

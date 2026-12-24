@@ -375,7 +375,7 @@
 
     document.onkeydown = convertEnterToTab;
 
-    function display(num) {
+    function display(num) {return;
         document.getElementById('StatImage').style.left = '20px';
 
         document.getElementById('StatImage').innerHTML = "";
@@ -774,7 +774,7 @@
 
 
     function GraphDirectrix() {
-        var tt = document.getElementById('LimitFunction').value;
+        var tt = document.getElementById('directrix').value;
         var tt2 = tt.split('=');
         if (tt.indexOf('y') > -1) {
             document.getElementById('mydropdownCartesian1').value = 0;
@@ -788,6 +788,7 @@
         GraphingCalculator();
 
     }
+
 
     function segmentnumber(num) {
 
@@ -864,7 +865,7 @@
         document.getElementById('Cvalue').value = '-5';
         document.getElementById('Dvalue').value = '0';
         document.getElementById('NumberOfSegments').value = '0';
-        findIVT();
+        //findIVT();
     }
 
 
@@ -905,7 +906,7 @@
          		
 </head>		
     		
-<body onload="Initialize();keypadloc(300,1700);Example1ivt()"> 
+<body onload="keyboardlayoutMain('panel2');Initialize();keypadloc(300,1700);Example1ivt()"> 
  		
 </body>		
  		
@@ -913,9 +914,8 @@
  		
  
 
-
-<form id = "RightSideForm" method="post" action="" style=" position: absolute;left: 1400px;top: 10px; width: 620px; background-color: white">
-<div id="WarningShadingMode" style="display: none;height: 1px; font-size: 20px"></div>
+<form id = "RightSideForm" method="post" action="" style=" position: absolute;left: 670px;top: 10px; width: 1000px; background-color: white; height: 900px; overflow:scroll ">
+    <div id="WarningShadingMode" style="display:none; height: 1px; font-size: 20px"></div>
 
 
 
@@ -1794,8 +1794,8 @@
       
     
     <br/><br/><br/><br/>	   
-    <div style="width: 552px; height: 360px;" >
-    <div style="width: 540px; height: 65px;; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
+    <div style="width: 552px; height: 360px;display:none" >
+    <div style=";display:none;width: 540px; height: 65px;; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
      <span style="font-size:x-large" >Graphing equation of circle in standard form</sup> 
      </span>(<a href="" target="Videocircle" >Video</a>)
       <br>        
@@ -2046,8 +2046,8 @@
     </div> 
          
     <br/><br/>	<br/><br/>	   
-    <div style="width: 552px; height: 360px;" >
-    <div style="width: 542px; height: 78px;; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
+    <div style="width: 552px; height: 360px;display:none" >
+    <div style=";display:none;width: 542px; height: 78px;; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
     <span style="font-size:x-large" >Graphing ellipse and hyperbola in standard form</sup> 
      </span>
      (<a href="" target="Videocircle" >Video</a>)
@@ -3894,24 +3894,56 @@
 </form>	                   		
 
 
+<script>
+function Plotallpoints(){
+   document.getElementById("ParametricEquationsOnOff").checked = true;
+   document.getElementById('ParametricTmin').value = "-0.3π";
+   document.getElementById('ParametricTmax').value = "0.3π";
+   document.getElementById('ParametricTstepsize').value = 0.1;
+
+    document.getElementById("ParametricX1").value = '32cos(t)/(1 - 4cos(t))';
+    document.getElementById("ParametricY1").value = '32sin(t)/(1 - 4cos(t))';
+    document.getElementById('checkboxParametric1').checked = true;
 
 
- 		
-<form id = "RightSideForm22" method="post" action="" style="padding-left:10px; position: absolute;left: 610px;top: 10px; width: 700px;height: 740px;overflow: scroll ;background-color: white;border-style: solid;border-color: black">
 
-    <span style="font-size: 24px; color: #ff6a00" onmouseout="display2()" onmouseover="display('32')">Polar Equation of Hyperbola</span>		
-    &nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;
-    <button type="button" onmouseout="display2()" onmouseover="display('32')">Definition of Hyperbola</button>
-        &nbsp;&nbsp;   
-       <a href="http://youtu.be/y4zD1W8KUgw" target="VideoHowToFindLimit141" >Video</a>     
-       <br>    		
-   
-               
+    document.getElementById("PolarEquationsOnOff").checked = true;
+    document.getElementById("checkboxPolarEquation1").checked = true;
+    document.getElementById("PolarTmin").value = "-1.5π";
+    document.getElementById("PolarTmax").value = "-0.5π";
+    document.getElementById("PolarTstepsize").value = 0.1;
+    document.getElementById("PolarEquation1").value = '32/(1 - 4cos(θ))';
+
+    
+
+    GraphingCalculator();
+
+}
+
+
+</script>
+
+ 
+
+<form id = "RightSideForm22" method="post" action="" style=" padding-left: 40px;position: absolute;height: 1000px;left: 610px;top: 10px; width: 1200px;overflow: scroll; background-color: white;border-style: solid;border-color: black">
+
+    <button type="button" onclick ="document.getElementById('RightSideForm22').style.height='1200px'; document.getElementById('RightSideForm22').style.width='1200px'" 
+style="height:35px; font-size:20px; background-color: greenyellow"> Show </button>   
+    
+<button type="button"  onclick="document.getElementById('RightSideForm22').style.height='50px'; document.getElementById('RightSideForm22').style.width='100px'" 
+style="height:35px; font-size:20px; background-color: greenyellow">
+Hide</button>  
+    <br>
+    <span style="font-size: 32px; color: black">Polar Equation of Hyperbola</span>		
+    <br><br>
+
+              
    <div id="panellimit"  style="  "  >		
-       <button type="button"  onmouseout="display2()" onmouseover="display('')" onclick="Example1ivt()">Example 1</button>  
-       <button type="button"  onmouseout="display2()" onmouseover="display('')" onclick="Example2ivt()">Example 2</button>  
-       <button type="button"  onmouseout="display2()" onmouseover="display('')" onclick="Example3ivt()">Example 3</button>  
-       <button type="button"  onmouseout="display2()" onmouseover="display('')" onclick="Example4ivt()">Example 4</button>  
+       <button type="button"  style = "width:100px; height: 30px" onclick="Example1ivt()">Example 1</button>  
+
+       <button type="button"  onclick="Example2ivt()" style = "display:none">Example 2</button>  
+       <button type="button"  onclick="Example3ivt()" style = "display:none">Example 3</button>  
+       <button type="button"  onclick="Example4ivt()" style = "display:none">Example 4</button>  
        <br><br>
        <img src= "hyperbolaPolarDefinition.png" alt="hyperbolaPolarDefinition" />
        <br><br>
@@ -3929,12 +3961,144 @@
        <input id="Dvalue" type="hidden" style="width: 100px;height:25px;background-color: beige; font-size: 20px"  onclick="currentID()"/> 
     
        <input type="button" value="Plot" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="GraphFocus()"/>
+       <input id="PlotFocus" type="checkbox"  onclick="findIVT()" style="width: 25px;height:25px;" />
+       <span style="font-size: 20px;margin-right: 30px">Plot Focus</span>
+
+
+
        <br><br>
        <span style="font-size: 20px">Input constant eccentricity = <i>e</i> = <input id="LimitFunction" type="text" style="font-family: black;width: 100px;height:30px; background-color: beige; font-size: 20px"  onclick="currentID()"/></span> 
        <span style="font-size: 20px">(Note: <i>e</i> must be greater 1.)</span>
        <br><br>
+
+
+<span style="font-size: 20px">Plot points with ratio of <i>e</i>:</span>
+
+       <input id="NumberOfSegments22" type="text" value="0"  style="display: normal;width: 100px;height:25px;background-color: beige; font-size: 20px"  onclick="currentID()"/> 
+           <input type="button" value= "&uarr;" class="submit" style="height: 35px; width: 35px;  		
+                       background-color:   #b6ff00;" onclick ="segmentnumber22(1)"/>				
+           
+           <input type="button" value= "&darr;" class="submit" style="height: 35px; width: 35px;  		
+                      background-color:   #b6ff00;" onclick ="segmentnumber22(2)"/>    
+       <span style="font-size: 20px">
+
+       <input id="pointswithratioofE" type="checkbox" checked  onclick="" style="width: 25px;height:25px;" /><span style="font-size:24px">on/off</span>
+
+<br>
+       <span style="font-size: 22px; color:black">
+           Let d<sub>1</sub> = distance from point P to focus F(0, 0);<br /> 
+           and d<sub>2</sub> = distance from point P to directrix.<br />
+           Plot all points <i>P</i> such that the ratio d<sub>1</sub>/d<sub>2</sub> = <i>e</i>
+       </span>
+   
+       <input type="button" value="Submit" style=" background-color: #ffd800;height:25px;font-size: 25px;height: 35px" onclick="Plotallpoints()"/>
+       <br><br>
+
+<br><br>
+  <div id="divParabolaLeft" style="width:800px; height:400px; border-style: solid; border-color:black" >
+        
+        <h3>Directrix</h3>
+           <br>
+       
+           Example 1:
+           <input type="button" value="x=-10"  onclick="document.getElementById('directrix').value = 'x=-10';findIVT();writeText1(-10)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=-9"  onclick="document.getElementById('directrix').value = 'x=-9';findIVT();writeText1(-9)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=-8"  onclick="document.getElementById('directrix').value = 'x=-8';findIVT();writeText1(-8)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=-7"  onclick="document.getElementById('directrix').value = 'x=-7';findIVT();writeText1(-7)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=-6"  onclick="document.getElementById('directrix').value = 'x=-6';findIVT();writeText1(-6)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=-5"  onclick="document.getElementById('directrix').value = 'x=-5';findIVT();writeText1(-5)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=-4"  onclick="document.getElementById('directrix').value = 'x=-4';findIVT();writeText1(-4)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=-3"  onclick="document.getElementById('directrix').value = 'x=-3';findIVT();writeText1(-3)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=-2"  onclick="document.getElementById('directrix').value = 'x=-2';findIVT();writeText1(-2)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=-1"  onclick="document.getElementById('directrix').value = 'x=-1';findIVT();writeText1(-1)" style="font-size: 20px; background-color: orange" />
+           <br><br>
+   
+           Example 2:
+           <input type="button" value="x=10"  onclick="document.getElementById('directrix').value = 'x=10';findIVT();writeText2(10)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=9"  onclick="document.getElementById('directrix').value = 'x=9';findIVT();writeText2(9)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=8"  onclick="document.getElementById('directrix').value = 'x=8';findIVT();writeText2(8)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=7"  onclick="document.getElementById('directrix').value = 'x=7';findIVT();writeText2(7)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=6"  onclick="document.getElementById('directrix').value = 'x=6';findIVT();writeText2(6)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=5"  onclick="document.getElementById('directrix').value = 'x=5';findIVT();writeText2(5)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=4"  onclick="document.getElementById('directrix').value = 'x=4';findIVT();writeText2(4)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=3"  onclick="document.getElementById('directrix').value = 'x=3';findIVT();writeText2(3)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=2"  onclick="document.getElementById('directrix').value = 'x=2';findIVT();writeText2(2)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="x=1"  onclick="document.getElementById('directrix').value = 'x=1';findIVT();writeText2(1)" style="font-size: 20px; background-color: orange" />
+           <br><br>
+   
+   
+           Example 3:
+           <input type="button" value="y=-10"  onclick="document.getElementById('directrix').value = 'y=-10';findIVT();writeText3(-10)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=-9"  onclick="document.getElementById('directrix').value = 'y=-9';findIVT();writeText3(-9)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=-8"  onclick="document.getElementById('directrix').value = 'y=-8';findIVT();writeText3(-8)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=-7"  onclick="document.getElementById('directrix').value = 'y=-7';findIVT();writeText3(-7)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=-6"  onclick="document.getElementById('directrix').value = 'y=-6';findIVT();writeText3(-6)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=-5"  onclick="document.getElementById('directrix').value = 'y=-5';findIVT();writeText3(-5)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=-4"  onclick="document.getElementById('directrix').value = 'y=-4';findIVT();writeText3(-4)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=-3"  onclick="document.getElementById('directrix').value = 'y=-3';findIVT();writeText3(-3)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=-2"  onclick="document.getElementById('directrix').value = 'y=-2';findIVT();writeText3(-2)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=-1"  onclick="document.getElementById('directrix').value = 'y=-1';findIVT();writeText3(-1)" style="font-size: 20px; background-color: orange" />
+           <br><br>
+   
+           Example 4:
+           <input type="button" value="y=10"  onclick="document.getElementById('directrix').value = 'y=10';findIVT();writeText4(10)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=9"  onclick="document.getElementById('directrix').value = 'y=9';findIVT();writeText4(9)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=8"  onclick="document.getElementById('directrix').value = 'y=8';findIVT();writeText4(8)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=7"  onclick="document.getElementById('directrix').value = 'y=7';findIVT();writeText4(7)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=6"  onclick="document.getElementById('directrix').value = 'y=6';findIVT();writeText4(6)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=5"  onclick="document.getElementById('directrix').value = 'y=5';findIVT();writeText4(5)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=4"  onclick="document.getElementById('directrix').value = 'y=4';findIVT();writeText4(4)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=3"  onclick="document.getElementById('directrix').value = 'y=3';findIVT();writeText4(3)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=2"  onclick="document.getElementById('directrix').value = 'y=2';findIVT();writeText4(2)" style="font-size: 20px; background-color: orange" />
+           <input type="button" value="y=1"  onclick="document.getElementById('directrix').value = 'y=1';findIVT();writeText4(1)" style="font-size: 20px; background-color: orange" />
+       
+          
+       
+       </div>
+       
+   
+     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+
+
+       <br><br>
+       <input type="button" value="points A,B,C,D" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="plotV1()"/>
+
+       <input type="button" value="segment A" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="drawSegment(1)"/>
+       <input type="button" value="segment B" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="drawSegment(2)"/>
+       <input type="button" value="segment C" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="drawSegment(3)"/>
+       <input type="button" value="segment D" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="drawSegment(4)"/>
+<br><br>
+
+
+
+
+
+
+
+
+
+
+
+
+
        <input id="labelpoints" type="checkbox"  onclick="findIVT()" style="font-size: 20px" /><span style="font-size: 20px;margin-right: 30px">Turn on/off point labels </span>
+
        <input id="segmentsOnGraph" type="checkbox"  onclick="findIVT()" style="font-size: 20px" /><span style="font-size: 20px">Turn on/off segments on graph </span>
+
        <br>
        <span style="font-size: 20px">Number of Segments of Graph:</span>
        <input id="NumberOfSegments" type="text" value="0"  style="display: normal;width: 100px;height:25px;background-color: beige; font-size: 20px"  onclick="currentID()"/> 
@@ -3960,25 +4124,6 @@
        <input id="showderivfnc" type="checkbox"  onclick="findIVT()" style="display: none;font-size: 20px"/>         
    <br><br>  
        <input id="drawSegmentcheckbox" type="checkbox"  onclick="drawSegment(0)" style="font-size: 20px" checked /><span style="font-size: 20px;margin-right: 30px">Draw segment on/off </span>
-       <br><br>
-       <input type="button" value="points A,B,C,D" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="plotV1()"/>
-
-       <input type="button" value="segment A" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="drawSegment(1)"/>
-       <input type="button" value="segment B" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="drawSegment(2)"/>
-       <input type="button" value="segment C" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="drawSegment(3)"/>
-       <input type="button" value="segment D" style=" background-color: #ffd800;height:25px;font-size: 20px;height: 35px" onclick="drawSegment(4)"/>
-<br><br>
-<span style="font-size: 20px">
-Number of points:
-</span>
-
-       <input id="NumberOfSegments22" type="text" value="0"  style="display: normal;width: 100px;height:25px;background-color: beige; font-size: 20px"  onclick="currentID()"/> 
-           <input type="button" value= "&uarr;" class="submit" style="height: 35px; width: 35px;  		
-                       background-color:   #b6ff00;" onclick ="segmentnumber22(1)"/>				
-           
-           <input type="button" value= "&darr;" class="submit" style="height: 35px; width: 35px;  		
-                      background-color:   #b6ff00;" onclick ="segmentnumber22(2)"/>    
-       <span style="font-size: 20px">
 
 <br><br>
 <span style="font-size: 20px">
@@ -4131,7 +4276,7 @@ function drawSegment(num) {
 
 
         document.getElementById('PointArray2').value = x1 + ";" + y1 + ";" + x2 + ";" + y2 + ";" + x3 + ";" + y3;
-
+alert('111111');
         GraphingCalculator();
     }
 
@@ -4255,20 +4400,41 @@ function writeText4(aa, bb){
 
        <br><br>
 <textarea id="PointArray1">
--10.66666667;0;;
--10.68454875;-1.072030695;;
--10.73947618;-2.176999598;;
--10.83552607;-3.351820996;;
--10.98035502;-4.64241964;;
--11.1868317;-6.111394009;;
--11.47623187;-7.851312643;;
--11.88468554;-10.01033254;;
--12.47721057;-12.84701709;;
--13.38198695;-16.86342082;;
--14.88937001;-23.18881987;;
--17.82336985;-35.01863803;;
+
 -25.80028454;-66.36224373;;
--122.2933646;-440.513228;;
+-17.82336985;-35.01863803;;
+-14.88937001;-23.18881987;;
+-13.38198695;-16.86342082;;
+-12.47721057;-12.84701709;;
+-11.88468554;-10.01033254;;
+-11.47623187;-7.851312643;;
+-11.1868317;-6.111394009;;
+-10.98035502;-4.64241964;;
+-10.83552607;-3.351820996;;
+-10.73947618;-2.176999598;;
+-10.68454875;-1.072030695;;
+-10.66666667;0;;
+-10.67901838;0.8903921496;;
+-10.72751409;1.987403191;;
+-10.81622596;3.147588723;;
+-10.95212351;4.414920362;;
+-11.1470316;5.848470954;;
+-11.42048276;7.534441618;;
+-11.80542208;9.608944015;;
+-12.36043557;12.30585253;;
+-13.19895253;16.07026355;;
+-14.57085622;21.8748388;;
+-17.15261974;32.3436981;;
+-23.62771743;57.87348098;;
+-67.41384888;227.8935278;;
+
+
+
+
+
+
+
+
 16.98973637;98.50451584;;
 3.156804527;44.51542633;;
 -0.8366639616;28.64112645;;
@@ -4304,20 +4470,8 @@ function writeText4(aa, bb){
 -2.477465015;-21.95077333;;
 -0.3777194731;-30.4867823;;
 4.307615314;-49.04164318;;
+
 23.50219943;-123.7976725;;
--67.41384888;227.8935278;;
--23.62771743;57.87348098;;
--17.15261974;32.3436981;;
--14.57085622;21.8748388;;
--13.19895253;16.07026355;;
--12.36043557;12.30585253;;
--11.80542208;9.608944015;;
--11.42048276;7.534441618;;
--11.1470316;5.848470954;;
--10.95212351;4.414920362;;
--10.81622596;3.147588723;;
--10.72751409;1.987403191;;
--10.67901838;0.8903921496;;
 </textarea>
 
 <textarea id="PointArray2">
@@ -4328,70 +4482,6 @@ function writeText4(aa, bb){
 
 </textarea>
 
-
-<br><br>
-       <div id="divParabolaLeft" style="width:700px; height:400px; border-style: solid; border-color:black" >
-        
-        
-           <br>
-       
-           Example 1:
-           <input type="button" value="x=-10"  onclick="document.getElementById('directrix').value = 'x=-10';findIVT();writeText1(-10)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=-9"  onclick="document.getElementById('directrix').value = 'x=-9';findIVT();writeText1(-9)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=-8"  onclick="document.getElementById('directrix').value = 'x=-8';findIVT();writeText1(-8)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=-7"  onclick="document.getElementById('directrix').value = 'x=-7';findIVT();writeText1(-7)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=-6"  onclick="document.getElementById('directrix').value = 'x=-6';findIVT();writeText1(-6)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=-5"  onclick="document.getElementById('directrix').value = 'x=-5';findIVT();writeText1(-5)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=-4"  onclick="document.getElementById('directrix').value = 'x=-4';findIVT();writeText1(-4)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=-3"  onclick="document.getElementById('directrix').value = 'x=-3';findIVT();writeText1(-3)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=-2"  onclick="document.getElementById('directrix').value = 'x=-2';findIVT();writeText1(-2)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=-1"  onclick="document.getElementById('directrix').value = 'x=-1';findIVT();writeText1(-1)" style="font-size: 20px; background-color: orange" />
-           <br><br>
-   
-           Example 2:
-           <input type="button" value="x=10"  onclick="document.getElementById('directrix').value = 'x=10';findIVT();writeText2(10)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=9"  onclick="document.getElementById('directrix').value = 'x=9';findIVT();writeText2(9)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=8"  onclick="document.getElementById('directrix').value = 'x=8';findIVT();writeText2(8)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=7"  onclick="document.getElementById('directrix').value = 'x=7';findIVT();writeText2(7)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=6"  onclick="document.getElementById('directrix').value = 'x=6';findIVT();writeText2(6)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=5"  onclick="document.getElementById('directrix').value = 'x=5';findIVT();writeText2(5)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=4"  onclick="document.getElementById('directrix').value = 'x=4';findIVT();writeText2(4)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=3"  onclick="document.getElementById('directrix').value = 'x=3';findIVT();writeText2(3)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=2"  onclick="document.getElementById('directrix').value = 'x=2';findIVT();writeText2(2)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="x=1"  onclick="document.getElementById('directrix').value = 'x=1';findIVT();writeText2(1)" style="font-size: 20px; background-color: orange" />
-           <br><br>
-   
-   
-           Example 3:
-           <input type="button" value="y=-10"  onclick="document.getElementById('directrix').value = 'y=-10';findIVT();writeText3(-10)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=-9"  onclick="document.getElementById('directrix').value = 'y=-9';findIVT();writeText3(-9)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=-8"  onclick="document.getElementById('directrix').value = 'y=-8';findIVT();writeText3(-8)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=-7"  onclick="document.getElementById('directrix').value = 'y=-7';findIVT();writeText3(-7)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=-6"  onclick="document.getElementById('directrix').value = 'y=-6';findIVT();writeText3(-6)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=-5"  onclick="document.getElementById('directrix').value = 'y=-5';findIVT();writeText3(-5)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=-4"  onclick="document.getElementById('directrix').value = 'y=-4';findIVT();writeText3(-4)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=-3"  onclick="document.getElementById('directrix').value = 'y=-3';findIVT();writeText3(-3)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=-2"  onclick="document.getElementById('directrix').value = 'y=-2';findIVT();writeText3(-2)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=-1"  onclick="document.getElementById('directrix').value = 'y=-1';findIVT();writeText3(-1)" style="font-size: 20px; background-color: orange" />
-           <br><br>
-   
-           Example 4:
-           <input type="button" value="y=10"  onclick="document.getElementById('directrix').value = 'y=10';findIVT();writeText4(10)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=9"  onclick="document.getElementById('directrix').value = 'y=9';findIVT();writeText4(9)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=8"  onclick="document.getElementById('directrix').value = 'y=8';findIVT();writeText4(8)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=7"  onclick="document.getElementById('directrix').value = 'y=7';findIVT();writeText4(7)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=6"  onclick="document.getElementById('directrix').value = 'y=6';findIVT();writeText4(6)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=5"  onclick="document.getElementById('directrix').value = 'y=5';findIVT();writeText4(5)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=4"  onclick="document.getElementById('directrix').value = 'y=4';findIVT();writeText4(4)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=3"  onclick="document.getElementById('directrix').value = 'y=3';findIVT();writeText4(3)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=2"  onclick="document.getElementById('directrix').value = 'y=2';findIVT();writeText4(2)" style="font-size: 20px; background-color: orange" />
-           <input type="button" value="y=1"  onclick="document.getElementById('directrix').value = 'y=1';findIVT();writeText4(1)" style="font-size: 20px; background-color: orange" />
-       
-          
-       
-       </div>
-       
-   
    
        <script>
            
@@ -5618,9 +5708,9 @@ function writeText4(aa, bb){
     </div>   
 
 
-<div id="KeyboardSlide1"  style="color: silver;font-size: 25px;text-align: center;position:absolute;background-color: white ;top: 5px;left: 577px ; width: 30px; min-height: 730px; "  onclick ="handleEventKeyboard(event,'1')">
+<div id="KeyboardSlide1"  style=";display:none;color: silver;font-size: 25px;text-align: center;position:absolute;background-color: white ;top: 5px;left: 577px ; width: 30px; min-height: 730px; "  onclick ="handleEventKeyboard(event,'1')">
  </div> 
-<div id="KeyboardSlide1"  style="color: silver;font-size: 25px;text-align: center;position:absolute;background-color: white ;top: 5px;left: 1340px ; width: 30px; min-height: 730px; "  onclick ="handleEventKeyboard(event,'2')">
+<div id="KeyboardSlide2"  style=";display:none;color: silver;font-size: 25px;text-align: center;position:absolute;background-color: white ;top: 5px;left: 1340px ; width: 30px; min-height: 730px; "  onclick ="handleEventKeyboard(event,'2')">
  </div>  
 
 <input id="iframescientcalc" type="button" value="Hide Calculator"   style="display: none;position: absolute;top:10px;left: 600px;height: 70px;width:400px ; background-color: #b6ff00; font-size: 25px"
@@ -5673,4 +5763,21 @@ function writeText4(aa, bb){
 <input type="hidden" id ="typeofDirectrix" value= ""   style=" top: 280px; left: 575px;height: 30px; width: 300px;  background-color: #eae6e0; text-align: left" />		
 <img src="hyperbolapolarproof.png" alt="hyperbola polar proof (1).png" style="position: absolute; top: 10px; left: 2100px;margin-right: 300px"  />
 <div id="textonGrid" style="position: absolute; left:40px; top:100px; width:600px; height:200px; border-style: none;color:green; font-size:40px" ></div>
-<div id="textonGrid44" style="position: absolute; left:40px; top:1000px; width:600px; height:200px; border-style: none;color:green; font-size:40px" >P(<i>r,&theta;</i>) &pi; - &theta;</div>
+<div id="textonGrid44" style="display:none; position: absolute; left:40px; top:1000px; width:600px; height:200px; border-style: none;color:green; font-size:40px" >P(<i>r,&theta;</i>) &pi; - &theta;</div>
+
+<div id="textovergraphdiv"  style="position: absolute;top: 100px;left:30px;width: 500px;  height: 200px; font-size:28px" >
+		
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -77,10 +77,11 @@
             }            
         </style>	
  		
+<script src="http://ajax.aspnetcdn.com/ajax/jquery/jquery-1.8.0.js" type="text/javascript"></script>  		
  		
 <script type="text/javascript" src="ABCGraphingCalculatorMathFunctions.js" ></script>
 <script type="text/javascript" src="keyboard.js" ></script>
-<script type="text/javascript" src="trapezoidrule.js" ></script>
+<script type="text/javascript" src="trapezoidrule2025.js" ></script>
 <script type="text/javascript">
 
     function handleEvent2(e) {
@@ -326,7 +327,7 @@
 
     document.onkeydown = convertEnterToTab;
 
-    function display(num) {
+    function display(num) {return;
         document.getElementById('StatImage').style.left = '20px';
 
         document.getElementById('StatImage').innerHTML = "";
@@ -742,7 +743,7 @@
          		
 </head>		
     		
-<body onload="panel1div(); panel2div();keyboardlayoutMain('panel2'); panel3div();panelparametric4(); polar5();panelPolarPoints(); keyboardlayoutMain('panel2'); Initialize();"> 		
+<body onload="panel1div(); panel2div(); panel3div();panelparametric4(); polar5();panelPolarPoints(); keyboardlayoutMain('panel2'); Initialize();"> 		
  		
 </body>		
  		
@@ -752,12 +753,12 @@
  
 
 
-<form id = "RightSideForm" method="post" action="" style=" position: absolute;left: 1670px;top: 10px; width: 620px; background-color: white">
+<form id = "RightSideForm" method="post" action="" style=" position: absolute;left: 670px;top: 10px; width: 1000px; background-color: white; height: 900px; overflow:scroll ">
     <div id="WarningShadingMode" style="display:none; height: 1px; font-size: 20px"></div>
     
-    <div id="panel1" style="background-color: white;  width: 610px; height: 300px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid"  >		
+    <div id="panel1" style="background-color: white;  width: 700px; height: 300px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid"  >		
     <!--Input fields for functions/relations--->      
-        <div  id="panel1div" style="width: 560px; height: 200px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	
+        <div  id="panel1div" style="width: 600px; height: 300px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	
             <script type="text/javascript">
     
                 function panel1div(){
@@ -824,8 +825,8 @@
     
     <br/>
     <!--Input fields for points--->  
-    <div style="width: 550px; height: 310px;" >
-    <div style="width: 530px; height: 65px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
+    <div style="width: 700px; height: 310px;" >
+    <div style="width: 700px; height: 65px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
     <span style="font-size: x-large" title="checkbox must be checked in order to plot points."    >Plotting Points on Cartesian Plane 
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
     <input id="checkboxCartesianPoints"  type="checkbox" checked class="btsblue"  onclick=" GraphingCalculator()"/>		
@@ -857,7 +858,7 @@
     </div>
     
     
-    <div  id="panel2div" style="width: 540px; height: 200px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	
+    <div  id="panel2div" style="width: 700px; height: 200px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	
         <script type="text/javascript">        
         function panel2div(){
            var text22 = '';
@@ -919,11 +920,11 @@
     </div>
       
     
-    <br/><br/><br/><br/>	   
-    <div style="width: 552px; height: 360px;" >
+ 
+    <div style="display:none; width: 552px; height: 360px;" >
     
         
-    <div style="width: 540px; height: 65px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
+    <div style="display:none; width: 540px; height: 65px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
      <span style="font-size:x-large" >Graphing equation of circle in standard form</sup> 
      </span>(<a href="" target="Videocircle" >Video</a>)
       <br>        
@@ -945,7 +946,7 @@
     </div>    
     
     
-    <div  id="panel3div"    style="width: 548px; height: 260px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	
+    <div  id="panel3div"    style="display:none; width: 548px; height: 260px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	
          
         Example: Graph (x - 4)<sup>2</sup> + (y + 2)<sup>2</sup> = 16&nbsp;&nbsp;&nbsp;&nbsp;
         <input type="button"  value="CLEAR" onclick="clearcircle()" class="btswhite"  style="background-color: cyan; height:30px; left:1000px" />	 
@@ -1005,8 +1006,16 @@
     
     </div> 
          
-    <br/><br/>	<br/><br/>	   
-    <div style="width: 552px; height: 360px;" >
+ 
+
+
+
+
+
+
+
+
+    <div style="display:none; width: 552px; height: 360px;" >
     <div style="width: 542px; height: 90px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
     <span style="font-size:x-large" >Graphing ellipse and hyperbola in standard form</sup> 
      </span>
@@ -1295,7 +1304,7 @@
     
     
     
-    <div style="width: 550px; height: 90px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
+    <div style="width: 700px; height: 90px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
     <span style="font-size: x-large"  >
     Parametric Equations     
     </span>   
@@ -1330,7 +1339,7 @@
     
                    
     </div>
-    <div id="panelparametric4"  style="width: 547px; height: 260px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	
+    <div id="panelparametric4"  style="width: 700px; height: 260px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	
         <script type="text/javascript">        
             function panelparametric4(){
                var text22 = '';
@@ -1381,7 +1390,7 @@
     
     
     
-    <div style ="width: 540px; height: 65px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
+    <div style ="width: 700px; height: 65px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
     <span style="font-size: x-large"       > 
         Polar Equations
     </span>           
@@ -1419,7 +1428,7 @@
     
      </div>      
     
-    <div id="polar5"  style="width: 547px; height: 260px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	
+    <div id="polar5"  style="width: 700px; height: 260px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid; border-color: black; background-color: rgba(230, 247, 251, 0.74)" >	
         <script type="text/javascript">        
             function polar5(){
                var text22 = '';
@@ -1462,7 +1471,7 @@
     <img src="doublearrowdown.png" alt="blank" title="expand panel"  onclick="document.getElementById('panelpolar').style.height='230px'"/>     		
     --->
     <br/><br/>	 
-    <div style="width: 552px; height: 360px;" >
+    <div style="width: 700px; height: 360px;" >
     <div style="width: 542px; height: 85px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black" onmouseout="display2()" onmouseover="display('24')" >
     <span style="font-size: x-large"> Plotting Points in polar coordinates (r, &theta;)</span> 
       <a href="VideoPlottingPoints.cshtml" target="VideoPlottingPoints" >Video</a>         
@@ -2044,24 +2053,71 @@
 
 
 
-<form id = "RightSideForm22" method="post" action="" style=" padding-left: 20px;position: absolute;height: 735px;left: 610px;top: 10px; width: 1000px;overflow: scroll; background-color: white;border-style: solid;border-color: black">
+<form id = "RightSideForm22" method="post" action="" style=" padding-left: 40px;position: absolute;height: 1000px;left: 610px;top: 10px; width: 1200px;overflow: scroll; background-color: white;border-style: solid;border-color: black">
 
-    <span style="font-size: 24px; color: #ff6a00">Trapezoidal Rule</span>		
+    <button type="button" onclick ="document.getElementById('RightSideForm22').style.height='1200px'; document.getElementById('RightSideForm22').style.width='1200px'" 
+style="height:35px; font-size:20px; background-color: greenyellow"> Show </button>   
+    
+<button type="button"  onclick="document.getElementById('RightSideForm22').style.height='50px'; document.getElementById('RightSideForm22').style.width='100px'" 
+style="height:35px; font-size:20px; background-color: greenyellow">
+Hide</button>  
+    <br>
+    <span style="font-size: 28px; color: black">Trapezoidal Rule</span>		
     <br>
 		
-    <button type="button" onclick ="document.getElementById('RightSideForm22').style.left ='620px';document.getElementById('RightSideForm').style.left ='1670px'; " style="height: 35px;background-color: #b6ff00">&nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&larr;&nbsp;&nbsp;Move Panel Left&nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;</button>   
-    <button type="button"  onclick="document.getElementById('RightSideForm22').style.left ='1280px';document.getElementById('RightSideForm').style.left ='610px';" style="height: 35px;background-color: #b6ff00">&nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;Move Panel Right&nbsp;&nbsp;&rarr;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;</button>  
+
+
     <br>
-<div id="panellimit"  style="width: 1000px; height: 800px; overflow: scroll; border-style: none; "  >	
+<div id="panellimit"  style="width: 1100px; height: 800px; overflow: scroll; border-style: none; "  >	
     <!--
     1) add to function findlimit() {
             var ii = document.getElementById('mydropdownlimit').value;
         var InputExpression = document.getElementById("TextBoxForCartesianGraph" + ii).value;        
 
     -->	    
-    <img src="trapezoidrule.png" alt='blank'  /> <br>
+    <br>
+
+    <img src="trapezoidrule.png" alt='blank'  /> 
     <br><br>
-    <span style="font-size: 20px">Select an equation:</span>      
+
+    <button type="button"  onclick="Example111()" style="width: autopx; height: 35px; font-size: 24px;background-color: none">
+Example 1</button> 
+    <button type="button"  onclick="Example222()" style="width: autopx; height: 35px; font-size: 24px;background-color: none">
+Example 2</button> 
+    <button type="button"  onclick="Example333()" style="width: autopx; height: 35px; font-size: 24px;background-color: none">
+Example 3</button> 
+    <button type="button"  onclick="Example444()" style="width: autopx; height: 35px; font-size: 24px;background-color: none">
+Example 4 (Gaussian)</button> 
+    <button type="button"  onclick="Example555()" style="width: autopx; height: 35px; font-size: 24px;background-color: none">
+Example 5 (Gaussian)</button> 
+
+
+
+<br><br>
+    <span style="font-size: 20px">  
+    Input <i>f</i>(x) = 
+    <input id="functionfx" type="text" style="width: 400px;height:35px;background-color: beige; font-size: 24px;font-family: black;  font-weight: bold"  onclick="currentID()"/>
+    </span>    
+
+<br><br>
+
+
+<br>
+    <button type="button"  onclick="Example5533()">Normal Distribution 1</button>  
+    <button type="button"  onclick="Example5534()">Normal Distribution 2</button>  
+    <button type="button"  onclick="Example5535()">Normal Distribution 3</button> 
+    <button type="button"  onclick="Example5536()">Normal Distribution 4</button> 
+
+    <br>
+    <div id = "NormalDistribution2026" style = "height: auto"></div>
+
+    <br>
+
+
+
+
+
+    <span style="font-size: 20px; display:none">Select an equation:     
 
     <!--
     <select id="mydropdownlimit" style=" width: 220px; height: 30px; font-size: 16px;background-color: #eae6e0;"  onchange="">
@@ -2102,53 +2158,234 @@
         
         </select> 	 
 
+</span> 
 
 
-    <button type="button"  onclick="Example5533()">Example 1</button> 
-    <button type="button"  onclick="Example5534()">Example 2</button>  
-    <button type="button"  onclick="Example5535()">Example 3</button>  
+
+
+
 
    
     <script>
+
+    function Example111(){
+
+        document.getElementById("functionfx").value = '0.1x^3 + 2';
+        document.getElementById('limitvalue1').value = 0;
+        document.getElementById('limitvalue2').value = 3;
+        document.getElementById('limitvalue3').value = 10;
+
+        document.getElementById('xMinParameter').value = -2.5;
+        document.getElementById('xMaxParameter').value = 5;
+        document.getElementById('yMinParameter').value = -2.5;
+        document.getElementById('yMaxParameter').value = 5;
+
+        document.getElementById('NormalDistribution2026').innerHTML = '';
+        document.getElementById("TextBoxForCartesianGraph2").value = '';  
+
+        FindArea();
+
+
+return;
+    }
+
+
+    function Example222(){
+        document.getElementById("functionfx").value = 'sin(x)';
+        document.getElementById('limitvalue1').value = 0;
+        document.getElementById('limitvalue2').value = 3;
+        document.getElementById('limitvalue3').value = 10;
+
+        document.getElementById('xMinParameter').value = -2.5;
+        document.getElementById('xMaxParameter').value = 5;
+        document.getElementById('yMinParameter').value = -2.5;
+        document.getElementById('yMaxParameter').value = 5;
+
+        document.getElementById('NormalDistribution2026').innerHTML = '';
+
+        document.getElementById("TextBoxForCartesianGraph2").value = '';  
+
+        FindArea();
+
+
+return;
+
+    }
+
+
+
+    function Example333(){
+        document.getElementById("functionfx").value = '√ ̅(x^3 + 1)';
+        document.getElementById('limitvalue1').value = 0;
+        document.getElementById('limitvalue2').value = 3;
+        document.getElementById('limitvalue3').value = 10;
+
+        document.getElementById('xMinParameter').value = -2.5;
+        document.getElementById('xMaxParameter').value = 5;
+        document.getElementById('yMinParameter').value = -1.25;
+        document.getElementById('yMaxParameter').value = 6.25;
+
+        document.getElementById('NormalDistribution2026').innerHTML = '';
+
+        document.getElementById("TextBoxForCartesianGraph2").value = '';  
+
+        FindArea();
+
+
+return;
+
+    }
+
+
+    function Example444(){
+        document.getElementById("functionfx").value = 'e^(-x^2/2)';
+        document.getElementById('limitvalue1').value = -1;
+        document.getElementById('limitvalue2').value = 1;
+        document.getElementById('limitvalue3').value = 10;
+
+        document.getElementById('xMinParameter').value = -3.75;
+        document.getElementById('xMaxParameter').value = 3.75;
+        document.getElementById('yMinParameter').value = -1.875;
+        document.getElementById('yMaxParameter').value = 1.875;
+
+        document.getElementById('NormalDistribution2026').innerHTML = '';
+
+        document.getElementById("TextBoxForCartesianGraph2").value = '';  
+
+        document.getElementById('NormalDistribution2026').innerHTML = 
+             "<img src = 'NormalDistributionSAT2026ee.png' alt = 'NormalDistributionSAT2026ee' />";
+
+        FindArea();
+
+
+return;
+
+    }
+
+    function Example555(){
+        document.getElementById("functionfx").value = '2e^(-(x)^2/3)';
+        document.getElementById('limitvalue1').value = -1;
+        document.getElementById('limitvalue2').value = 1;
+        document.getElementById('limitvalue3').value = 10;
+
+        document.getElementById('xMinParameter').value = -3.75;
+        document.getElementById('xMaxParameter').value = 3.75;
+        document.getElementById('yMinParameter').value = -1.25;
+        document.getElementById('yMaxParameter').value = 2.5;
+
+        document.getElementById('NormalDistribution2026').innerHTML = '';
+
+        document.getElementById("TextBoxForCartesianGraph2").value = '';  
+
+        document.getElementById('NormalDistribution2026').innerHTML = 
+             "<img src = 'NormalDistributionSAT2026ff.png' alt = 'NormalDistributionSAT2026ff' />";
+
+        FindArea();
+
+
+return;
+
+    }
+
+
+
+
+
     function Example5533(){
-        document.getElementById("TextBoxForCartesianGraph1").value = '(1/(√ ̅(2π)*221))* (2.718281828^((-0.5/221^2)(x - 1028)^2))';
-        document.getElementById('limitvalue1').value = '807';
-        document.getElementById('limitvalue2').value = '1249';
-        document.getElementById('limitvalue3').value = '40';
+        document.getElementById("functionfx").value = '(1/(√ ̅(2π)*229))* (2.718281828^((-0.5/229^2)(x - 1045)^2))';
+
+        var mean = 1045;
+        var sd = 229;
+
+        document.getElementById('limitvalue1').value = mean - sd;
+        document.getElementById('limitvalue2').value = mean + sd;
+        document.getElementById('limitvalue3').value = '50';
 
         document.getElementById('xMinParameter').value = "200";
         document.getElementById('xMaxParameter').value = "2000";
         document.getElementById('yMinParameter').value = "-0.001";
         document.getElementById('yMaxParameter').value = "0.003";
+        document.getElementById('NormalDistribution2026').innerHTML = 
+             "<img src = 'NormalDistributionSAT2026.png' alt = 'NormalDistributionSAT2026' />";
+
+        document.getElementById("TextBoxForCartesianGraph2").value = '1045 {-0.0003 <y<1}';  
+        document.getElementById('mydropdownCartesian2').value = 5;
+
+
+
         FindArea();
     }
 
+
+
     function Example5534(){
-        document.getElementById("TextBoxForCartesianGraph1").value = '(1/(√ ̅(2π)*221))* (2.718281828^((-0.5/221^2)(x - 1028)^2))';
-        document.getElementById('limitvalue1').value = '586';
-        document.getElementById('limitvalue2').value = '1470';
-        document.getElementById('limitvalue3').value = '40';
+        document.getElementById("functionfx").value = '(1/(√ ̅(2π)*229))* (2.718281828^((-0.5/229^2)(x - 1045)^2))';
+
+        var mean = 1045;
+        var sd = 229;
+
+        document.getElementById('limitvalue1').value = mean - 2*sd;
+        document.getElementById('limitvalue2').value = mean + 2*sd;
+        document.getElementById('limitvalue3').value = '100';
 
         document.getElementById('xMinParameter').value = "200";
         document.getElementById('xMaxParameter').value = "2000";
         document.getElementById('yMinParameter').value = "-0.001";
         document.getElementById('yMaxParameter').value = "0.003";
+        document.getElementById('NormalDistribution2026').innerHTML = 
+             "<img src = 'NormalDistributionSAT2026bb.png' alt = 'NormalDistributionSAT2026' />";
+        document.getElementById("TextBoxForCartesianGraph2").value = '1045 {-0.0003 <y<1}';  
+        document.getElementById('mydropdownCartesian2').value = 5;
+
         FindArea();
     }
 
 
     function Example5535(){
-        document.getElementById("TextBoxForCartesianGraph1").value = '(1/(√ ̅(2π)*221))* (2.718281828^((-0.5/221^2)(x - 1028)^2))';
-        document.getElementById('limitvalue1').value = '365';
-        document.getElementById('limitvalue2').value = '1691';
-        document.getElementById('limitvalue3').value = '40';
+        document.getElementById("functionfx").value = '(1/(√ ̅(2π)*229))* (2.718281828^((-0.5/229^2)(x - 1045)^2))';
+
+        var mean = 1045;
+        var sd = 229;
+
+        document.getElementById('limitvalue1').value = mean - 3*sd;
+        document.getElementById('limitvalue2').value = mean + 3*sd;
+        document.getElementById('limitvalue3').value = '200';
 
         document.getElementById('xMinParameter').value = "200";
         document.getElementById('xMaxParameter').value = "2000";
         document.getElementById('yMinParameter').value = "-0.001";
         document.getElementById('yMaxParameter').value = "0.003";
+        document.getElementById('NormalDistribution2026').innerHTML = 
+             "<img src = 'NormalDistributionSAT2026cc.png' alt = 'NormalDistributionSAT2026' />";
+        document.getElementById("TextBoxForCartesianGraph2").value = '1045 {-0.0003 <y<1}';  
+        document.getElementById('mydropdownCartesian2').value = 5;
+
         FindArea();
     }
+
+
+    function Example5536(){
+        document.getElementById("functionfx").value = '(1/(√ ̅(2π)*229))* (2.718281828^((-0.5/229^2)(x - 1045)^2))';
+
+        var mean = 1045;
+        var sd = 229;
+
+        document.getElementById('limitvalue1').value = mean + 2*sd;
+        document.getElementById('limitvalue2').value = mean + 3*sd;
+        document.getElementById('limitvalue3').value = '100';
+
+        document.getElementById('xMinParameter').value = "200";
+        document.getElementById('xMaxParameter').value = "2000";
+        document.getElementById('yMinParameter').value = "-0.001";
+        document.getElementById('yMaxParameter').value = "0.003";
+        document.getElementById('NormalDistribution2026').innerHTML = 
+             "<img src = 'NormalDistributionSAT2026dd.png' alt = 'NormalDistributionSAT2026' />";
+
+        FindArea();
+    }
+
+
+
 
 
 
@@ -2227,7 +2464,10 @@
 
     <br><br>         
      <input type="button" value="Submit" style="font-size:24px; background-color: #ffd800;height:40px;width: 150px" onclick="fvalues(); FindArea()"/> 
-     <input type="button" value="show function" style="font-size:18px; background-color:greenyellow;height:40px;width: 150px" onclick="showfunction()"/> 
+
+
+     <input type="button" value="show function" style="font-size:18px; background-color:greenyellow;height:40px;width: 150px; display:none" onclick="showfunction()"/> 
+
      <input type="button" value="show Trapezoid's rule" style="font-size:18px; background-color: greenyellow;height:40px;width: auto" onclick="showTrapezoidRule()"/> 
 
 
@@ -2237,17 +2477,16 @@
      
     <span id="SumAreasMsg" style="font-size: 24px;color: #ff6a00 "> </span>
     <br>
-    <div id ="TableDataLimitY1C55" style="font-size: 26px"></div><br>
 
+    <div id ="TableDataLimitY1C55" style="font-size: 26px"></div><br>
 
     <div id ="TableDataLimitY1C77" style="font-size: 26px"></div><br>
 
-
-
-    <br> <br/><br/> <br/><br/> <br/><br/><br> <br/><br/> <br/><br/> <br/><br/>
+    <br> <br/>
 
     <div id ="TableDataLimitY1C" style="font-size: 26px"></div>
 
+    <br/> <br/><br/> <br/><br/><br> <br/><br/> <br/><br/> <br/><br/>
     <br/><br/>
     <span style="font-size: 20px"> </span><br/>
     <span id="leftsidelimit" style="font-size: 24px">  </span>
@@ -2308,7 +2547,7 @@
 </div>		
 
  		
-<div id="div789" style="position: absolute; left: 10px; top: 630px;   width:560px; height: 800px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; " >		
+<div id="div789" style="position: absolute; left: 10px; top: 630px;   width:560px; height: 200px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; " >		
     <table>
         <tr>
             <td>
@@ -2468,7 +2707,7 @@
 
     <br/><br/>
 		       		
-
+    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>
 
 
 <img src="doublearrowup.png" alt="blank" title="collapse panel" onclick="document.getElementById('Reflectionpanel').style.height ='20px'"/> &nbsp;  &nbsp;  

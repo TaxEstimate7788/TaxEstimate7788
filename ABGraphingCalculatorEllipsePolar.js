@@ -2963,6 +2963,8 @@
         var dd = document.getElementById('LimitFunction').value;
 
         var eccen = document.getElementById('LimitFunction').value;
+
+
         if(parseFloat(eccen) >= 1){
             alert('For ellipse, eccentricity must be less than 1.');
             return;
@@ -3658,11 +3660,13 @@
         }
 
        //Plot cartesian point (second set);
+
+     if(document.getElementById('pointswithratioofE').checked){
         var pointSize = 4;
         var dataPointArray = document.getElementById('PointArray3').value;
         var dataPointArray22 = dataPointArray.split(';;');
 
-        //alert('dataPointArray.........' + dataPointArray22.length);
+        //alert('dataPointArray.........' + dataPointArray22);
 
         for (var i = 0; i < dataPointArray22.length ; i++) {
             //alert('dataPointArray.........' + dataPointArray22.length);
@@ -3687,6 +3691,53 @@
             ctx.stroke();
             ctx.closePath();
        }
+
+       //alert('dataPointArray.........' + dataPointArray22);
+
+       // alert('dataPointArray length.........' + dataPointArray22.length);
+
+       var xn = dataPointArray22.length - 2;
+       XYdata = dataPointArray22[xn];
+       XYdata22 = XYdata.split(';');
+       coordX = XYdata22[0];
+       coordY = XYdata22[1];
+       xt1 = parseFloat(coordX);
+       yt1 = parseFloat(coordY);
+       xt2 = -8;
+       yt2 = yt1;
+       xt3 = 0;
+       yt3 = 0;
+
+       var xcoord1 = x0 + xt1 * dxx;
+       var ycoord1 = y0 - yt1 * dyy;
+       var xcoord2 = x0 + xt2 * dxx;
+       var ycoord2 = y0 - yt2 * dyy;
+       var xcoord3 = x0 + xt3 * dxx;
+       var ycoord3 = y0 - yt3 * dyy;
+
+       ctx.beginPath();
+       ctx.strokeStyle = "gray";
+       ctx.moveTo(xcoord1, ycoord1);
+       ctx.lineTo(xcoord2, ycoord2);
+       ctx.stroke();
+       ctx.closePath();
+
+       ctx.beginPath();
+       ctx.strokeStyle = "gray";
+       ctx.moveTo(xcoord1, ycoord1);
+       ctx.lineTo(xcoord3, ycoord3);
+       ctx.stroke();
+       ctx.closePath();
+
+       document.getElementById('textovergraphdiv').innerHTML = '<span style="position:relative; top:1px;">'
+            +  ' &nbsp;&nbsp;distance from point <i>P</i> to Focus</span><br>'
+            +  '<span style="position:relative; top:-26px;">____________________________</span>'
+            +  '<span style="position:relative; top:-10px;">  = <i>e</i> = 0.6</span><br>'
+            +  '<span style="position:relative; top:-20px;">distance from point <i>P</i> to directrix</span>';
+
+
+
+    }
 
 
        //draw segment;

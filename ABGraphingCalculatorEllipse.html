@@ -804,7 +804,7 @@
 
         var data11 = document.getElementById('TextAreaData').value;
 
-        for(var i=1; i<=62; i++){
+        for(var i=1; i<=80; i++){
             var hh = 'point' + i;
             if(data11.indexOf(hh) == -1){break};
             var data22 = data11.split(hh);
@@ -848,8 +848,6 @@
 
 
     function segmentnumber(num) {
-
-
 
         document.getElementById('Textboxongrid').style.height = '540px';
         document.getElementById('Textboxongrid').style.width = '540px';
@@ -1016,8 +1014,9 @@
  
 
 
-<form id = "RightSideForm" method="post" action="" style=" position: absolute;left: 1370px;top: 10px; width: 620px; background-color: white">
-<div id="WarningShadingMode" style="display: none;height: 1px; font-size: 20px"></div>
+<form id = "RightSideForm" method="post" action="" style=" position: absolute;left: 670px;top: 10px; width: 1000px; background-color: white; height: 900px; overflow:scroll ">
+    <div id="WarningShadingMode" style="display:none; height: 1px; font-size: 20px"></div>
+
 
 
 
@@ -3999,22 +3998,30 @@
 </form>	                   		
 
 
-<form id = "RightSideForm22" method="post" action="" style="padding-left:10px; position: absolute;left: 630px;top: 10px; width: 700px;height: 740px;overflow: scroll ;background-color: white;border-style: solid;border-color: black">
+<form id = "RightSideForm22" method="post" action="" style=" padding-left: 40px;position: absolute;height: 1000px;left: 610px;top: 10px; width: 1200px;overflow: scroll; background-color: white;border-style: solid;border-color: black">
 
-    <span style="font-size: 24px; color: #ff6a00" onmouseout="display2()" onmouseover="display('32')">Ellipse</span>		
-    &nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;
-    <button type="button" onmouseout="display2()" onmouseover="display('32')">Definition of Ellipse</button>
-        &nbsp;&nbsp;   
-       <a href="http://youtu.be/y4zD1W8KUgw" target="VideoHowToFindLimit141" >Video</a>     
-       <br>    		
-   
+    <button type="button" onclick ="document.getElementById('RightSideForm22').style.height='1200px'; document.getElementById('RightSideForm22').style.width='1200px'" 
+style="height:35px; font-size:20px; background-color: greenyellow"> Show </button>   
+    
+<button type="button"  onclick="document.getElementById('RightSideForm22').style.height='50px'; document.getElementById('RightSideForm22').style.width='100px'" 
+style="height:35px; font-size:20px; background-color: greenyellow">
+Hide</button>  
+    <br>
+    <span style="font-size: 32px; color: black">Ellipse</span>		
+    <br><br>
+    <img src = "ellipse.png" alt = "definition of ellipse" />
+   <br>
                
    <div id="panellimit"    >		
-       <button type="button"  onmouseout="display2()" onmouseover="display('')" onclick="Example1ivt()">Example 1</button>  
-       <button type="button"  onmouseout="display2()" onmouseover="display('')" onclick="Example2ivt()">Example 2</button>  
-       <button type="button"  onmouseout="display2()" onmouseover="display('')" onclick="Example3ivt()">Example 3</button>  
-       <button type="button"  onmouseout="display2()" onmouseover="display('')" onclick="Example4ivt()">Example 4</button>  
-       <button type="button"  onmouseout="display2()" onmouseover="display('')" onclick="Example5ivt()">Example 5</button>  
+       <button type="button"  style="width: auto;height:35px;background-color: none;font-size: 20px" onclick="document.getElementById('ExampleNum').value = '1'; Example1ivt()">Example 1</button>  
+       <button type="button"  style="width: auto;height:35px;background-color: none;font-size: 20px" onclick="document.getElementById('ExampleNum').value = '2'; Example2ivt()">Example 2</button>  
+       <button type="button"  style="width: auto;height:35px;background-color: none;font-size: 20px" onclick="document.getElementById('ExampleNum').value = '3'; Example3ivt()">Example 3</button>  
+       <button type="button"  style="width: auto;height:35px;background-color: none;font-size: 20px" onclick="document.getElementById('ExampleNum').value = '4'; Example4ivt()">Example 4</button>  
+       <button type="button"  style="width: auto;height:35px;background-color: none;font-size: 20px" onclick="document.getElementById('ExampleNum').value = '5'; Example5ivt()">Example 5</button>  
+       <input id="ExampleNum" type="text" style="width: 50px;height:35px;background-color: beige; font-size: 20px"  onclick="currentID()"/> 
+
+
+
        <br><br>
        <span style="font-size: 20px">Input two fixed points:<br> Focus 1 = </span>
        <span style="font-size: 32px">(</span> 
@@ -5718,7 +5725,7 @@ function writeText4(aa, bb){
 <div id="textonGrid" style="position: absolute; left:40px; top:100px; width:600px; height:200px; border-style: none;color:green; font-size:40px" ></div>
 
 
- <textarea  id ="TextAreaData"  style="position: absolute;top:1200px; height:300px; left: 10px; width:500px; color: black; font-size: 18px; background-color: white; border-style: solid; border-color:orange;" >
+ <textarea  id ="TextAreaData"  style="display:none; position: absolute;top:1200px; height:300px; left: 10px; width:500px; color: black; font-size: 18px; background-color: white; border-style: solid; border-color:orange;" >
 
 point1	-12	;	0		point1
 point2	-11.8	;	1.206003501	point2
@@ -5782,10 +5789,238 @@ point59	-11.3	;	-2.232400303	point59
 point60	-11.6	;	-1.698365227	point60
 point61	-11.8	;	-1.206003501	point61
 point62	-12	;	0		point62
-
+point63	-8.9	;	4.449375736487585	point63	
+point64	-8.8	;	4.509742540076736	point64
+point65	-8.7	;	4.56864312460494	point65
+point66	-8.6	;	4.626133494735221	point66
+point67	-8.5	;	4.682265595960048	point67
+point68	-8.4	;	4.737087712930803	point68
+point69	-8.3	;	4.790644818578994	point69
+point70	-8.2	;	4.842978881271776	point70
+point71	-8.1	;	4.894129136015925	point71
+point72	8.9	;	4.449375736487585	point72
+point73	8.8	;	4.509742540076736	point73
+point74	8.7	;	4.56864312460494	point74
+point75	8.6	;	4.626133494735221	point75
+point76	8.5	;	4.682265595960048	point76
+point77	8.4	;	4.737087712930803	point77
+point78	8.3	;	4.790644818578994	point78
+point79	8.2	;	4.842978881271776	point79
+point80	8.1	;	4.894129136015925	point80
 
 checkboxY19
 
 </textarea>
+
+
+ <textarea  id ="TextAreaData22"  style="display:none; position: absolute;top:1200px; height:300px; left: 10px; width:500px; color: black; font-size: 18px; background-color: white; border-style: solid; border-color:orange;" >
+
+1		point1	-10	;	0	point1
+2		point2	-9.8	;	1.193984925	point2
+3		point3	-9.6	;	1.68	point3
+4		point4	-9.4	;	2.047046653	point4
+5		point5	-9.2	;	2.351510153	point5
+6		point6	-9	;	2.615339366	point6
+7		point7	-8.8	;	2.849842101	point7
+8		point8	-8.6	;	3.061764197	point8
+9		point9	-8.4	;	3.255518392	point9
+10		point10	-8.2	;	3.434181125	point10
+11		point11	-8	;	3.6	point11
+12		point12	-7.8	;	3.754677083	point12
+13		point13	-7.6	;	3.899538434	point13
+14		point14	-7.4	;	4.035641213	point14
+15		point15	-7.2	;	4.163844377	point15
+16		point16	-7	;	4.284857057	point16
+17		point17	-6.8	;	4.399272667	point17
+18		point18	-6.6	;	4.507593593	point18
+19		point19	-6.4	;	4.610249451	point19
+20		point20	-6.2	;	4.707610859	point20
+21		point21	-6	;	4.8	point21
+22		point22	-5.8	;	4.887698845	point22
+23		point23	-5.6	;	4.970955643	point23
+24		point24	-5.4	;	5.049990099	point24
+25		point25	-5.2	;	5.124997561	point25
+26		point26	-5	;	5.196152423	point26
+27		point27	-4.8	;	5.263610928	point27
+28		point28	-4.6	;	5.327513491	point28
+29		point29	-4.4	;	5.387986637	point29
+30		point30	-4.2	;	5.445144626	point30
+31		point31	-4	;	5.499090834	point31
+32		point32	-3.8	;	5.549918918	point32
+33		point33	-3.6	;	5.597713819	point33
+34		point34	-3.4	;	5.642552614	point34
+35		point35	-3.2	;	5.684505256	point35
+36		point36	-3	;	5.723635209	point36
+37		point37	-2.8	;	5.76	point37
+38		point38	-2.6	;	5.793651698	point38
+39		point39	-2.4	;	5.824637328	point39
+40		point40	-2.2	;	5.852999231	point40
+41		point41	-2	;	5.878775383	point41
+42		point42	-1.8	;	5.901999661	point42
+43		point43	-1.6	;	5.922702086	point43
+44		point44	-1.4	;	5.940909021	point44
+45		point45	-1.2	;	5.95664335	point45
+46		point46	-1	;	5.969924623	point46
+47		point47	-0.8	;	5.980769181	point47
+48		point48	-0.6	;	5.989190262	point48
+49		point49	-0.4	;	5.995198078	point49
+50		point50	-0.2	;	5.99879988	point50
+51		point51	0.00	;	6	point51
+52		point52	0.2	;	5.99879988	point52
+53		point53	0.4	;	5.995198078	point53
+54		point54	0.6	;	5.989190262	point54
+55		point55	0.8	;	5.980769181	point55
+56		point56	1	;	5.969924623	point56
+57		point57	1.2	;	5.95664335	point57
+58		point58	1.4	;	5.940909021	point58
+59		point59	1.6	;	5.922702086	point59
+60		point60	1.8	;	5.901999661	point60
+61		point61	2	;	5.878775383	point61
+62		point62	2.2	;	5.852999231	point62
+63		point63	2.4	;	5.824637328	point63
+64		point64	2.6	;	5.793651698	point64
+65		point65	2.8	;	5.76	point65
+66		point66	3	;	5.723635209	point66
+67		point67	3.2	;	5.684505256	point67
+68		point68	3.4	;	5.642552614	point68
+69		point69	3.6	;	5.597713819	point69
+70		point70	3.8	;	5.549918918	point70
+71		point71	4	;	5.499090834	point71
+72		point72	4.2	;	5.445144626	point72
+73		point73	4.4	;	5.387986637	point73
+74		point74	4.6	;	5.327513491	point74
+75		point75	4.8	;	5.263610928	point75
+76		point76	5	;	5.196152423	point76
+77		point77	5.2	;	5.124997561	point77
+78		point78	5.4	;	5.049990099	point78
+79		point79	5.6	;	4.970955643	point79
+80		point80	5.8	;	4.887698845	point80
+81		point81	6	;	4.8	point81
+82		point82	6.2	;	4.707610859	point82
+83		point83	6.4	;	4.610249451	point83
+84		point84	6.6	;	4.507593593	point84
+85		point85	6.8	;	4.399272667	point85
+86		point86	7	;	4.284857057	point86
+87		point87	7.2	;	4.163844377	point87
+88		point88	7.4	;	4.035641213	point88
+89		point89	7.6	;	3.899538434	point89
+90		point90	7.8	;	3.754677083	point90
+91		point91	8	;	3.6	point91
+92		point92	8.2	;	3.434181125	point92
+93		point93	8.4	;	3.255518392	point93
+94		point94	8.6	;	3.061764197	point94
+95		point95	8.8	;	2.849842101	point95
+96		point96	9	;	2.615339366	point96
+97		point97	9.2	;	2.351510153	point97
+98		point98	9.4	;	2.047046653	point98
+99		point99	9.6	;	1.68	point99
+100		point100	9.8	;	1.193984925	point100
+101		point101	10	;	0.0000001896608183	point101
+102		point102	10	;	-0.000001896608183	point102
+103		point103	9.8	;	-1.193984925	point103
+104		point104	9.6	;	-1.68	point104
+105		point105	9.4	;	-2.047046653	point105
+106		point106	9.2	;	-2.351510153	point106
+107		point107	9	;	-2.615339366	point107
+108		point108	8.8	;	-2.849842101	point108
+109		point109	8.6	;	-3.061764197	point109
+110		point110	8.4	;	-3.255518392	point110
+111		point111	8.2	;	-3.434181125	point111
+112		point112	8	;	-3.6	point112
+113		point113	7.8	;	-3.754677083	point113
+114		point114	7.6	;	-3.899538434	point114
+115		point115	7.4	;	-4.035641213	point115
+116		point116	7.2	;	-4.163844377	point116
+117		point117	7	;	-4.284857057	point117
+118		point118	6.8	;	-4.399272667	point118
+119		point119	6.6	;	-4.507593593	point119
+120		point120	6.4	;	-4.610249451	point120
+121		point121	6.2	;	-4.707610859	point121
+122		point122	6	;	-4.8	point122
+123		point123	5.8	;	-4.887698845	point123
+124		point124	5.6	;	-4.970955643	point124
+125		point125	5.4	;	-5.049990099	point125
+126		point126	5.2	;	-5.124997561	point126
+127		point127	5	;	-5.196152423	point127
+128		point128	4.8	;	-5.263610928	point128
+129		point129	4.6	;	-5.327513491	point129
+130		point130	4.4	;	-5.387986637	point130
+131		point131	4.2	;	-5.445144626	point131
+132		point132	4	;	-5.499090834	point132
+133		point133	3.8	;	-5.549918918	point133
+134		point134	3.6	;	-5.597713819	point134
+135		point135	3.4	;	-5.642552614	point135
+136		point136	3.2	;	-5.684505256	point136
+137		point137	3	;	-5.723635209	point137
+138		point138	2.8	;	-5.76	point138
+139		point139	2.6	;	-5.793651698	point139
+140		point140	2.4	;	-5.824637328	point140
+141		point141	2.2	;	-5.852999231	point141
+142		point142	2	;	-5.878775383	point142
+143		point143	1.8	;	-5.901999661	point143
+144		point144	1.6	;	-5.922702086	point144
+145		point145	1.4	;	-5.940909021	point145
+146		point146	1.2	;	-5.95664335	point146
+147		point147	1	;	-5.969924623	point147
+148		point148	0.8	;	-5.980769181	point148
+149		point149	0.6	;	-5.989190262	point149
+150		point150	0.4	;	-5.995198078	point150
+151		point151	0.2	;	-5.99879988	point151
+152		point152	0.00	;	-6	point152
+153		point153	-0.2	;	-5.99879988	point153
+154		point154	-0.4	;	-5.995198078	point154
+155		point155	-0.6	;	-5.989190262	point155
+156		point156	-0.8	;	-5.980769181	point156
+157		point157	-1	;	-5.969924623	point157
+158		point158	-1.2	;	-5.95664335	point158
+159		point159	-1.4	;	-5.940909021	point159
+160		point160	-1.6	;	-5.922702086	point160
+161		point161	-1.8	;	-5.901999661	point161
+162		point162	-2	;	-5.878775383	point162
+163		point163	-2.2	;	-5.852999231	point163
+164		point164	-2.4	;	-5.824637328	point164
+165		point165	-2.6	;	-5.793651698	point165
+166		point166	-2.8	;	-5.76	point166
+167		point167	-3	;	-5.723635209	point167
+168		point168	-3.2	;	-5.684505256	point168
+169		point169	-3.4	;	-5.642552614	point169
+170		point170	-3.6	;	-5.597713819	point170
+171		point171	-3.8	;	-5.549918918	point171
+172		point172	-4	;	-5.499090834	point172
+173		point173	-4.2	;	-5.445144626	point173
+174		point174	-4.4	;	-5.387986637	point174
+175		point175	-4.6	;	-5.327513491	point175
+176		point176	-4.8	;	-5.263610928	point176
+177		point177	-5	;	-5.196152423	point177
+178		point178	-5.2	;	-5.124997561	point178
+179		point179	-5.4	;	-5.049990099	point179
+180		point180	-5.6	;	-4.970955643	point180
+181		point181	-5.8	;	-4.887698845	point181
+182		point182	-6	;	-4.8	point182
+183		point183	-6.2	;	-4.707610859	point183
+184		point184	-6.4	;	-4.610249451	point184
+185		point185	-6.6	;	-4.507593593	point185
+186		point186	-6.8	;	-4.399272667	point186
+187		point187	-7	;	-4.284857057	point187
+188		point188	-7.2	;	-4.163844377	point188
+189		point189	-7.4	;	-4.035641213	point189
+190		point190	-7.6	;	-3.899538434	point190
+191		point191	-7.8	;	-3.754677083	point191
+192		point192	-8	;	-3.6	point192
+193		point193	-8.2	;	-3.434181125	point193
+194		point194	-8.4	;	-3.255518392	point194
+195		point195	-8.6	;	-3.061764197	point195
+196		point196	-8.8	;	-2.849842101	point196
+197		point197	-9	;	-2.615339366	point197
+198		point198	-9.2	;	-2.351510153	point198
+199		point199	-9.4	;	-2.047046653	point199
+200		point200	-9.6	;	-1.68	point200
+201		point201	-9.8	;	-1.193984925	point201
+202		point202	-10	;	0	point202
+
+checkboxY19
+
+</textarea>
+
 
 

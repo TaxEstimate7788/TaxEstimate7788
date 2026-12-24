@@ -389,6 +389,7 @@
 
         keyboardlayoutMain('panel2');
         GraphingCalculator();
+        Example46();
         //findtangentline('1');
         //document.getElementById(' ').value  = ;
         //document.getElementById(' ').value  = ;
@@ -416,7 +417,7 @@
 
     document.onkeydown = convertEnterToTab;
 
-    function display(num) {
+    function display(num) {return;
         document.getElementById('StatImage').style.left = '20px';
 
         document.getElementById('StatImage').innerHTML = "";
@@ -877,10 +878,73 @@
  		
  
 
-<form id = "RightSideForm" method="post" action="" style=" position: absolute;left: 1370px;top: 10px; width: 620px; background-color: white">
+<form id = "RightSideForm" style=" position: absolute;left: 630px;top: 10px; width: 1000px; height:900px; overflow:scroll; background-color: white; border-style: solid; border-color: black;padding-left:40px">
     <div id="WarningShadingMode" style="display: none;height: 1px; font-size: 20px"></div>
     
  
+
+
+    <img src="doublearrowup.png" alt="blank" title="collapse panel" onclick="document.getElementById('panel1').style.height ='20px'"/> &nbsp;  &nbsp;  
+    <img src="doublearrowdown.png" alt="blank" title="expand panel"  onclick="document.getElementById('panel1').style.height='230px'"/>     		
+    <span  onmouseout="display2()" onmouseover="display('19')" >
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; point mode 
+    <input type="radio" name="graphmode" id ="graphingmodepoint" value= "pm" title=" Calculator makes graph by plotting only the points; this feature should be used to graph greatest integer function; Example: y = [[x]]." onclick="GraphingCalculator()" onmouseout="display2()" onmouseover="display('19')" />		
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; line mode
+    <input type="radio" name="graphmode" id ="graphingmodeline" value= "lm"  title=" Calculator makes graph by connecting dots with continuous lines or curves." onclick="GraphingCalculator()" checked     onmouseout="display2()" onmouseover="display('19')" />			
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+    </span> 
+    <input type="button" id ="xaxispilabel" value= "Labeling x- and y-axis Options" style="color: black; font-family: black; 
+        font-weight: bold;"  title="Lable x-axis with multiples of &pi; " onclick="document.getElementById('graphOptions').style.display ='inline-block'" onmouseout="display2()" onmouseover="display('')" />			
+    <br/>  <br/><br/>
+    
+    <div id="graphOptions"  style="display: none; width:590px; overflow:scroll">
+    <div  style="width:550px; border-style: solid;border-color: black">
+        Label x-axis with real numbers: <input id="labelxaxisreal" type="checkbox" onclick="GraphingCalculator()"  checked/>on/off<br><br>
+        Label y-axis with real numbers: <input id="labelyaxisreal" type="checkbox" onclick="GraphingCalculator()"  checked/>on/off<br><br>
+        
+        Label x-axis with multiples of &pi;: <input id="labelxaxispi" type="checkbox" onclick="GraphingCalculator()"  />on/off<br>
+        Input increment of &pi; for x-axis = 
+                <input id = "XaxisPiStepsize" type="text" size="5" value="&pi;/2" onclick="currentID()" 		
+                style=" height: 20px;  width:100px; color: black; font-family: black; font-weight: bold; font-size: 14px; background-color: beige;" 		
+                autocomplete="off"/>	
+        <br><br>
+        Label y-axis with multiples of &pi;: <input id="labelyaxispi" type="checkbox" onclick="GraphingCalculator()"  />on/off<br>
+        Input increment of &pi; for y-axis = 
+                <input id = "YaxisPiStepsize" type="text" size="5" value="&pi;/2" onclick="currentID()" 		
+                style=" height: 20px;  width:100px; color: black; font-family: black; font-weight: bold; font-size: 14px; background-color: beige;" 		
+                autocomplete="off"/>	
+     
+        <br>
+        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi()"   class ="btsred" style="height: 30px;  border-style: solid; 
+                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
+                        font-weight: bold; font-size: 20px;">&pi;</button>		
+        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi2()"   class ="btsred" style="height: 30px;  border-style: solid; 
+                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
+                        font-weight: bold; font-size: 20px;">&pi;/2</button>	
+        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi3()"   class ="btsred" style="height: 30px;  border-style: solid; 
+                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
+                        font-weight: bold; font-size: 20px;">&pi;/3</button>		
+        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi4()"   class ="btsred" style="height: 30px;  border-style: solid; 
+                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
+                        font-weight: bold; font-size: 20px;">&pi;/4</button>		
+        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi6()"   class ="btsred" style="height: 30px;  border-style: solid; 
+                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
+                        font-weight: bold; font-size: 20px;">&pi;/6</button>		
+        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi12()"   class ="btsred" style="height: 30px;  border-style: solid; 
+                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
+                        font-weight: bold; font-size: 20px;">&pi;/12</button>		
+             
+         <br>
+        Example: Increment = &pi;/2 &rArr; axis will have:  ....,-2&pi;,-3&pi;/2,-&pi;/2,0,&pi;/2,&pi;,3&pi;/2,2&pi;,... 
+    
+        <br><br>
+        <button onclick="GraphingCalculator()"  type="button" style ="text-align: center; height: 30px; width: 100px;background-color: #ffd800; font-size: 20px">Submit</button>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+        <button onclick="document.getElementById('graphOptions').style.height ='1px'"  type="button" style ="text-align: center; height: 30px; width: 100px;background-color: #ffd800; font-size: 20px">close</button>
+    </div>
+    
+    </div>
+
     
     
     <div id="panel1" style="background-color: white;  width: 610px; height: 600px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid"  >		
@@ -1438,7 +1502,7 @@
         <span style="font-size: x-large" title="checkbox must be checked in order to plot points."    >Plotting Points on Cartesian Plane 
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         <input id="checkboxCartesianPoints"  type="checkbox" checked  class="btsblue"  onclick=" GraphingCalculator()" />		
-          on/off2 
+          on/off
         </span>
         <br> 
         Point Size:
@@ -2961,66 +3025,7 @@
             <br><br> <br><br> <br><br>  
         </div>
     
-    <img src="doublearrowup.png" alt="blank" title="collapse panel" onclick="document.getElementById('panel1').style.height ='20px'"/> &nbsp;  &nbsp;  
-    <img src="doublearrowdown.png" alt="blank" title="expand panel"  onclick="document.getElementById('panel1').style.height='230px'"/>     		
-    <span  onmouseout="display2()" onmouseover="display('19')" >
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; point mode 
-    <input type="radio" name="graphmode" id ="graphingmodepoint" value= "pm" title=" Calculator makes graph by plotting only the points; this feature should be used to graph greatest integer function; Example: y = [[x]]." onclick="GraphingCalculator()" onmouseout="display2()" onmouseover="display('19')" />		
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; line mode
-    <input type="radio" name="graphmode" id ="graphingmodeline" value= "lm"  title=" Calculator makes graph by connecting dots with continuous lines or curves." onclick="GraphingCalculator()" checked     onmouseout="display2()" onmouseover="display('19')" />			
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-    </span> 
-    <input type="button" id ="xaxispilabel" value= "Labeling x- and y-axis Options" style="color: black; font-family: black; 
-        font-weight: bold;"  title="Lable x-axis with multiples of &pi; " onclick="document.getElementById('graphOptions').style.display ='inline-block'" onmouseout="display2()" onmouseover="display('')" />			
-    <br/>  <br/><br/>
-    
-    <div id="graphOptions"  style="display: none; width:590px; overflow:scroll">
-    <div  style="width:550px; border-style: solid;border-color: black">
-        Label x-axis with real numbers: <input id="labelxaxisreal" type="checkbox" onclick="GraphingCalculator()"  checked/>on/off<br><br>
-        Label y-axis with real numbers: <input id="labelyaxisreal" type="checkbox" onclick="GraphingCalculator()"  checked/>on/off<br><br>
-        
-        Label x-axis with multiples of &pi;: <input id="labelxaxispi" type="checkbox" onclick="GraphingCalculator()"  />on/off<br>
-        Input increment of &pi; for x-axis = 
-                <input id = "XaxisPiStepsize" type="text" size="5" value="&pi;/2" onclick="currentID()" 		
-                style=" height: 20px;  width:100px; color: black; font-family: black; font-weight: bold; font-size: 14px; background-color: beige;" 		
-                autocomplete="off"/>	
-        <br><br>
-        Label y-axis with multiples of &pi;: <input id="labelyaxispi" type="checkbox" onclick="GraphingCalculator()"  />on/off<br>
-        Input increment of &pi; for y-axis = 
-                <input id = "YaxisPiStepsize" type="text" size="5" value="&pi;/2" onclick="currentID()" 		
-                style=" height: 20px;  width:100px; color: black; font-family: black; font-weight: bold; font-size: 14px; background-color: beige;" 		
-                autocomplete="off"/>	
-     
-        <br>
-        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi()"   class ="btsred" style="height: 30px;  border-style: solid; 
-                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
-                        font-weight: bold; font-size: 20px;">&pi;</button>		
-        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi2()"   class ="btsred" style="height: 30px;  border-style: solid; 
-                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
-                        font-weight: bold; font-size: 20px;">&pi;/2</button>	
-        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi3()"   class ="btsred" style="height: 30px;  border-style: solid; 
-                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
-                        font-weight: bold; font-size: 20px;">&pi;/3</button>		
-        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi4()"   class ="btsred" style="height: 30px;  border-style: solid; 
-                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
-                        font-weight: bold; font-size: 20px;">&pi;/4</button>		
-        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi6()"   class ="btsred" style="height: 30px;  border-style: solid; 
-                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
-                        font-weight: bold; font-size: 20px;">&pi;/6</button>		
-        <button type="button" title="&pi; = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" onclick="pi12()"   class ="btsred" style="height: 30px;  border-style: solid; 
-                        background-color: #eae6e0;border-color: black; text-align: center;  width:50px; color: black; font-family: black; 
-                        font-weight: bold; font-size: 20px;">&pi;/12</button>		
-             
-         <br>
-        Example: Increment = &pi;/2 &rArr; axis will have:  ....,-2&pi;,-3&pi;/2,-&pi;/2,0,&pi;/2,&pi;,3&pi;/2,2&pi;,... 
-    
-        <br><br>
-        <button onclick="GraphingCalculator()"  type="button" style ="text-align: center; height: 30px; width: 100px;background-color: #ffd800; font-size: 20px">Submit</button>
-        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-        <button onclick="document.getElementById('graphOptions').style.height ='1px'"  type="button" style ="text-align: center; height: 30px; width: 100px;background-color: #ffd800; font-size: 20px">close</button>
-    </div>
-    
-    </div>
+
     
     <!--keyboard  -->
     <input type="button" value="Show Keypad (KP)"  style="background-color: #eae6e0;color: green;font-size:25px" onclick="document.getElementById('panel2').style.display = 'inline-block';"/>
@@ -3893,7 +3898,7 @@ function deltachange55(num){
 
 function deltachange22(num){
 
-   var cc = parseFloat(document.getElementById('limitvalue2').value);
+   var cc = parseFloat(FindValue(document.getElementById('limitvalue2').value));
    var xx = cc + num;
    document.getElementById('deltaX').value = expandExponential(xx);
 
@@ -3903,20 +3908,28 @@ function deltachange22(num){
 }
 
 
+function deltachange77(num){
+   document.getElementById('limitvalue2').value = num;
+
+}
+
+
 
 </script>
 
+<form id = "RightSideForm22" method="post" action="" style="padding-left:10px; position: absolute;left: 620px;top: 10px; width: 1200px;height: 1000px;overflow: scroll ;background-color: white;border-style: solid;border-color: black">
 
-<form id = "RightSideForm22" method="post" action="" style="padding-left:10px; position: absolute;left: 610px;top: 10px; width: 1500px;height: 740px;overflow: scroll ;background-color: white;border-style: solid;border-color: black">
-<span style="font-size: 24px; color: #ff6a00" onmouseout="display2()" onmouseover="display('33')">Derivative of <i>f</i> at x = c</span>
-    <br>     <br> 	
-		
-    <input id = "" type= "button"  value="Expand panel" onclick="OpenRightSideForm22(1)" style="height:30px; width:auto; font-size:20px; background-color:greenyellow" >
-
-    <input id = "" type= "button"  value="Minimize panel" onclick="OpenRightSideForm22(2)" style="height:30px; width:auto; font-size:20px; background-color:greenyellow" >
+    <button type="button" onclick ="document.getElementById('RightSideForm22').style.height='1200px'; document.getElementById('RightSideForm22').style.width='1200px'" 
+style="height:35px; font-size:20px; background-color: greenyellow"> Show </button>   
+    
+<button type="button"  onclick="document.getElementById('RightSideForm22').style.height='50px'; document.getElementById('RightSideForm22').style.width='100px'" 
+style="height:35px; font-size:20px; background-color: greenyellow">
+Hide</button>  
 
 
     <br>     <br> 		
+<span style="font-size: 32px; color: black" onmouseout="display2()" onmouseover="display('33')">Derivative of <i>f</i> at x = c</span>
+    <br>     <br> 	
 	
 <div id="panellimit"  style="   "  >		
     <img src="derivativedefinition3B.png" alt="blank" />
@@ -3927,11 +3940,14 @@ function deltachange22(num){
         <button type="button" onclick="Example47()">Example 2</button>    
         <button type="button" onclick="Example48()">Example 3</button>    
         <button type="button" onclick="Example49()">Example 4</button>    
-        <button type="button" onclick="Example50()">Example 5</button>    
+        <button type="button" onclick="Example50()">Example 5</button>  
+        <button type="button" onclick="Example51()">Example 6</button>  
+
+  
         <br><br>
-        <span style="font-size: 20px">Input function f(x) = <input id="LimitFunction2" type="text" style="width: 300px;height:30px; background-color: beige; font-size: 18px"  onclick="currentID()"/></span> 
+        <span style="font-size: 24px">Input function f(x) = <input id="LimitFunction2" type="text" style="width: 300px;height:30px; background-color: beige; font-size: 18px"  onclick="currentID()"/></span> 
         <br><br>
-        <span style="font-size: 20px">Input value of <i>c</i> = 
+        <span style="font-size: 24px">Input value of <i>c</i> = 
            <input id="limitvalue2" type="text" style="width: 100px;height:30px;background-color: beige; font-size: 18px"  onclick="currentID()" oninput="xplusc()"/>
         <input type="button" value= "&uarr;" style="height: 30px; width: 30px;  		
                     background-color:   #b6ff00;" onclick ="deltachange55('1')"/>				
@@ -3940,8 +3956,33 @@ function deltachange22(num){
                    background-color:   #b6ff00;" onclick ="deltachange55('2')"/>
  
         </span>    
+
+        <button type="button" style="height: 35px; width: auto; 
+                    background-color:   #b6ff00;" onclick ="deltachange77('π/6')"/>	π/6</button>    
+        <button type="button" style="height: 35px; width: auto;  		
+                    background-color:   #b6ff00;" onclick ="deltachange77('π/4')"/>	π/4</button>    
+        <button type="button" style="height: 35px; width: auto;  		
+                    background-color:   #b6ff00;" onclick ="deltachange77('π/3')"/>	π/3</button>    
+        <button type="button" style="height: 35px; width: auto;  		
+                    background-color:   #b6ff00;" onclick ="deltachange77('π/2')"/>	π/2</button>    
+        <button type="button" style="height: 35px; width: auto;  		
+                    background-color:   #b6ff00;" onclick ="deltachange77('2π/3')"/>	2π/3</button>    
+        <button type="button" style="height: 35px; width: auto;  	
+
+                    background-color:   #b6ff00;" onclick ="deltachange77('3π/4')"/>	3π/4</button>    
+        <button type="button" style="height: 35px; width: auto;  		
+                    background-color:   #b6ff00;" onclick ="deltachange77('5π/6')"/>	5π/6</button>    
+
+        <button type="button" style="height: 35px; width: auto;  		
+                    background-color:   #b6ff00;" onclick ="deltachange77('π')"/> π</button>    
+        &nbsp;&nbsp;
+        <a href="https://taxestimate7788.github.io/TaxEstimate7788/TrigonometryFormulas.html" target="TrigonometryTable of values" >Trigonometry table of values</a>         
+
+
+
+
         <br><br>       
-        <span style="font-size: 20px">Input x (near c) = <input id="deltaX" type="text" style="width: 200px;height:30px;background-color: beige; font-size: 18px"  onclick="currentID()"/> 
+        <span style="font-size: 24px">Input x (near c) = <input id="deltaX" type="text" style="width: 200px;height:30px;background-color: beige; font-size: 18px"  onclick="currentID()"/> 
         </span>
         <input type="button" value= "&uarr;" style="height: 30px; width: 30px;  		
                     background-color:   #b6ff00;" onclick ="deltachange('1')"/>				
@@ -3950,7 +3991,7 @@ function deltachange22(num){
                    background-color:   #b6ff00;" onclick ="deltachange('2')"/>
 
         &nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp; 
-        <span style="font-size: 20px">x increment = <input id="deltaXincrement" value="0.1" type="text" style="width: 50px;height:30px;background-color: beige; font-size: 14px"  onclick="currentID()"/> 
+        <span style="font-size: 24px">x increment = <input id="deltaXincrement" value="0.1" type="text" style="width: 50px;height:30px;background-color: beige; font-size: 14px"  onclick="currentID()"/> 
         </span>
         <br> 
         <span style="font-size: 14px">(click on arrow to increase/decrease x)	</span>	
@@ -3962,7 +4003,7 @@ function deltachange22(num){
     <br><br> 
 
 
-<span style="font-size: 20px">x - c = </span>
+<span style="font-size: 24px">|x - c| = </span>
 
 <input id="deltaX3" value="1"  type="button" style="width: auto;height:30px;background-color: greenyellow; font-size: 24px"  onclick="deltachange22(1)"/>&nbsp;
 
@@ -3976,9 +4017,15 @@ function deltachange22(num){
 
 <input id="deltaX8" value="0.00001"  type="button" style="width: auto;height:30px;background-color: greenyellow; font-size: 24px"  onclick="deltachange22(0.00001)"/>&nbsp;
 
-<input id="deltaX9" value="0.000001"  type="button" style="width: auto;height:30px;background-color: greenyellow; font-size: 24px"  onclick="deltachange22(0.000001)"/>&nbsp;
+(<span style="font-size: 24px">distance between x and c = </span>)
+
 <br>
-<span style="font-size: 20px">x - c = </span>
+<span style="font-size: 24px">|x - c| = </span>
+
+<input id="deltaX9" value="0.000001"  type="button" style="width: auto;height:30px;background-color: greenyellow; font-size: 24px"  
+onclick="deltachange22(0.000001)"/>&nbsp;
+
+
 <input id="deltaX10" value="0.0000001"  type="button" style="width: auto;height:30px;background-color: greenyellow; font-size: 24px"  onclick="deltachange22(0.0000001)"/>&nbsp;
 
 <input id="deltaX11" value="0.00000001"  type="button" style="width: auto;height:30px;background-color: greenyellow; font-size: 24px"  onclick="deltachange22(0.00000001)"/>&nbsp;
@@ -4118,7 +4165,7 @@ function deltachange22(num){
 </div>		
 
  		
-<div style="position: absolute; left: 10px; top: 630px;   width:560px; height: 120px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; " >		
+<div style="position: absolute; left: 10px; top: 630px;   width:560px; height: 250px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; " >		
     <table>
         <tr>
             <td>
@@ -4279,7 +4326,20 @@ function deltachange22(num){
             
     <button type="button"  title="When mouse is clicked over chart area, location of mouse will be recorded. " style="background-color: #00ff90 ; border: 0"><i>i</i></button>		
 
-    <br/><br/>
+       		
+
+<br><br>
+<input type="button" value= "&#8658;" style="display:none; top: 250px; left: 575px;height: 30px; width: 30px;  background-color: #b6ff00; text-align: left" onclick="movepanel(1)"/><span style="display:none; font-size: large">Move panel left/right</span> 	
+&nbsp;	&nbsp;&nbsp;&nbsp;
+<input type="button" value= "&#8656;"    title="move panel" class="submit" style="display:none;  top: 250px; left: 575px;height: 30px; width: 30px;  background-color: #b6ff00; text-align: left" onclick="movepanel(2)"/><span style="display:none; font-size: large">Move panel left/right</span> 		
+
+<br>
+<input type="button" value= "T"    title="move panel" class="submit" style=" top: 250px; left: 575px;height: 30px; width: 30px;  background-color: #b6ff00; text-align: left" onclick="writetextongrid()"/><span style="font-size: large">Text on grid</span> 	
+	
+
+    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>
+    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>
+    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>    <br/><br/>
 		       		
 
 

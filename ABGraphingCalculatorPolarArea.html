@@ -890,24 +890,10 @@ function showingPanel(num){
 
 </script>
 
-<div style="position: absolute;left: 610px; top: 10px; width: 600px; height:50px; background-color: white; ">
-
-<input type="button" value= "Cartesian Graphs"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showingPanel(3)"/>
-
-<input type="button" value= "Parametric Graphs"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showingPanel(4)"/>
-	    
-<input type="button" value= "Polar Graphs and Points"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showingPanel(1)"/>
-
-<input type="button" value= "Area of Polar Region"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showingPanel(2)"/>
-
-
-
-
-</div>
 
 
  
-<div id="MainDivPolar11"  style="position: absolute;left: 4070px; width: 1200px; height: 1200px; top:50px; overflow:scroll;border-style: solid; border-color: black" >
+<div id="MainDivPolar11"  style="position: absolute;left: 670px; width: 1100px; height: 950px; top:60px; overflow:scroll;border-style: solid; border-color: black" >
 <h1>Polar Points and Polar Equations </h1>
 
 <!--- Polar Graphs  --->
@@ -1458,8 +1444,10 @@ function PolarEquationLabel11(id){
 
 
 
-<form id = "RightSideForm" style="position: absolute;left: 1370px;top: 50px; width: 1000px; height:1100px; background-color: white; overflow:scroll">
-<div id="WarningShadingMode" style="display:none; height: 1px; font-size: 20px"></div>
+<form id = "RightSideForm" method="post" action="" style=" position: absolute;left: 670px;top: 80px; width: 1000px; background-color: white; height: 900px; overflow:scroll ">
+    <div id="WarningShadingMode" style="display:none; height: 1px; font-size: 20px"></div>
+
+
 
 
 <div id="panel1" style="background-color: white;  width: 1000px; height: 1000px; padding: 5px; overflow-x: hidden;  overflow-y: scroll; border-style: solid"  >		
@@ -2422,12 +2410,20 @@ function PolarGraphs11(){
 }
 </script>
 
-<form id = "RightSideForm22" method="post" action="" style=" font-size: 20px;padding-left: 20px;position: absolute;height: 750px;left: 610px;top: 50px; width: 1000px;overflow: scroll; background-color: white;border-style: solid;border-color: black">
 
+
+
+<form id = "RightSideForm22" method="post" action="" style=" padding-left: 40px;position: absolute;height: 1000px;left: 610px;top: 60px; width: 1200px;overflow: scroll; background-color: white;border-style: solid;border-color: black">
+
+    <button type="button" onclick ="document.getElementById('RightSideForm22').style.height='1200px'; document.getElementById('RightSideForm22').style.width='1200px'" 
+style="height:35px; font-size:20px; background-color: greenyellow"> Show </button>   
+    
+<button type="button"  onclick="document.getElementById('RightSideForm22').style.height='50px'; document.getElementById('RightSideForm22').style.width='100px'" 
+style="height:35px; font-size:20px; background-color: greenyellow">
+Hide</button>  
+    <br>
 <span style="font-size: 24px; color: #ff6a00">Area of Polar Region</span>
-<input type="button" value= "Expand Panel"    title="" style="top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="document.getElementById('RightSideForm22').style.height = '1000px';document.getElementById('RightSideForm22').style.width = '1400px' "/>		
-
-<input type="button" value= "Minimize Panel"    title="" style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="document.getElementById('RightSideForm22').style.height = '750px'"/>
+    <br><br>
 
 
 
@@ -2633,7 +2629,10 @@ black;  font-weight: bold"  onclick="currentID()"/>
 
 </div>		
 
-<div id="polarareadiv789" style="position: absolute; left: 10px; top: 635px;   width:560px; height: 130px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 14px; border-style: solid; border-color: black; padding:10px" >		
+<div id="polarareadiv789" style="position: absolute; left: 10px; top: 635px;   width:560px; height: 130px; overflow-y: scroll; color: black; font-family: black; font-weight: bold; font-size: 24px; border-style: solid; border-color: black; padding:10px" >	
+
+<span style="left: 8px; top:-10px; font-size: 24px">&Delta;&theta; = <i>i</i>th central angle = (β - α)/n =  </span>
+<span id="sumofareasdeltatheta" style="left: 8px; top:-10px; font-size: 24px">i = 1 </span>
 
 </div>	
 
@@ -3810,7 +3809,7 @@ black;  font-weight: bold"  onclick="currentID()"/>
 </iframe>
 
 
-<div style=" position: absolute; top: 10px; left: 3740px; height: 500px; width: 30px;  background-color:  white; color: #0026ff ">
+<div style=" position: absolute; top: 10px; left: 577px; height: 500px; width: 30px;  background-color:  white; color: #0026ff ">
 <button type="button"  title="Reset viewing window"  style=" top: 10px; left: 575px; height: 30px; width: 30px;  background-color:  #eae6e0; color: #0026ff " onclick="MainView()"><img src="homeicon.png" alt="Blank Image"/></button>
 
 <input type="button" value= "&uarr;" title="move up (viewing window)"  style=" top: 40px; left: 575px; height: 30px; width: 30px;  background-color: #eae6e0; " onclick="MoveUp()"/>		
@@ -3842,7 +3841,7 @@ black;  font-weight: bold"  onclick="currentID()"/>
 
 </div>
 
-<div id="sumofareas" style="display:none;  position: absolute;width: 580px; top:50px;left: 30px;color: black;font-size: 24px;text-align: left" >
+<div id="sumofareas" style="display:none;  position: absolute;width: 580px; top:120px;left: 30px;color: black;font-size: 24px;text-align: left" >
 <br><br>
 <span style="left: 8px; top:-10px; font-size: 24px"><i>r</i>(&theta;) = <i>r</i>(t) =  </span>
 <span id="sumofareaspolarfunction" style="left: 8px; top:-10px; font-size: 24px">r(t) </span>
@@ -3860,11 +3859,11 @@ black;  font-weight: bold"  onclick="currentID()"/>
 
 <br>
 
-<span style="left: 8px; top:-10px; font-size: 24px">&Delta;&theta; = <i>i</i>th central angle = (β - α)/n =  </span>
-<span id="sumofareasdeltatheta" style="left: 8px; top:-10px; font-size: 24px">i = 1 </span>
 
 
 </div>
+
+
 <input type="text" value= "22" id="storge22"   style="display: none; top: 250px; left: 575px;height: 30px; width: 30px;  background-color: #b6ff00; text-align: left" onclick="changeNumSegments(2)"/>	
 
 <input type="text" value= "33" id="storge33"   style="display: none;  top: 250px; left: 575px;height: 30px; width: 30px;  background-color: #b6ff00; text-align: left" onclick="changeNumSegments(2)"/>	
@@ -3884,7 +3883,7 @@ black;  font-weight: bold"  onclick="currentID()"/>
 <input type="hidden" value= "" id="acrdata10"   title="Decrease number of segments." class="submit" style=" top: 250px; left: 575px;height: 30px; width: 30px;  background-color: #b6ff00; text-align: left" onclick="changeNumSegments(2)"/>	
 
 
-<div id="DivEndPoints"    style="position: absolute;width: 580px; top:1000px;left: 10px;color: black;font-size: 18px;text-align: left" >		
+<div id="DivEndPoints"    style="position: absolute;width: 580px; top:1000px;left: 10px;color: black;font-size: 18px;text-align: left;height:10px; overflow: scroll" >		
 asdfffffff
 </div>
 
@@ -3892,10 +3891,10 @@ asdfffffff
 
 
 <br/><br/>
-<div id = "ParametricGraphsMain" style="position:absolute; left:7000px; width: 1000px; height: 1000px; top:50px" >
+<div id = "ParametricGraphsMain" style="position:absolute; left:6000px; width: 1000px; height: 950px; top:60px" >
 
 <div style="width: 900px; height: 90px; background-color: rgba(230, 247, 251, 0.74); border-style: solid; border-color: black"  onmouseout="display2()" onmouseover="display('24')" >
-   <span style="font-size: x-large"  >Parametric Equations     Cartesian Graphs </span>   
+   <span style="font-size: x-large"  >Parametric Equations</span>   
 
     <span title="Checkbox must be checked in order to do graphing of parametric equations." style="font-size: x-large">    
     <input id="ParametricEquationsOnOff"   type="checkbox" checked  onclick=" GraphingCalculator()"/>		
@@ -3926,7 +3925,7 @@ asdfffffff
     <input type="button" value="Example 5"    style="width:100px; height:30px; font-size: 18px; background-color:  "  onclick="ParametricExample55()"/>		
     <input type="button" value="Example 6"    style="width:100px; height:30px; font-size: 18px; background-color:  "  onclick="ParametricExample66()"/>		
 
-ParametricTable
+
 
 </div>
 
@@ -3978,6 +3977,20 @@ ParametricTable
 
 
 
+<div style="position: absolute;left: 610px; top: 10px; width: 600px; height:50px; background-color: white; ">
+
+<input type="button" value= "Cartesian Graphs"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showingPanel(3)"/>
+
+<input type="button" value= "Parametric Graphs"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showingPanel(4)"/>
+	    
+<input type="button" value= "Polar Graphs and Points"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showingPanel(1)"/>
+
+<input type="button" value= "Area of Polar Region"    style=" top: 250px; left: 575px;height: 30px; width: auto;  background-color: #b6ff00; text-align: left" onclick="showingPanel(2)"/>
+
+
+
+
+</div>
 
 
 
