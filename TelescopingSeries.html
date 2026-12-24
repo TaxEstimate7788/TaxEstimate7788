@@ -1,0 +1,4866 @@
+﻿<!DOCtype html>		
+ 		
+<html lang="en">		
+    <head>		
+        <META HTTP-EQUIV="Pragma" CONTENT="no-cache">		
+ 		
+        <meta charset="utf-8" />		
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">		
+        <meta name="viewport" content="width=device-width, initial-scale=0.55, maximum-scale=1, user-scalable=0"/> 	
+ 		
+        <title>Telescoping Series - Infinite Series</title>		
+        <link rel="stylesheet" type="text/css" href="StyleSheet1.css">	
+    <script type="text/javascript" src="keyboard.js" ></script>		
+    <script type="text/javascript" src="AMathFunctions8.js" ></script>
+    <script type="text/javascript" src="FactorPolyProgram.js" ></script>
+    <script type="text/javascript" src="CalculusFunctions.js" ></script>
+    <script type="text/javascript" src="CommonFunctionsList1.js" ></script>
+    <script type="text/javascript" src="StatisticsFunctions.js" ></script>
+    <script type="text/javascript" src="MatrixPrograms.js" ></script>
+    <script type="text/javascript" src="Evaluator.js" ></script>        
+
+    <script type="text/javascript">
+    //<script src="http://ajax.aspnetcdn.com/ajax/jquery/jquery-1.8.0.js" type="text/javascript"><script> 
+    </script> 
+    <script type="text/javascript">
+
+    function SubmitButton() {
+        SimplifyPolyExpr();
+    }
+
+
+    /*------------------------------------------------------------------------------
+    * NAME       : display
+    * PURPOSE    : Displays image of examples of how to input
+    * PARAMETERS : numerical value
+    * RETURNS    : image
+    *----------------------------------------------------------------------------*/
+    function display(casenum) {
+        document.getElementById('DisplayImage').style.display = 'inline-block';
+        document.getElementById('DisplayImage').innerHTML = "";
+        if (casenum == 1) {
+            var img = document.createElement('img');
+            img.src = "simplifypolyexpr.png";
+            document.getElementById('DisplayImage').appendChild(img);
+            return;
+        }
+
+    }
+
+    /*------------------------------------------------------------------------------
+    * NAME       : display2
+    * PURPOSE    : Removes image of examples of how to input
+    * PARAMETERS : numerical value
+    * RETURNS    : 
+    *----------------------------------------------------------------------------*/
+    function display2(casenum) {
+        document.getElementById('DisplayImage').style.display = 'none';
+    }
+
+
+    function currentID() {
+        var selected = document.activeElement;
+        //alert(selected.id);
+        document.getElementById('CurrentFocusID').value = selected.id;
+    }
+
+
+    function ClearrrBox() {
+        var boxname = document.getElementById('CurrentFocusID').value;
+        document.getElementById(boxname).value = '';
+    }
+
+
+
+    function showExample(num) {
+        document.getElementById("NormalImage").innerHTML = '';
+        document.getElementById('NormalImage').style.left = '200px';
+        var img = document.createElement('img');
+        img.src = "zpolyoper" + num + ".png";
+        document.getElementById('NormalImage').appendChild(img);
+    }
+
+
+</script>  
+
+
+<script type="text/javascript">
+     function PolyLongDivision(){dividing
+            displaydiv('2');
+            document.getElementById('outputdiv2').innerHTML = '';
+            var res4 = DividePoly2(poly1, poly2);
+
+            return;
+            //var ifrm = document.getElementById('outputdiv1');
+            //ifrm = (ifrm.contentWindow) ? ifrm.contentWindow : (ifrm.contentDocument.document) ? ifrm.contentDocument.document : ifrm.contentDocument;
+            //ifrm.document.open();
+            //ifrm.document.write('<span style="font-size: x-large; ">Division of Polynomials:</span><br><br>');
+            var text = 'Division of Polynomials:';
+            document.getElementById('outputdiv2').innerHTML = '<br><br>' + text + '<br><br>';
+
+            text = "Input:<br> (" + poly1Temp + ")/(" + poly2Temp + ")";
+            //ifrm.document.write('<span style="font-size: large; ">' + text + '</span><br><br>');
+            document.getElementById('outputdiv2').innerHTML += text + '<br><br>';
+            //ifrm.document.write('<span style="font-size: large; ">Result: <br> ' + res4 + '</span><br><br>');
+            //ifrm.document.close();
+            document.getElementById('outputdiv2').innerHTML += res4 + '<br><br>';
+        }
+
+
+
+
+    function OperationsRational11(num1, den1, num2, den2, sign) {
+        if (sign == '÷') {
+            sign = '*';
+            var ht = den2;
+            den2 = num2;
+            num2 = ht;
+        }
+
+        var poly1g = AddPolynomial(num1, "0x^0");
+        var poly2g = AddPolynomial(num2, "0x^0");
+        var poly3g = AddPolynomial(den1, "0x^0");
+        var poly4g = AddPolynomial(den2, "0x^0");
+
+        if (sign == '*') {
+
+            var pp1 = MultiplyPoly2(poly1g, poly2g, "2");
+            var pp2 = MultiplyPoly2(poly3g, poly4g, "2");
+
+            var result = pp1 + ';;;' + pp2;
+        }
+
+        else if (sign == '+' || sign == '-') {
+            //for addition and subtraction
+            var pp1 = MultiplyPoly2(poly1g, poly4g, "2");
+            var pp2 = MultiplyPoly2(poly3g, poly2g, "2");
+            var pp3 = MultiplyPoly2(poly3g, poly4g, "2");
+
+            if (sign == '+') {
+                var sum1 = AddPolynomial(pp1, pp2);
+            }
+            if (sign == '-') {
+                var sum1 = SubtractPolynomial(pp1, pp2);
+            }
+
+            var result = sum1 + ';;;' + pp3;
+
+            //alert('result22222222 = ' + result);
+        }
+
+        //alert('result111111 = ' + result);
+        return result;
+    }
+
+    function OperationsRational22(num1, den1, num2, den2, num3, den3, sign1, sign2) {
+        if (sign1 == '÷') {
+            sign1 = '*';
+            var ht = num2;
+            num2 = den2;
+            den2 = ht;
+        }
+        if (sign2 == '÷') {
+            sign2 = '*';
+            var ht = num3;
+            num3 = den3;
+            den3 = ht;
+        }
+
+        var num1 = AddPolynomial(num1, "0x^0");
+        var num2 = AddPolynomial(num2, "0x^0");
+        var num3 = AddPolynomial(num3, "0x^0");
+        var den1 = AddPolynomial(den1, "0x^0");
+        var den2 = AddPolynomial(den2, "0x^0");
+        var den3 = AddPolynomial(den3, "0x^0");
+
+
+        if (sign1 != '*' && sign2 == '*') {
+            var pp1 = OperationsRational11(num2, den2, num3, den3, sign1);
+            var pp1bb = pp1.split(';;;');
+            var pp2 = OperationsRational11(pp1bb[0], pp1bb[1], num1, den1, sign2);
+            var result = pp2;
+        }
+        else {
+            var pp1 = OperationsRational11(num1, den1, num2, den2, sign1);
+            var pp1bb = pp1.split(';;;');
+            var pp2 = OperationsRational11(pp1bb[0], pp1bb[1], num3, den3, sign2);
+            var result = pp2;
+        }
+
+        return result;
+    }
+
+    function displaydiv(num) {
+        document.getElementById('outputdiv1').style.display = 'none';
+        document.getElementById('outputdiv2').style.display = 'none';
+        document.getElementById('outputdiv3').style.display = 'none';
+        document.getElementById('outputdiv4').style.display = 'none';
+        document.getElementById('outputdiv5').style.display = 'none';
+
+        document.getElementById('outputdiv' + num).style.display = 'inline-block';
+    }
+
+
+    function RREFLink() {
+        window.open("../Matrix/MatrixMain.cshtml", "Matrix");
+    }
+
+    function SimplifyPolyExpr() {
+
+        displaydiv('2');
+        document.getElementById('outputdiv2').innerHTML = '';
+        var divisionsymbol = String.fromCharCode(247);
+        var poly1 = document.getElementById('box77').value;
+        poly1 = convertCommonExponent(poly1);
+        while (poly1.indexOf(divisionsymbol) > -1) {
+            poly1 = poly1.replace(divisionsymbol, '/');
+        }
+
+        document.getElementById('outputdiv2').innerHTML += document.getElementById('box77').value + '<br><br>';
+        //if input expression contains variable that is not "x", return;
+        if (ContainsNonXVariable(poly1)) {
+            var msg = 'Input expression contains a variable that is not "x" or a function (cos, tan, ...) of x. \n\n Currently, this program is not designed to simplify an expression containing a variable that is not "x".'
+            alert(msg);
+            return;
+        }
+
+        //if input expression contains no "x", evalutate and return;
+        if (poly1.indexOf('x') == -1) {
+            poly1 = replaceAllNew(poly1, '[', '(');
+            poly1 = replaceAllNew(poly1, ']', ')');
+            document.getElementById('outputdiv2').innerHTML += '= ' + FindValue(poly1) + '<br><br>';
+            return;
+        }
+
+
+        var tt = ProcessPoly55(poly1);
+        if (tt.indexOf(';;;') == -1) {
+            tt = replaceAllNew(tt, '(', '');
+            tt = replaceAllNew(tt, ')', '');
+            tt = AddPolynomial(tt.toString(), '0x^0');
+            var text = ConvertSymbol(tt);
+            document.getElementById('outputdiv2').innerHTML += '= ' + text + '<br>';
+            return;
+        }
+
+        var tt1 = tt.split(';;;');
+        var gg0 = AddPolynomial(tt1[0].toString(), '0x^0');
+        var gg1 = AddPolynomial(tt1[1].toString(), '0x^0');
+        var text = '<table>'
+                + '<tr>'
+                + '<td><span class="sub2" style="border:0px; font-size:24px"> = &nbsp;&nbsp;</span> </td>'
+                + '<td><div id="w80" style="text-align:center;border-bottom-width: medium ">' + ConvertSymbol(gg0) + '</div></td>'
+                + '</tr>'
+                + '<tr>'
+                + '<td></td>'
+                + '<td><div id="w81" style="border-top-width:5px;border-top-style:solid;border-bottom-style:none;border-right-style:none;border-left-style:none; float: left; border-top-color: black;background-color:white;text-align:center">' + ConvertSymbol(gg1) + '</div></td>'
+                + '</tr>'
+                + '</table>';
+
+        //convertsuptoexponent
+
+        document.getElementById('outputdiv2').innerHTML += text + '<br>';
+        if (document.getElementById('w80').offsetWidth > document.getElementById('w81').offsetWidth) {
+            document.getElementById('w81').style.width = document.getElementById('w80').offsetWidth + 'px';
+        }
+
+        var yy1 = FactorPoly(tt1[0]);
+        var yy2 = FactorPoly(tt1[1]);
+        var text = '<table>'
+                    + '<tr>'
+                    + '<td><span class="sub2" style="border:0px; font-size:24px"> = &nbsp;&nbsp;</span> </td>'
+                    + '<td><div id="w82" style="text-align:center;border-bottom-width: medium ">' + ConvertExponent44(yy1) + '</div></td>'
+                    + '</tr>'
+                    + '<tr>'
+                    + '<td></td>'
+                    + '<td><div id="w83" style="border-top-width:5px;border-top-style:solid;border-bottom-style:none;border-right-style:none;border-left-style:none; float: left; border-top-color: black;background-color:white;text-align:center">' + ConvertExponent44(yy2) + '</div></td>'
+                    + '</tr>'
+                    + '</table>';
+
+        document.getElementById('outputdiv2').innerHTML += text + '<br><br>';
+        if (document.getElementById('w82').offsetWidth > document.getElementById('w83').offsetWidth) {
+            document.getElementById('w83').style.width = document.getElementById('w82').offsetWidth + 'px';
+        }
+
+        var text1 = yy1;
+        var text2 = yy2;
+        text1 = convertsuptoexponent(text1);
+        text2 = convertsuptoexponent(text2);
+        text1 = primefactors(text1);
+        text2 = primefactors(text2);
+        text1 = replaceAllNew(text1, '((', '(');
+        text1 = replaceAllNew(text1, '))', ')');
+        text2 = replaceAllNew(text2, '((', '(');
+        text2 = replaceAllNew(text2, '))', ')');
+
+        if (text1.substring(0, 1) == '*') {
+            text1 = text1.substring(1);
+        }
+
+        if (text2.substring(0, 1) == '*') {
+            text2 = text2.substring(1);
+        }
+
+        if (text1.substring(0, 2) == '((') {
+            text1 = text1.substring(1);
+        }
+
+        if (text2.substring(0, 2) == '((') {
+            text2 = text2.substring(1);
+        }
+
+        var text76 = RemoveCommonFactors(text1, text2);
+        var text77 = text76.split(';;;');
+
+        var text = '<table>'
+                 + '<tr>'
+                 + '<td ><span class="sub2" style="font-size:24px;border:0px"> = &nbsp;&nbsp;</span></td>'
+                 + '<td><div id="kk82" style="text-align:center;border-bottom-width: medium ">' + text1 + '</div></td>'
+                 + '</tr>'
+                 + '<tr>'
+                 + '<td></td>'
+                 + '<td><div id="kk83" style="border-top-width:5px;border-top-style:solid;border-bottom-style:none;border-right-style:none;border-left-style:none; float: left; border-top-color: black;background-color:white;text-align:center">' + text2 + '</div></td>'
+                 + '</tr>'
+                 + '</table>';
+
+        document.getElementById('outputdiv2').innerHTML +=  text;
+
+        document.getElementById('kk82').innerHTML = text77[0];
+        document.getElementById('kk83').innerHTML = text77[1];
+
+        if (document.getElementById('kk82').offsetWidth > document.getElementById('kk83').offsetWidth) {
+            document.getElementById('kk83').style.width = document.getElementById('kk82').offsetWidth + 'px';
+        }
+
+
+        document.getElementById('outputdiv2').innerHTML += '<br><br><br><br>';
+
+    }
+
+ 
+    function SimplifyPolyexample(val) {
+        if (val == 1) {
+            document.getElementById('box77').value = 'x/5 + x²/(x + 3)';
+        }
+        else if (val == 2) {
+            document.getElementById('box77').value = '(3x - 4)(x³ + 5)';
+        }
+        else if (val == 3) {
+            document.getElementById('box77').value = '(x³ - x)(x² + 7)(3x² + x - 4)';
+        }
+        else if (val == 4) {
+            document.getElementById('box77').value = '[(x + 2)/4]/[(x²-3x+7)/(x-6)]';
+        }
+        else if (val == 5) {
+            document.getElementById('box77').value = '[1 -3x/5]/[5 + (x+2)/7]';
+        }
+        else if (val == 6) {
+            document.getElementById('box77').value = 'x[3 + 4/(x - 2)]';
+        }
+        else if (val == 7) {
+            document.getElementById('box77').value = 'x²[3/x - 1/(x - 2)]';
+        }
+        else if (val == 8) {
+            document.getElementById('box77').value = '[(x + 2)/(x + 3)](3x - 7)';
+        }
+        else if (val == 9) {
+            document.getElementById('box77').value = '[(x + 2)/(x + 3)]⁴';
+        }
+        else if (val == 10) {
+            document.getElementById('box77').value = ' ';
+        }
+    }
+
+    function splitintofactors(str) {
+        if (str.indexOf('(') == -1 && str.indexOf(')') == -1) {
+            var res = FactorPoly(str);
+        }
+        else if (str.indexOf('(') > -1 && str.indexOf(')') > -1 && str.indexOf('^') > -1) {
+            var res = FactorPoly(str);
+        }
+
+
+    }
+
+
+
+
+    function partialfraction() {
+        displaydiv('5');
+        document.getElementById('outputdiv5').innerHTML = '';
+        var sup2 = String.fromCharCode(178);     //sup 2
+        var sup3 = String.fromCharCode(179);     //sup 3
+        var sup4 = String.fromCharCode(8308);    //sup 4
+        var sup5 = String.fromCharCode(8309);    //sup 5
+        var sup6 = String.fromCharCode(8310);    //sup 6
+        var sup7 = String.fromCharCode(8311);    //sup 7
+        var LetterA = String.fromCharCode(65);
+        var poly1 = document.getElementById('boxf1').value;
+        var poly2 = document.getElementById('boxf2').value;
+        var poly1Original = poly1;
+        var poly2Original = poly2;
+
+        poly2 = replaceAll(poly2, sup2, '^2');
+        poly2 = replaceAll(poly2, sup3, '^3');
+        poly2 = replaceAll(poly2, sup4, '^4');
+        poly2 = replaceAll(poly2, sup5, '^5');
+        poly2 = replaceAll(poly2, sup6, '^6');
+        poly2 = replaceAll(poly2, sup7, '^7');
+
+        var polytt2 = poly2;
+        //alert('000poly1 = ' + poly1);        
+        poly1 = ProcessPoly(poly1);
+        poly2 = ProcessPoly(poly2);
+        //alert('111poly1 = ' + poly1);
+        var poly255 = ProcessPoly55(polytt2.toString());
+        //alert('222poly1 = ' + poly1);
+        //alert('poly1 = ' + poly1);
+        //alert('poly2 = ' + poly2);
+        var tq1 = SplitPoly(poly1);
+        var tq1deg = polyDegree(tq1);
+
+        var tq2 = SplitPoly(poly2);
+        var tq2deg = polyDegree(tq2);
+
+        if (tq1deg >= tq2deg) {
+            var msg = 'For partial fraction decomposition, degree of "top" polynomial must be less than degree of "bottom" polynomial.\n\n'
+                                                        + 'Suggestion: Do long division first and then do partial fraction decomposition.';
+
+            alert(msg);
+            return;
+        }
+
+        var rrr1 = poly1;
+        rrr1 = AddPolynomial(rrr1, "0x^0");
+
+
+        //alert('poly255...' + poly255);
+
+        poly255 = poly255.toString();
+        //document.getElementById('outputdiv5').innerHTML = poly255 + '......poly255<br><br>'; ;
+        if (poly255.indexOf(')*(') > -1) {
+            var rrr55 = poly255.split(')*(');
+        }
+        else {
+            var rrr55 = [poly255];
+        }
+
+        //document.getElementById('outputdiv5').innerHTML += rrr55 + '......rrr55<br><br>';
+        var FactorList = '';
+        for (var i = 0; i < rrr55.length; i++) {
+            var factor = rrr55[i];
+            factor = replaceAllNew(factor, '(', '');
+            factor = replaceAllNew(factor, ')', '');
+            //alert('44444 factor.....' + factor);
+            var tt1 = SplitPoly(factor);
+            var tt2 = polyDegree(tt1);
+            var st = factor;
+            if (tt2 > 1) {
+                FactorPoly(factor);
+                var st = document.getElementById('polyfactorResult').innerHTML;
+            }
+            //alert('factor st = ' + st);
+            FactorList = FactorList + '(' + st + ')';
+
+        }
+
+        //document.getElementById('outputdiv5').innerHTML += FactorList + '......FactorList<br><br>'; ;
+
+
+        //var rrr2 = poly2;
+        //rrr2 = AddPolynomial(rrr2, "0x^0");
+        //FactorPoly(rrr2);
+        //////////
+        //splitintofactors();
+        /////////
+        var text21 = FactorList; //document.getElementById('polyfactorResult').innerHTML;
+        var text34 = text21.toString();
+        if (text34.substring(0, 2) == '((') {
+            text34 = text34.substring(1);
+        }
+
+        var nn = text34.length;
+        //alert(text34.substring(nn-2, nn));
+
+        if (text34.substring(nn - 2, nn) == '))') {
+            text34 = text34.substring(0, text34.length - 1);
+        }
+
+        //alert('text21 = ' + text21);
+        document.getElementById('outputdiv5').innerHTML += '<br>Note: ' + poly2Original + ' = ' + text34 + '<br><br>';
+        document.getElementById('outputdiv5').innerHTML += 'Hence, <br>';
+        text = '<table>'
+                                                                 + '<tr>'
+                                                                 + '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + ConvertSymbol(rrr1) + '</div></td>'
+                                                                 + '<td>'
+                                                                 + '<span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; = &nbsp;</span>'
+                                                                 + '</td>'
+                                                                 + '<td><div id="partf2" style="text-align:center;border-bottom-width: medium ">' + ConvertSymbol(rrr1) + '</div></td>'
+                                                                 + '</tr>'
+                                                                 + '<tr>'
+                                                                 + '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + poly2Original + '</div></td>'
+                                                                 + '<td></td>'
+                                                                 + '<td><div id="partf4" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + text34 + '</div></td>'
+                                                                 + '</tr>'
+                                                                 + '</table>';
+
+        document.getElementById('outputdiv5').innerHTML += text + '<br><br>';
+
+
+        var text22 = text21.substring(1);
+        text22 = text22.substring(0, text22.length - 1);
+
+        var text23 = text22.split(')(');
+        var factorList = text22.split(')(');
+
+        var factorcount = new Array();
+        var factordegree = new Array();
+        factorcount[0] = 1;
+        for (var i = 0; i < factorList.length; i++) {
+            factorList[i] = replaceAllNew(factorList[i].toString(), '(', '');
+            factorList[i] = replaceAllNew(factorList[i].toString(), ')', '');
+
+            var tt1 = convertsuptoexponent(factorList[i].toString());
+            factorList[i] = tt1;
+            tt1 = SplitPoly(tt1);
+            factordegree[i] = polyDegree(tt1);
+            //alert('tt1......' + tt1);
+            //alert('factorList[i]......' + factorList[i]);
+            if (i > 0) {
+                factorcount[i] = 1;
+                for (var j = 0; j < i; j++) {
+                    if (factorList[i] == factorList[j]) {
+                        factorcount[i] += 1;
+                    }
+                }
+            }
+        }
+
+        //document.getElementById('outputdiv5').innerHTML += factorList + '........factorList<br><br>';
+        //document.getElementById('outputdiv5').innerHTML += factordegree + '........factordegree<br><br>';
+
+        //document.getElementById('outputdiv5').innerHTML += factorcount + '........factorcount<br><br>';
+
+        //alert('factorList = ' + factorList);
+        //alert('factorcount = ' + factorcount);
+        //return;
+
+
+        //var tt = '(' + text22[1] + ')(' + text22[2] + ')';
+        //alert('text23 = ' + text23);
+        //var p1 = ProcessPoly('(' + text23[1] + ')(' + text23[2] + ')');
+        //var p2 = ProcessPoly('(' + text23[0] + ')(' + text23[2] + ')');
+        //var p3 = ProcessPoly('(' + text23[0] + ')(' + text23[1] + ')');
+
+        rrr1 = AddPolynomial(rrr1, "0x^0");
+
+        //var text44 = 'A(' + text23[1] + ')' + ' + B(' + text23[0] + ')';
+        text = '<table>'
+                                                                           + '<tr>'
+                                                                           + '<td><div id="partf1" style="text-align:center;border-bottom-width: medium "> + rrr1 + </div></td>'
+                                                                           + '<td><span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; = &nbsp;</span></td>'
+
+                                                                           + '<td><div id="partf2" style="text-align:center;border-bottom-width: medium ">' + 'A' + '</div></td>'
+                                                                           + '<td><span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; + &nbsp;</span></td>'
+                                                                           + '<td><div id="partf2" style="text-align:center;border-bottom-width: medium ">' + 'B' + '</div></td>'
+                                                                           + '<td>'
+                                                                           + '<span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; = &nbsp;</span>'
+                                                                           + '</td>'
+                                                                           + '<td><div id="partf2" style="text-align:center;border-bottom-width: medium "> + text44 + </div></td>'
+                                                                           + '</tr>'
+
+                                                                           + '<tr>'
+                                                                           + '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black"> + text21 + </div></td>'
+                                                                           + '<td></td>'
+                                                                           + '<td><div id="partf4" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black"> + text23[0] + </div></td>'
+                                                                           + '<td></td>'
+                                                                           + '<td><div id="partf4" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black"> + text23[1] + </div></td>'
+                                                                           + '<td></td>'
+                                                                           + '<td><div id="partf4" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black"> + text21 + </div></td>'
+                                                                           + '</tr>'
+                                                                           + '</table>';
+
+        //document.getElementById('outputdiv5').innerHTML += text + '<br><br>';
+
+        var tabletextNum = '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + ConvertSymbol(rrr1) + '</div></td>'
+                                                                             + '<td><span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; = &nbsp;</span></td>'
+        var tabletextDen = '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + ConvertSymbol(text21) + '</div></td>'
+                                                                             + '<td></td>'
+        //return;
+        text23 = factorList;
+        var count = 65;
+        var NumArray = new Array();
+        var Num22 = '';
+        var Num24 = '';
+        var Num30 = '';
+        var FactorArray = new Array();
+        var FactorArray22 = new Array();
+        //alert('8888888888888888888888888888');
+        for (var i = 0; i < text23.length; i++) {
+            var ppp = '';
+            for (var jj = 0; jj < text23.length; jj++) {
+                if (jj != i) {
+                    var exponent = '';
+                    if (factorcount[jj] > 1) {
+                        exponent = '^' + factorcount[jj];
+                    }
+                    ppp += '(' + text23[jj] + ')' + exponent;
+                }
+            }
+
+            if (factorcount[i] > 1) {
+                //exponent = '^' + factorcount[i];
+                FactorArray[i] = '(' + text23[i] + ')^' + factorcount[i];
+            }
+            else {
+                FactorArray[i] = text23[i];
+            }
+
+
+
+
+        }
+
+        //document.getElementById('outputdiv5').innerHTML += FactorArray + '........FactorArray<br><br>';
+
+
+        var numeratorArray = [];
+        for (var i = 0; i < text23.length; i++) {
+            var tt4 = '';
+            for (var ix = 0; ix < factordegree[i]; ix++) {
+                var Letter = String.fromCharCode(count);
+
+                var exponent = factordegree[i] - ix - 1;
+                if (exponent == 0) {
+                    count += 1;
+                    tt4 = tt4 + '+' + Letter;
+                }
+                else if (exponent == 1) {
+                    count += 1;
+                    tt4 = tt4 + '+' + Letter + 'x';
+                }
+                else {
+                    count += 1;
+                    tt4 = tt4 + '+' + Letter + 'x^' + exponent;
+                }
+
+            }
+
+            tt4 = tt4.substring(1);
+            numeratorArray[i] = tt4;
+        }
+
+        //document.getElementById('outputdiv5').innerHTML += numeratorArray + '........numeratorArray<br><br>';
+
+        //document.getElementById('outputdiv5').innerHTML += poly2 + '........poly2<br><br>';
+
+        var RightSideNumerator = '';
+        var numeratorArray22 = [];
+        var numeratorArray44 = [];
+        for (var i = 0; i < FactorArray.length; i++) {
+            numeratorArray33 = DividePoly3(poly2, ProcessPoly(FactorArray[i]));
+            numeratorArray22[i] = numeratorArray33.split(';')[0];
+            numeratorArray22[i] = ConvertSymbol(numeratorArray22[i]);
+            numeratorArray44[i] = '(' + numeratorArray[i] + ')(' + numeratorArray22[i] + ')';
+            RightSideNumerator = RightSideNumerator + '+' + '(' + numeratorArray[i] + ')(' + numeratorArray22[i] + ')';
+
+            //document.getElementById('outputdiv5').innerHTML += FactorArray[i] + '........FactorArray[i]<br><br>';
+            //document.getElementById('outputdiv5').innerHTML += numeratorArray33 + '........numeratorArray33<br><br>';
+            //document.getElementById('outputdiv5').innerHTML += numeratorArray22 + '........numeratorArray22<br><br>';
+        }
+
+        RightSideNumerator = RightSideNumerator.substring(1);
+        //document.getElementById('outputdiv5').innerHTML += numeratorArray22 + '........numeratorArray22<br><br>';
+        //document.getElementById('outputdiv5').innerHTML += numeratorArray44 + '........numeratorArray44<br><br>';
+
+        //document.getElementById('outputdiv5').innerHTML += RightSideNumerator + '........RightSideNumerator<br><br>';
+
+
+
+        var tabletextNum = '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + ConvertSymbol(rrr1) + '</div></td>'
+                                             + '<td>' + '<span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; = &nbsp;</span>' + '</td>'
+
+        var tabletextDen = '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + poly2Original + '</div></td>'
+                                             + '<td></td>'
+
+        for (var i = 0; i < FactorArray.length; i++) {
+            if (i < FactorArray.length - 1) {
+                tabletextNum = tabletextNum + '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + numeratorArray[i] + '</div></td>'
+                                             + '<td>' + '<span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; + &nbsp;</span>' + '</td>'
+
+                tabletextDen = tabletextDen + '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + ConvertSymbol(FactorArray[i]) + '</div></td>'
+                                             + '<td></td>'
+            }
+            else {
+                tabletextNum = tabletextNum + '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + numeratorArray[i] + '</div></td>'
+                                             + '<td>' + '<span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp;  &nbsp;</span>' + '</td>'
+
+                tabletextDen = tabletextDen + '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + ConvertSymbol(FactorArray[i]) + '</div></td>'
+                                             + '<td></td>'
+
+            }
+
+        }
+
+        var tabletext = '<table><tr>' + tabletextNum + '</tr>' + '<tr>' + tabletextDen + '</tr></table>';
+        document.getElementById('outputdiv5').innerHTML += tabletext + '<br><br>';
+
+
+
+
+        var tabletextNum = '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + ConvertSymbol(rrr1) + '</div></td>'
+                                             + '<td>' + '<span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; = &nbsp;</span>' + '</td>'
+
+        var tabletextDen = '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + poly2Original + '</div></td>'
+                                             + '<td></td>'
+
+
+        tabletextNum = tabletextNum + '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + RightSideNumerator + '</div></td>';
+
+        tabletextDen = tabletextDen + '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + poly2Original + '</div></td>';
+
+        var tabletext = '<table><tr>' + tabletextNum + '</tr>' + '<tr>' + tabletextDen + '</tr></table>';
+        document.getElementById('outputdiv5').innerHTML += tabletext + '<br><br>';
+
+        var equation11 = ConvertSymbol(rrr1) + ' = ' + RightSideNumerator;
+        document.getElementById('outputdiv5').innerHTML += equation11 + '<br><br>';
+
+
+
+        //alert('RightSideNumerator.....' + RightSideNumerator);
+
+
+
+        //return;
+
+        //var thg = DividePoly3(poly2, ProcessPoly(FactorArray[i]));
+        //FactorArray22[i] = thg.split(';')[0];
+
+        //FactorArray22[i] = AddPolynomial(FactorArray22[i], "0x^0");
+
+        //FactorPoly(FactorArray22[i]);
+        //var text1 = document.getElementById('polyfactorResult').innerHTML;
+
+        //alert('FactorArray22[i] = ' + FactorArray22[i]);
+        //alert('text1 = ' + text1);
+        //document.getElementById('outputdiv5').innerHTML += 'i = ' + FactorArray22[i] + '<br><br>';
+
+
+        /**
+        var Letter = String.fromCharCode(count + i);
+        NumArray[i] = ppp;
+
+        if (i < text23.length - 1) {
+        Num22 += Letter + '[' + ConvertSymbol(FactorArray22[i]) + '] &nbsp; + &nbsp;';
+        Num24 += Letter + '[' + ConvertSymbol(text1) + '] &nbsp; + &nbsp;';
+        Num30 += Letter + '(' + ConvertSymbol(text1) + ')+';
+        tabletextNum += '<td><div id="partf2" style="text-align:center;border-bottom-width: medium ">' + Letter + '</div></td>'
+        + '<td><span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; + &nbsp;</span></td>';
+
+        tabletextDen += '<td><div id="partf4" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + ConvertSymbol(FactorArray[i]) + '</div></td>'
+        + '<td></td>';
+        }
+        else {
+        Num22 += Letter + '[' + ConvertSymbol(FactorArray22[i]) + '] &nbsp;  &nbsp;';
+        Num24 += Letter + '[' + ConvertSymbol(text1) + '] &nbsp;  &nbsp;';
+        Num30 += Letter + '(' + ConvertSymbol(text1) + ')';
+        tabletextNum += '<td><div id="partf2" style="text-align:center;border-bottom-width: medium ">' + Letter + '</div></td>'
+        + '<td><span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; &nbsp;</span></td>';
+
+        tabletextDen += '<td><div id="partf4" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + ConvertSymbol(FactorArray[i]) + '</div></td>'
+        + '<td></td>';
+
+        }
+
+
+
+        var tabletext = '<table><tr>' + tabletextNum + '</tr>' + '<tr>' + tabletextDen + '</tr></table>';
+        document.getElementById('outputdiv5').innerHTML += tabletext + '<br><br>';
+
+
+        return;
+
+
+
+        var tabletextNum = '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + ConvertSymbol(rrr1) + '</div></td>'
+        + '<td><span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; = &nbsp;</span></td>'
+        + '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + Num24 + '</div></td>';
+
+
+        var tabletextDen = '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + text21 + '</div></td>'
+        + '<td></td>'
+        + '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + text21 + '</div></td>';
+
+        var tabletext = '<table><tr>' + tabletextNum + '</tr>' + '<tr>' + tabletextDen + '</tr></table>';
+        document.getElementById('outputdiv5').innerHTML += tabletext + '<br><br>';
+
+        var tabletextNum = '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + ConvertSymbol(rrr1) + '</div></td>'
+        + '<td><span  style="border: 0px;font-size: 35px; float: left">&nbsp; = &nbsp;</span></td>'
+        + '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + Num22 + '</div></td>';
+
+        var tabletext = '<table><tr>' + tabletextNum + '</tr></table>';
+        document.getElementById('outputdiv5').innerHTML += tabletext + '<br><br>';
+
+        //alert('Num30: ' + Num30);
+        //var Num28 = replaceAll(Num22, '[', '(');
+        //var Num = replaceAll(Num22, ']', ')');
+        //alert('Num28: ' + Num28);
+        **/
+        var Num30 = convertsuptoexponent(RightSideNumerator);
+        //document.getElementById('outputdiv5').innerHTML += 'Num30: ' + ConvertSymbol(rrr1) + ' = ' + Num30 + '<br><br>';
+
+        var Num28 = ProcessPoly33(Num30);
+
+        //document.getElementById('outputdiv5').innerHTML += 'Num28: ' + ConvertSymbol(rrr1) + ' = ' + Num28 + '<br><br>';
+        document.getElementById('outputdiv5').innerHTML += '' + ConvertSymbol(rrr1) + ' = ' + ConvertSymbol(Num28) + '<br><br>';
+
+        //return;
+        //find degree max
+        var qw = Num28.split('+');
+        var degmax44 = 0;
+        for (var i = 0; i < qw.length; i++) {
+            var thddeg = 0;
+            if (qw[i].indexOf('^') > -1) {
+                var rr = qw[i].split('^');
+                var thddeg = parseFloat(rr[1]);
+            }
+            else if (qw[i].indexOf('^') == -1 && qw[i].indexOf('x') > -1) {
+                var thddeg = 1;
+            }
+            else if (qw[i].indexOf('^') == -1 && qw[i].indexOf('x') == -1) {
+                var thddeg = 0;
+            }
+
+
+            if (thddeg > degmax44) {
+                degmax44 = thddeg;
+            }
+        }
+
+        //document.getElementById('outputdiv5').innerHTML += 'degmax44: ' + degmax44 + '<br><br>';
+
+        var ppk4 = '';
+        var ppk = '';
+        for (var i = 0; i <= degmax44; i++) {
+            var dd = 'x^' + (degmax44 - i);
+            var ppk2 = '';
+            if (degmax44 - i > 1) {
+                for (var ik = 0; ik < qw.length; ik++) {
+                    if (qw[ik].indexOf(dd) > -1) {
+                        ppk2 += qw[ik].replace(dd, '') + '+';
+                    }
+                }
+                ppk2 = RemoveLastCharacter(ppk2);
+                ppk2 = combineliketerms(ppk2);
+                ppk4 = ppk4 + ';' + ppk2;
+                ppk2 = '(' + ppk2 + ')' + dd + '+';
+            }
+            else if (degmax44 - i == 1) {
+                for (var ik = 0; ik < qw.length; ik++) {
+                    if (qw[ik].indexOf('x') > -1 && qw[ik].indexOf('^') == -1) {
+                        ppk2 += qw[ik].replace('x', '') + '+';
+                    }
+                }
+
+                ppk2 = RemoveLastCharacter(ppk2);
+                ppk2 = combineliketerms(ppk2);
+                ppk4 = ppk4 + ';' + ppk2;
+                ppk2 = '(' + ppk2 + ')x' + '+';
+            }
+            else if (degmax44 - i == 0) {
+                for (var ik = 0; ik < qw.length; ik++) {
+                    if (qw[ik].indexOf('x') == -1 && qw[ik].indexOf('^') == -1) {
+                        ppk2 += qw[ik] + '+';
+                    }
+                }
+
+                ppk2 = RemoveLastCharacter(ppk2);
+                ppk2 = combineliketerms(ppk2);
+                ppk4 = ppk4 + ';' + ppk2;
+                ppk2 = '(' + ppk2 + ')';
+            }
+
+
+
+            //ppk2 = combineliketerms(ppk2);
+
+            ppk = ppk + ppk2;
+        }
+
+        var lastchar = ppk.substring(0, ppk.length - 1);
+        if (lastchar == '+') {
+            ppk = RemoveLastCharacter(ppk);
+        }
+
+        ppk4 = ppk4.substring(1);
+        if (ppk4.indexOf(';')) {
+            var ppk5 = ppk4.split(';');
+        }
+        else {
+            var ppk5 = [ppk4];
+        }
+
+        document.getElementById('outputdiv5').innerHTML += '' + ConvertSymbol(rrr1) + ' = ' + ppk + '<br><br>';
+
+        //document.getElementById('outputdiv5').innerHTML += 'ppk5: ' + ppk5 + '<br><br>';
+
+        var NumOfRows = degmax44 + 1;
+        var NumOfCols = degmax44 + 2;
+
+        //document.getElementById('outputdiv5').innerHTML += 'NumOfRows: ' + NumOfRows + '<br><br>';
+        //document.getElementById('outputdiv5').innerHTML += 'NumOfCols: ' + NumOfCols + '<br><br>';
+
+
+        //return;
+        /**
+        count = 65;
+        var text45 = '';
+        var str45 = '';
+        var degmax = 0;
+        for (var i = 0; i < FactorArray22.length; i++) {
+        var Letter = String.fromCharCode(count + i);
+        var thq = SplitPoly(FactorArray22[i]);
+        var thddeg = polyDegree(thq);
+        if (thddeg > degmax) {
+        degmax = thddeg;
+        AddPolynomial(FactorArray22[i], "0x^0");
+        }
+
+        for (var jj = 0; jj < thq.length; jj++) {
+        str45 += '+' + thq[jj].replace('x', Letter + 'x');
+        }
+
+        //var ttr = ProcessPoly(NumArray[i]);
+        //text45 += Letter + '(' + AddPolynomial(ttr, "0x^0") + ') + ';
+        }
+
+
+        //kkkkkkkkkkk
+        //var tabletextNum = '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">kkkkk' + rrr1 + '</div></td>'
+        //                     + '<td><span  style="border: 0px;font-size: 35px; float: left">&nbsp; = &nbsp;</span></td>'
+        //                     + '<td><div id="partf1" style="text-align:center;border-bottom-width: medium "> text45 </div></td>';
+        //        var tabletext = '<table><tr>' + tabletextNum + '</tr></table>';
+
+        str45 = str45.substring(1);
+        while (str45.indexOf('+-') > -1) {
+        str45 = str45.replace('+-', '-');
+        }
+
+        document.getElementById('outputdiv5').innerHTML += ConvertSymbol(rrr1) + ' = ' + ConvertSymbol(str45) + '<br><br>';
+        document.getElementById('outputdiv5').innerHTML += 'degmax  =' + degmax + '<br><br>';
+        **/
+
+
+        var hleftside = SplitPoly(rrr1);
+        var degleftside = polyDegree(hleftside);
+        //document.getElementById('outputdiv5').innerHTML += 'degleftside  =' + degleftside + '<br><br>';
+        document.getElementById('outputdiv5').innerHTML += 'For the expression ' + ConvertSymbol(rrr1) + ':<br>'
+        var degmax = degmax44;
+        var hleftsideStr = hleftside.toString();
+        var leftsidecoeff = [];
+        for (var i = 0; i <= degmax; i++) {
+            var ki = degmax - i;
+            if (hleftsideStr.indexOf('x^' + ki) > -1) {
+                for (var ii = 0; ii < hleftside.length; ii++) {
+                    if (hleftside[ii].indexOf('x^' + ki) > -1) {
+                        leftsidecoeff[i] = hleftside[ii].split('x')[0];
+                    }
+                }
+            }
+            else {
+                leftsidecoeff[i] = 0;
+            }
+
+            if (ki > 0) {
+                var term = 'x^' + ki;
+                document.getElementById('outputdiv5').innerHTML += 'Coefficient in front of ' + ConvertSymbol(term) + ' = &nbsp;' + leftsidecoeff[i] + '<br>';
+            }
+            else {
+                document.getElementById('outputdiv5').innerHTML += 'Constant Term = &nbsp;' + leftsidecoeff[i] + '<br>';
+            }
+
+
+        }
+
+        //document.getElementById('outputdiv5').innerHTML += 'leftsidecoeff  =' + leftsidecoeff + '<br><br>';
+
+
+        document.getElementById('outputdiv5').innerHTML += '<br><br>Equating Like Terms:<br>';
+        for (var ki = 0; ki < ppk5.length; ki++) {
+            document.getElementById('outputdiv5').innerHTML += ppk5[ki] + ' = ' + leftsidecoeff[ki] + '<br>';
+
+        }
+
+        var count = 65;
+        var text65 = '';
+        for (var i = 0; i <= degmax44; i++) {
+            var Letter = String.fromCharCode(count + i);
+            text65 = text65 + ',' + Letter;
+        }
+
+        text65 = text65.substring(1);
+
+
+        document.getElementById('outputdiv5').innerHTML += '<br><br>Setting up matrix and using Row-Reduced Echelon Form (RREF) method to find values for ' + text65 + ':<br>';
+        text = '(For more information on RREF method: <input type="button" value="RREF Method" onclick="RREFLink()"/>)';
+        document.getElementById('outputdiv5').innerHTML += text + '<br><br>';
+
+        var mtx = [];
+        for (var i = 0; i < ppk5.length; i++) {
+            var str87 = ppk5[i].toString();
+
+            //alert('str8700....' + str87);
+            str87 = replaceAllNew(str87, '-', '+NEG');
+            str87 = replaceAllNew(str87, 'NEG', '-');
+
+            //alert('str8711....' + str87);
+            if (str87.substring(0, 1) == '+') {
+                str87 = str87.substring(1);
+            }
+
+            //alert('str8722....' + str87);
+
+            if (str87.indexOf('+') > -1) {
+                var str79 = str87.split('+');
+            }
+            else {
+                var str79 = [str87];
+            }
+
+            //alert('str8733....' + str87);
+
+            //document.getElementById('outputdiv5').innerHTML += str79 + '......str79<br><br>';
+
+
+
+            var str56 = '';
+            for (var jj = 0; jj <= degmax; jj++) {
+                var Letter = String.fromCharCode(jj + 65);
+                if (str87.indexOf(Letter) == -1) {
+                    var str56 = str56 + ' 0 ,';
+                }
+                else {
+                    for (var jk = 0; jk < str79.length; jk++) {
+                        if (str79[jk].indexOf(Letter) > -1) {
+                            var str56 = str56 + replaceAllNew(str79[jk], Letter, '') + ',';
+                        }
+
+                    }
+                }
+
+            }
+
+            var str56 = str56 + leftsidecoeff[i];
+            mtx[i] = str56;
+            document.getElementById('outputdiv5').innerHTML += 'Row ' + (i + 1) + ':&nbsp;&nbsp; ' + str56 + '<br>'; //martix rows
+        }
+
+
+        //document.getElementById('outputdiv5').innerHTML += '<br><br><br><br>';
+
+
+
+
+        ////////////////////////////////////////////////////////////////////
+
+        //str55 = mtx.toString();
+        //document.getElementById('outputdiv5').innerHTML += str55 + 'str55<br><br>';
+
+        //return;
+        //alert('str55 = ' + str55);
+        var row = degmax44 + 1;
+        var col = degmax44 + 2;
+        var sol = RREF(mtx.toString(), row, col);
+
+        document.getElementById('outputdiv5').innerHTML += '<br><br>Using Row-Reduced Echelon Form (RREF) Method to find solution of system of equations:<br>';
+        //document.getElementById('outputdiv5').innerHTML += '<br><br>Matrix Solution: ' + sol + '<br><br>';
+
+        count = 65;
+        var sol2 = sol.split(';');
+        for (var i = 0; i < sol2.length; i++) {
+            var Letter = String.fromCharCode(65 + i);
+            document.getElementById('outputdiv5').innerHTML += Letter + ' = ' + sol2[i] + '<br>';
+
+            for (var ij = 0; ij < numeratorArray.length; ij++) {
+                if (numeratorArray[ij].indexOf(Letter) > -1) {
+                    numeratorArray[ij] = replaceAllNew(numeratorArray[ij], Letter, '(' + FindValue(sol2[i]) + ')');
+                }
+            }
+
+
+        }
+
+        document.getElementById('outputdiv5').innerHTML += '<br><br>In Summary:<br>';
+        //document.getElementById('outputdiv5').innerHTML += '<br><br>numeratorArray:' + numeratorArray + '<br><br>';
+        var tabletextNum = '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + ConvertSymbol(rrr1) + '</div></td>'
+                                             + '<td>' + '<span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; = &nbsp;</span>' + '</td>'
+
+        var tabletextDen = '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + poly2Original + '</div></td>'
+                                             + '<td></td>'
+
+
+        var rightsidepartialequation = '';
+        for (var i = 0; i < numeratorArray.length; i++) {
+            //alert('numeratorArray[i].33333 .....' + numeratorArray[i]);
+            if (numeratorArray[i].indexOf('x') > -1) {
+                //document.getElementById('outputdiv5').innerHTML += '<br><br>numeratorArray[i]333.....'+numeratorArray[i]  +'<br>';
+                numeratorArray[i] = ProcessPoly(numeratorArray[i]);
+                var tt = numeratorArray[i].toString();
+                if (tt.substring(0, 1) == '+') {
+                    tt = tt.substring(1);
+                    //alert('8888888 tt=' + tt);
+                    numeratorArray[i] = tt;
+                }
+
+            }
+            else {
+                //alert('numeratorArray[i].22222....' + numeratorArray[i]);
+                numeratorArray[i] = FindValue(numeratorArray[i].toString());
+                numeratorArray[i] = ToFraction(numeratorArray[i].toString());
+                //alert('numeratorArray[i].....' + numeratorArray[i]);
+            }
+
+            //document.getElementById('outputdiv5').innerHTML += '<br><br>numeratorArray[i].....'+numeratorArray[i]  +'<br>';
+
+            if (i < numeratorArray.length - 1) {
+                tabletextNum = tabletextNum + '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + numeratorArray[i] + '</div></td>'
+                                             + '<td>' + '<span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp; + &nbsp;</span>' + '</td>'
+
+                tabletextDen = tabletextDen + '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + ConvertSymbol(FactorArray[i]) + '</div></td>'
+                                             + '<td></td>'
+            }
+            else {
+                tabletextNum = tabletextNum + '<td><div id="partf1" style="text-align:center;border-bottom-width: medium ">' + numeratorArray[i] + '</div></td>'
+                                             + '<td>' + '<span class="sub2" style="border: 0px;font-size: 35px; float: left">&nbsp;  &nbsp;</span>' + '</td>'
+
+                tabletextDen = tabletextDen + '<td><div id="partf3" style="text-align:center;border-top-style:solid ;border-top-width: 4px; border-top-color: black">' + ConvertSymbol(FactorArray[i]) + '</div></td>'
+                                             + '<td></td>'
+
+            }
+
+
+            rightsidepartialequation = rightsidepartialequation + '+' + '((' + numeratorArray[i] + ')/(' + FactorArray[i] + '))';
+        }
+
+        var tabletext = '<table><tr>' + tabletextNum + '</tr>' + '<tr>' + tabletextDen + '</tr></table>';
+
+        document.getElementById('outputdiv5').innerHTML += tabletext + '<br><br><br>';
+        document.getElementById('outputdiv5').innerHTML += 'Note: One way to see if the left side and right side of this equation are equal<br>  '
+                        + ' is by graphing the left side and right side of this equation.'
+                        + '<input type="button" value ="Show Graph" onclick="graphequation()"/>';
+        document.getElementById('outputdiv5').innerHTML += '<br><br><br><br><br><br> ';
+
+        rightsidepartialequation = rightsidepartialequation.substring(1);
+
+        while (rightsidepartialequation.indexOf('<sup>') > -1) {
+            rightsidepartialequation = rightsidepartialequation.replace('<sup>', '^');
+        }
+        while (rightsidepartialequation.indexOf('</sup>') > -1) {
+            rightsidepartialequation = rightsidepartialequation.replace('</sup>', '');
+        }
+        document.getElementById('storerightsidepartialequation').value = rightsidepartialequation;
+        //alert(rightsidepartialequation);
+        //document.getElementById('outputdiv5').innerHTML += 'rightsidepartialequation = ' + rightsidepartialequation;
+        return;
+    }
+
+
+    function graphequation() {
+        localStorage["leftsidepartialfractionequation"] = '(' + document.getElementById('boxf1').value + ')/(' + document.getElementById('boxf2').value + ')';
+        localStorage["rightsidepartialfractionequation"] = document.getElementById('storerightsidepartialequation').value;
+        window.open('../GraphingCalculator1/ABGraphingCalculatorPartial.cshtml', 'graphingcalc' + Math.random(), 'width=1200px, height=800px,scrollbars=1');
+    }
+
+</script>
+
+
+ 
+ 
+<script type="text/javascript">
+ 
+    function toFixed(x) {
+        if (Math.abs(x) < 1.0) {
+ 
+            var e = parseInt(x.toString().split('e-')[1]);
+            if (e) {
+                x *= Math.pow(10, e - 1);
+                //alert("....x = " + x);
+                if(x >= 0){
+                    x = '0.' + (new Array(e)).join('0') + (x.toString().substring(2)).replace(".", "");
+                }      
+                else{
+                    x = '-0.' + (new Array(e)).join('0') + (x.toString().substring(2)).replace(".", "");
+                }  
+            }
+ 
+        }
+        else {
+            var e = parseInt(x.toString().split('+')[1]);
+            if (e > 20) {
+                e -= 20;
+                x /= Math.pow(10, e);
+                x += (new Array(e + 1)).join('0');
+            }
+        }
+        return x;
+    }
+ 
+</script>
+ 
+ 
+<script type="text/javascript">
+ 
+</script>
+ 
+<script type="text/javascript">
+ 
+    function FindValue(userInput) {
+ 
+        //if (document.getElementById('RadianOrDegreeMode').value == 'degree mode') {
+        //    userInput = replaceAll(userInput, "Sin", "SINDGG");
+        //    userInput = replaceAll(userInput, "Cos", "COSDGG");
+        //    userInput = replaceAll(userInput, "Tan", "TANDGG");
+        //    userInput = replaceAll(userInput, "Csc", "CSCDGG");
+        //    userInput = replaceAll(userInput, "Sec", "SINDGG");
+        //    userInput = replaceAll(userInput, "Sin", "SINDEG");
+ 
+        //}
+ 
+ 
+        userInput = userInput.replace(new RegExp(" ", 'g'), "");
+ 
+        var postFix = InfixToPostfix(userInput);
+ 
+        postFix = postFix.replace(new RegExp(" ", 'g'), "");
+ 
+        var result = EvaluateExpression(postFix);
+ 
+        return parseFloat(result); //result;
+ 
+    }
+ 
+  
+ 
+
+
+</script>
+  
+ 		
+<script type="text/javascript">		
+    function ToDeg() {		
+        var symbolPI = String.fromCharCode(960);		
+           		
+        var s2 = document.getElementById('ScienCalculatorInput').value*180/Math.PI; 		
+        document.getElementById('ScienCalculatorOutput').value = document.getElementById('ScienCalculatorInput').value + "*180/" + symbolPI + " = " + s2;		
+ 		
+        var ifrm = document.getElementById('iframe1');
+        ifrm = (ifrm.contentWindow) ? ifrm.contentWindow : (ifrm.contentDocument.document) ? ifrm.contentDocument.document : ifrm.contentDocument;
+ 
+        ifrm.document.open();
+ 
+        text = document.getElementById('ScienCalculatorOutput').value;
+        ifrm.document.write('<span style="font-size: x-large; text-align: right">' + text + '</span><br><br>');
+ 
+        ifrm.document.close();
+ 
+} 		
+</script>  		
+ 		
+ 		
+<script type="text/javascript">		
+    function ToRad() {		
+        var symbolPI = String.fromCharCode(960);		
+                 		
+        var s2 = document.getElementById('ScienCalculatorInput').value*Math.PI/180; 		
+        document.getElementById('ScienCalculatorOutput').value = document.getElementById('ScienCalculatorInput').value + "*" + symbolPI + "/180 = " + s2;		
+ 		
+        var ifrm = document.getElementById('iframe1');
+        ifrm = (ifrm.contentWindow) ? ifrm.contentWindow : (ifrm.contentDocument.document) ? ifrm.contentDocument.document : ifrm.contentDocument;
+ 
+        ifrm.document.open();
+ 
+        text = document.getElementById('ScienCalculatorOutput').value;
+        ifrm.document.write('<span style="font-size: x-large; text-align: right">' + text + '</span><br><br>');
+ 
+        ifrm.document.close();
+ 		
+ 		
+} 		
+</script>  		
+ 		
+ 		
+ 		
+ 		
+ 		
+<script type="text/javascript">
+    function Logbasea() {
+        var symbol = 'Log' + String.fromCharCode(8336) + '(;)';
+        insertAtCaret(document.getElementById('ScienCalculatorInput'), symbol, 0, 0, -2, 0);
+
+    }       
+</script>        		
+ 		
+ 		
+ 		
+<script type="text/javascript">		
+    function Logbasea2() {		
+        var symbol = 'Log' + String.fromCharCode(8336) + '(;)';        
+        var ListFuncOps = ['TextBoxForGraphY1', 'TextBoxForGraphY2', 'TextBoxForGraphY3', 'TextBoxForGraphY4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -2, 0);
+                break;
+            }
+        }
+
+        return;
+	
+ 		
+    } 		
+</script>    		
+ 		
+ 		
+ 		
+<script type="text/javascript">
+    function RecallAns(num) {
+ 
+        if (num == 1) {
+            var str = document.getElementById('ScienCalcabc3GE2aVersionC').value;
+            var str2 = str.split("=");
+ 
+            document.getElementById('ScienCalculatorInput').value += str2[1];
+        }
+        else if (num == 2) {
+            var str = document.getElementById('ScienCalcabc4GE2aVersionC').value;
+            var str2 = str.split("=");
+ 
+            document.getElementById('ScienCalculatorInput').value += str2[1];
+ 
+        }
+        else if (num == 3) {
+            var str = document.getElementById('ScienCalcabc5GE2aVersionC').value;
+            var str2 = str.split("=");
+ 
+            document.getElementById('ScienCalculatorInput').value += str2[1];
+ 
+        }
+        else if (num == 4) {
+            var str = document.getElementById('ScienCalcabc6GE2aVersionC').value;
+            var str2 = str.split("=");
+ 
+            document.getElementById('ScienCalculatorInput').value += str2[1];
+ 
+        }
+        else if (num == 5) {
+            var str = document.getElementById('ScienCalcabc7GE2aVersionC').value;
+            var str2 = str.split("=");
+ 
+            document.getElementById('ScienCalculatorInput').value += str2[1];
+ 
+        }
+        else if (num == 6) {
+            var str = document.getElementById('ScienCalcabc8GE2aVersionC').value;
+            var str2 = str.split("=");
+ 
+            document.getElementById('ScienCalculatorInput').value += str2[1];
+ 
+        }
+        else if (num == 7) {
+            var str = document.getElementById('ScienCalcabc9GE2aVersionC').value;
+            var str2 = str.split("=");
+ 
+            document.getElementById('ScienCalculatorInput').value += str2[1];
+ 
+        }
+        else if (num == 8) {
+            var str = document.getElementById('ScienCalcabc10GE2aVersionC').value;
+            var str2 = str.split("=");
+ 
+            document.getElementById('ScienCalculatorInput').value += str2[1];
+ 
+        }
+        else if (num == 9) {
+             var str = document.getElementById('ScienCalcabc11GE2aVersionC').value;
+            var str2 = str.split("=");
+ 
+            document.getElementById('ScienCalculatorInput').value += str2[1];
+ 
+        }
+        else if (num == 10) {
+             var str = document.getElementById('ScienCalcabc12GE2aVersionC').value;
+            var str2 = str.split("=");
+ 
+            document.getElementById('ScienCalculatorInput').value += str2[1];
+ 
+        }
+ 
+ 
+ 
+    }       
+ 
+</script>  		
+ 		
+  
+  
+ 
+ 		
+ <script type="text/javascript">
+    function insertAtCaret(element, text, val1, val2, val3, val4) {
+        
+    var userSelection;
+        if (window.getSelection) {
+            element.focus();
+            userSelection = window.getSelection();
+            userSelection.text = text;
+            element.focus();
+ 
+            var startPos = element.selectionStart;
+            var endPos = element.selectionEnd;
+            var scrollTop = element.scrollTop;
+            element.value = element.value.substring(0, startPos + val1) + text + element.value.substring(endPos + val2, element.value.length);
+            element.focus(); 
+            element.selectionStart = startPos + text.length + val4;
+            element.selectionEnd = startPos + text.length + val3 ;
+            element.scrollTop = scrollTop;
+ 
+            return;
+ 
+        }
+        else if (document.selection) { 
+            userSelection = document.selection.createRange();
+        }
+     
+    }
+ 
+ 
+</script>  		
+ 		
+ 		
+
+ 		
+ 		
+<script type="text/javascript">		
+    function backspace() {		
+        var StrVal = document.getElementById('TextBoxForGraphY1').value;		
+        document.getElementById('TextBoxForGraphY1').value = StrVal.substr(0,StrVal.length-1);		
+    }		
+</script>         		
+ 		
+ 		
+<script type="text/javascript" > 		
+    function convertEnterToTab() { 		
+            if(event.keyCode==13) { 		
+                event.keyCode = 9; 		
+            } 		
+    } 		
+    document.onkeydown = convertEnterToTab;     		
+</script> 		
+ 		
+
+
+
+<script type="text/javascript">		
+    function num(xs) {
+        //var x = xs.toString();
+        var symbol = xs.toString();
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+
+    }
+ 
+ 
+ 
+ 
+    function nthroot2() {		
+        var symbol = "nthroot(;)";		
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -2, 0);
+	    return; 		
+ 		
+    }		
+</script>                 		
+ 		
+<script type="text/javascript">		
+    function parentheses() {		
+            		
+        symbol = "()";		
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+	    return; 
+    }		
+</script>                 		
+ 		
+<script type="text/javascript">		
+    function parentheses2() {		
+            		
+        var symbol = "()/()";	
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -4, 0);
+	    return;             	
+    }		
+</script>       		
+ 		
+<script type="text/javascript">		
+    function LogLog() {		
+            		
+        var symbol = "log()/Log()";		
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -2, 0);
+	    return; 
+    }		
+</script>     
+          		
+<script type="text/javascript">
+    function bracket(val) {
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        if (val == 1) {
+            var symbol = '[';
+            insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+        }
+        else if (val == 2) {
+            var symbol = ']';
+            insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+        }
+        else if (val == 3) {
+            var symbol = '[ ]';
+            insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -2, 0);
+        }
+        return;
+    }
+
+    function sup(num, ss) {
+        if (ss == '') {
+            if (num == 0) {
+                var symbol = String.fromCharCode(8304);
+            }
+            else if (num == 1) {
+                var symbol = String.fromCharCode(185);
+            }
+            else if (num == 2) {
+                var symbol = String.fromCharCode(178);
+            }
+            else if (num == 3) {
+                var symbol = String.fromCharCode(179);
+            }
+            else if (num == 4) {
+                var symbol = String.fromCharCode(8308);
+            }
+            else if (num == 5) {
+                var symbol = String.fromCharCode(8309);
+            }
+            else if (num == 6) {
+                var symbol = String.fromCharCode(8310);
+            }
+            else if (num == 7) {
+                var symbol = String.fromCharCode(8311);
+            }
+            else if (num == 8) {
+                var symbol = String.fromCharCode(8312);
+            }
+            else if (num == 9) {
+                var symbol = String.fromCharCode(8313);
+            }
+            else if (num == 10) {
+                var symbol = String.fromCharCode(185) + String.fromCharCode(8304);
+            }
+            else if (num == 11) {
+                var symbol = String.fromCharCode(185) + String.fromCharCode(185);
+            }
+            else if (num == 12) {
+                var symbol = String.fromCharCode(185) + String.fromCharCode(178);
+            }
+        }
+        else {
+            if (num == 0) {
+                var symbol = 'x' + String.fromCharCode(8304);
+            }
+            else if (num == 1) {
+                var symbol = 'x' + String.fromCharCode(185);
+            }
+            else if (num == 2) {
+                var symbol = 'x' + String.fromCharCode(178);
+            }
+            else if (num == 3) {
+                var symbol = 'x' + String.fromCharCode(179);
+            }
+            else if (num == 4) {
+                var symbol = 'x' + String.fromCharCode(8308);
+            }
+            else if (num == 5) {
+                var symbol = 'x' + String.fromCharCode(8309);
+            }
+            else if (num == 6) {
+                var symbol = 'x' + String.fromCharCode(8310);
+            }
+            else if (num == 7) {
+                var symbol = 'x' + String.fromCharCode(8311);
+            }
+        }
+
+
+        symbol = symbol.replace(" ", "");
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+        return;
+
+    }       
+</script>      		
+ 		
+  		
+		
+ 		
+<script type="text/javascript">
+    function plus() {
+        var symbol = " + ";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+        return;
+    }
+
+
+    function minus() {
+
+        var symbol = " - ";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+        return;
+    }
+
+
+
+    function mult() {
+        var symbol = "*";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+        return;
+
+    }
+
+    function div2() {
+        var symbol = "/";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+        return;
+    }
+
+    function div3() {
+        var symbol = "÷";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+        return;
+    }
+
+    function decimalll() {
+        var symbol = ".";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+
+        return;
+    }
+
+
+    function openpppp() {
+        var symbol = "(";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+
+        return;
+    }
+
+    function closepppp() {
+        var symbol = ")";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+
+        return;
+    }
+
+
+
+
+
+
+    function pi() {
+        var symbol = String.fromCharCode(960);
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+
+        return;
+    }
+
+
+    function TenN() {
+
+        var symbol = "10^()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+
+    }
+
+
+    function econstant2() {
+
+        var symbol = "e";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+
+        return;
+    }
+
+    function econstant3() {
+
+        var symbol = "e^()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+
+    function plus_or_minus() {
+        var symbol = "-";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+        return;
+    }
+
+
+
+    function root2() {
+        var symbol1 = String.fromCharCode(947);
+        var symbol2 = String.fromCharCode(8260);
+        var symbol3 = String.fromCharCode(8254);  //overline        
+        var symbol4 = String.fromCharCode(8730);  //square root     
+        var symbol5 = String.fromCharCode(8731);  //cuberoot        
+        var symbol6 = String.fromCharCode(8732);  //4th root        
+        var symbol7 = String.fromCharCode(773);  //overline (on top of a character)     
+        var symbol8 = String.fromCharCode(160);   //space       
+
+        var symbol = symbol4 + symbol8 + symbol7 + "()";
+
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+
+    }
+
+
+    function root3() {
+        var symbol1 = String.fromCharCode(947);
+        var symbol2 = String.fromCharCode(8260);
+        var symbol3 = String.fromCharCode(8254);
+        var symbol4 = String.fromCharCode(8730);  //square root     
+        var symbol5 = String.fromCharCode(8731);  //cuberoot        
+        var symbol6 = String.fromCharCode(8732);  //4th root        
+        var symbol7 = String.fromCharCode(773);  //overline (on top of a character)     
+        var symbol8 = String.fromCharCode(160);   //space       
+
+        var symbol = symbol5 + symbol8 + symbol7 + "()";
+
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+
+        return;
+
+    }
+
+
+    function root4() {
+        var symbol1 = String.fromCharCode(947);
+        var symbol2 = String.fromCharCode(8260);
+        var symbol3 = String.fromCharCode(8254);
+        var symbol4 = String.fromCharCode(8370);  //square root     
+        var symbol5 = String.fromCharCode(8731);  //cuberoot        
+        var symbol6 = String.fromCharCode(8732);  //4th root        
+        var symbol7 = String.fromCharCode(773);  //overline (on top of a character)     
+        var symbol8 = String.fromCharCode(160);   //space       
+
+        var symbol = symbol6 + symbol8 + symbol7 + "()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+
+        return;
+
+    }
+
+
+    function power2() {
+        var symbol = "^";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+
+        return;
+    }
+
+    function leftdel() {
+        var symbol = '';
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        //insertAtCaret2(document.getElementById(FocusID), symbol,  -1, 0,-1,0);
+        insertAtCaret(document.getElementById(FocusID), symbol, -1, 0, -1, 0);
+
+        return;
+    }
+
+
+    function rightdel() {
+
+        var symbol = '';
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 1, 0, 0);
+
+        return;
+    }
+
+
+    function leftarrow() {
+
+        var symbol = '';
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function rightarrow() {
+
+        var symbol = '';
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 1, 2);
+
+        return;
+    }
+
+
+    function Polynomial2() {
+        var symbol = "()x" + String.fromCharCode(178) + " + ()x";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 1, 2);
+
+        return;
+    }
+
+
+    function Polynomial3() {
+        var symbol = "()x" + String.fromCharCode(179) + " + ()x" + String.fromCharCode(178) + " + ()x";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 1, 2);
+
+        return;
+    }
+
+
+    function Polynomial4() {
+        var symbol = "()x" + String.fromCharCode(8308) + " + ()x" + String.fromCharCode(179)
+                       + " + ()x" + String.fromCharCode(178) + " + ()x";
+
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 1, 2);
+
+        return;
+    }
+
+
+    function Polynomial5() {
+        var symbol = "()x" + String.fromCharCode(8309) + " + ()x" + String.fromCharCode(8308)
+                       + " + ()x" + String.fromCharCode(179) + " + ()x" + String.fromCharCode(178)
+                       + " + ()x";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 1, 2);
+
+        return;
+    }
+
+
+
+
+    function Polynomial6() {
+        var symbol = "()x" + String.fromCharCode(8310)
+                       + " + ()x" + String.fromCharCode(8309) + " + ()x" + String.fromCharCode(8308)
+                       + " + ()x" + String.fromCharCode(179) + " + ()x" + String.fromCharCode(178)
+                       + " + ()x";
+
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 1, 2);
+
+        return;
+    }
+
+
+
+
+    function Polynomial7() {
+        var symbol = "()x" + String.fromCharCode(8311) + " + ()x" + String.fromCharCode(8310)
+                       + " + ()x" + String.fromCharCode(8309) + " + ()x" + String.fromCharCode(8308)
+                       + " + ()x" + String.fromCharCode(179) + " + ()x" + String.fromCharCode(178)
+                       + " + ()x";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 1, 2);
+
+        return;
+    }
+
+
+
+    function Acot() {
+        var symbol = "Acot()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+
+    }
+
+    function Acsc() {
+        var symbol = "Acsc()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+
+    function Asec() {
+        var symbol = "Asec()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function cos() {
+        //document.getElementById('TextBoxForGraphY1').value += "Cos(";     
+        var symbol = "Cos()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function Cosh() {
+        //document.getElementById('TextBoxForGraphY1').value += "Cos(";     
+        var symbol = "Cosh()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+
+    function Sinh() {
+        //document.getElementById('TextBoxForGraphY1').value += "Cos(";     
+        var symbol = "Sinh()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+
+    function Tanh() {
+        //document.getElementById('TextBoxForGraphY1').value += "Cos(";     
+        var symbol = "Tanh()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+
+    function Sech() {
+        //document.getElementById('TextBoxForGraphY1').value += "Cos(";     
+        var symbol = "Sech()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+
+    }
+
+
+    function Csch() {
+        //document.getElementById('TextBoxForGraphY1').value += "Cos(";     
+        var symbol = "Csch()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+
+    function Coth() {
+        //document.getElementById('TextBoxForGraphY1').value += "Cos(";     
+        var symbol = "Coth()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+
+
+    function sin() {
+        //document.getElementById('TextBoxForGraphY1').value += "Sin(";     
+        var symbol = "Sin()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function tan() {
+        //document.getElementById('TextBoxForGraphY1').value += "Tan(";     
+        var symbol = "Tan()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function Acos() {
+        //document.getElementById('TextBoxForGraphY1').value += "ACOS(";        
+        var symbol = "ACos()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function Asin() {
+
+        //document.getElementById('TextBoxForGraphY1').value += "ASIN(";        
+        var symbol = "Asin()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function Atan() {
+        //document.getElementById('TextBoxForGraphY1').value += "ATAN(";        
+        var symbol = "Atan()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+
+    function csc() {
+        //document.getElementById('TextBoxForGraphY1').value += "COS_deg(";     
+        var symbol = "Csc()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function sec() {
+        var symbol = "Sec()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function cot() {
+        var symbol = "Cot()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function log() {
+        //document.getElementById('TextBoxForGraphY1').value += "Ln(";      
+        var symbol = "Ln()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+    function log10() {
+        //document.getElementById('TextBoxForGraphY1').value += "Log(";     
+        var symbol = "Log()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+
+        return;
+    }
+
+
+
+
+
+
+
+    function xvariable() {
+        var symbol = "x";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+        return;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                break;
+            }
+        }
+
+        return;
+
+    }
+
+    function yvariable() {
+        var symbol = "^";
+        var ListFuncOps = ['Ellipse1', 'Ellipse3'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+    function tvariable() {
+        var symbol = "t";
+        var ListFuncOps = ['ParametricX1', 'ParametricY1', 'ParametricX2', 'ParametricY2'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+                break;
+            }
+        }
+
+        return;
+
+    }
+
+
+
+
+    function theta() {
+
+        var symbol = String.fromCharCode(952);   //theta   
+        var ListFuncOps = ['PolarR1', 'PolarR2', 'PolarR3', 'PolarR4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, -1, 0);
+                break;
+            }
+        }
+
+        return;
+
+    }
+
+
+
+    function MainView() {
+
+        document.getElementById('xMinParameter').value = "-15";
+        document.getElementById('xMaxParameter').value = "15";
+        document.getElementById('yMinParameter').value = "-15";
+        document.getElementById('yMaxParameter').value = "15";
+
+
+        GraphingCalculator();
+
+
+    }
+
+</script>
+ 
+<script type="text/javascript">
+ 
+    function ZoomIn() {
+ 
+        if (document.getElementById('ShadingModeIndicator').value == "1") {
+            return;
+        }
+ 
+ 
+        var s2 = document.getElementById('xMinParameter').value;
+        var s3 = document.getElementById('xMaxParameter').value;
+        var s4 = document.getElementById('yMinParameter').value;
+        var s5 = document.getElementById('yMaxParameter').value;
+ 
+        var ZoomFactor = 0.5;
+ 
+        var result2 = ZoomFactor * FindValue(s2);
+        var result3 = ZoomFactor * FindValue(s3);
+        var result4 = ZoomFactor * FindValue(s4);
+        var result5 = ZoomFactor * FindValue(s5);
+ 
+        var dx = (result3 - result2) / 30;
+        var val1 = result2 / (result3 - result2);
+        var val1 = parseInt(val1 * 30);
+        val1 = Math.abs(val1);
+        var val2 = 30 - val1;
+ 
+        if (dx < 1) {
+            if (dx >= 0.5) {
+                result2 = -0.5 * val1;
+                result3 = 0.5 * val2;
+            }
+            else if (dx >= 0.25) {
+                result2 = -0.25 * val1;
+                result3 = 0.25 * val2;
+            }
+            else if (dx >= 0.125) {
+                result2 = -0.125 * val1;
+                result3 = 0.125 * val2;
+            }
+ 
+            else if (dx >= 0.05) {
+                result2 = -0.05 * val1;
+                result3 = 0.05 * val2;
+            }
+            else if (dx >= 0.001) {
+                result2 = -0.001 * val1;
+                result3 = 0.001 * val2;
+            }
+            else if (dx >= 0.0005) {
+                result2 = -0.0005 * val1;
+                result3 = 0.0005 * val2;
+            }
+            else if (dx >= 0.00001) {
+                result2 = -0.00001 * val1;
+                result3 = 0.00001 * val2;
+            }
+            else if (dx >= 0.000005) {
+                result2 = -0.000005 * val1;
+                result3 = 0.000005 * val2;
+            }
+ 
+ 
+            else {
+                for (var i = 7; i <= 300; i++) {
+                    if (i % 2 == 0) {
+                        var value1 = 5 * Math.pow(10, -i);
+                        if (dx >= value1) {
+                            result2 = -value1 * val1;
+                            result3 = value1 * val1;
+                            break;
+                        }
+                    }
+                    else {
+                        var value1 = Math.pow(10, -i);
+                        if (dx >= value1) {
+                            result2 = -value1 * val1;
+                            result3 = value1 * val1;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+ 
+ 
+ 
+        document.getElementById('xMinParameter').value = toFixed(result2);
+        document.getElementById('xMaxParameter').value = toFixed(result3);
+ 
+ 
+        var dy = (result5 - result4) / 30;
+        var val3 = result4 / (result5 - result4);
+        var val3 = parseInt(val3 * 30);
+        val3 = Math.abs(val3);
+        var val4 = 30 - val3;
+ 
+ 
+        //alert("hell0 dy = " + dy + "..... val3 = " + val3 + "...... val4 = " + val4);
+        if (dy < 1) {
+            if (dy >= 0.5) {
+                result4 = -0.5 * val3;
+                result5 = 0.5 * val4;
+            }
+            else if (dy >= 0.25) {
+                result4 = -0.25 * val3;
+                result5 = 0.25 * val4;
+            }
+            else if (dy >= 0.125) {
+                result4 = -0.125 * val3;
+                result5 = 0.125 * val4;
+            }
+            else if (dy >= 0.05) {
+                result4 = -0.05 * val3;
+                result5 = 0.05 * val4;
+            }
+            else if (dy >= 0.001) {
+                result4 = -0.001 * val3;
+                result5 = 0.001 * val4;
+            }
+            else if (dy >= 0.0005) {
+                result4 = -0.0005 * val3;
+                result5 = 0.0005 * val4;
+            }
+            else if (dy >= 0.00001) {
+                result4 = -0.00001 * val3;
+                result5 = 0.00001 * val4;
+            }
+            else if (dy >= 0.000005) {
+                result4 = -0.000005 * val3;
+                result5 = 0.000005 * val4;
+            }
+ 
+            else {
+                for (var i = 7; i <= 300; i++) {
+                    if (i % 2 == 0) {
+                        var value1 = 5 * Math.pow(10, -i);
+                        if (dx >= value1) {
+                            result4 = -value1 * val3;
+                            result5 = value1 * val4;
+                            break;
+                        }
+                    }
+                    else {
+                        var value1 = Math.pow(10, -i);
+                        if (dx >= value1) {
+                            result4 = -value1 * val3;
+                            result5 = value1 * val4;
+                            break;
+                        }
+                    }
+                }
+ 
+            }
+        }
+ 
+ 
+        document.getElementById('yMinParameter').value = toFixed(result4);
+        document.getElementById('yMaxParameter').value = toFixed(result5);
+ 
+ 
+        //document.getElementById('xMinParameter').value = FindValue(result2 + "*2");
+        //document.getElementById('xMaxParameter').value = FindValue(result3 + "*2");
+        //document.getElementById('yMinParameter').value = FindValue(result4 + "*2");
+        //document.getElementById('yMaxParameter').value = FindValue(result5 + "*10");
+ 
+        GraphingCalculator();
+ 
+ 
+   }       
+ 
+</script>  		
+ 
+<script type="text/javascript">
+    function ZoomOut() {
+        if (document.getElementById('ShadingModeIndicator').value == "1") {
+            return;
+        }
+ 
+        var s2 = document.getElementById('xMinParameter').value;
+        var s3 = document.getElementById('xMaxParameter').value;
+        var s4 = document.getElementById('yMinParameter').value;
+        var s5 = document.getElementById('yMaxParameter').value;
+ 
+        var ZoomFactor = 2;
+ 
+        var result2 = ZoomFactor * FindValue(s2);
+        var result3 = ZoomFactor * FindValue(s3);
+        var result4 = ZoomFactor * FindValue(s4);
+        var result5 = ZoomFactor * FindValue(s5);
+ 
+        var dx = (result3 - result2) / 30;
+        var val1 = result2 / (result3 - result2);
+        var val1 = parseInt(val1 * 30);
+        val1 = Math.abs(val1);
+        var val2 = 30 - val1;
+ 
+        if (dx > 4) {
+            if (dx < 10) {
+                result2 = -5 * val1;
+                result3 = 5 * val2;
+            }
+            else if (dx < 20) {
+                result2 = -10 * val1;
+                result3 = 10 * val2;
+            }
+            else if (dx < 50) {
+                result2 = -25 * val1;
+                result3 = 25 * val2;
+            }
+            else if (dx < 100) {
+                result2 = -50 * val1;
+                result3 = 50 * val2;
+            }
+            else if (dx < 200) {
+                result2 = -100 * val1;
+                result3 = 100 * val2;
+            }
+            else if (dx < 500) {
+                result2 = -250 * val1;
+                result3 = 250 * val2;
+            }
+            else if (dx < 1000) {
+                result2 = -500 * val1;
+                result3 = 500 * val2;
+            }
+            else if (dx < 5000) {
+                result2 = -2500 * val1;
+                result3 = 2500 * val2;
+            }
+            else if (dx < 10000) {
+                result2 = -5000 * val1;
+                result3 = 5000 * val2;
+            }
+            else if (dx < 20000) {
+                result2 = -10000 * val1;
+                result3 = 10000 * val2;
+            }
+            else if (dx < 50000) {
+                result2 = -25000 * val1;
+                result3 = 25000 * val2;
+            }
+ 
+            else if (dx < 100000) {
+                result2 = -50000 * val1;
+                result3 = 50000 * val2;
+            }
+            else if (dx < 200000) {
+                result2 = -100000 * val1;
+                result3 = 100000 * val2;
+            }
+            else if (dx < 500000) {
+                result2 = -250000 * val1;
+                result3 = 250000 * val2;
+            }
+            else {
+                for (var i = 6; i <= 300; i++) {
+                    if (dx < Math.pow(10, i)) {
+                        result2 = -Math.pow(10, i) * val1;
+                        result3 = Math.pow(10, i) * val2;
+                        break;
+                    }
+                }
+            }
+ 
+        }
+ 
+ 
+ 
+        document.getElementById('xMinParameter').value = toFixed(result2);
+        document.getElementById('xMaxParameter').value = toFixed(result3);
+ 
+ 
+        var dy = (result5 - result4) / 30;
+        var val3 = result4 / (result5 - result4);
+        var val3 = parseInt(val3 * 30);
+        val3 = Math.abs(val3);
+        var val4 = 30 - val3;
+ 
+        if (dy > 4) {
+            if (dy < 10) {
+                result4 = -5 * val3;
+                result5 = 5 * val4;
+ 
+            }
+            else if (dy < 20) {
+                result4 = -10 * val3;
+                result5 = 10 * val4;
+ 
+            }
+            else if (dy < 50) {
+                result4 = -25 * val3;
+                result5 = 25 * val4;
+ 
+            }
+ 
+            else if (dy < 100) {
+                result4 = -50 * val3;
+                result5 = 50 * val4;
+ 
+            }
+            else if (dy < 200) {
+                result4 = -100 * val3;
+                result5 = 100 * val4;
+ 
+            }
+            else if (dy < 500) {
+                result4 = -250 * val3;
+                result5 = 250 * val4;
+ 
+            }
+            else if (dy < 1000) {
+                result4 = -500 * val3;
+                result5 = 500 * val4;
+            }
+ 
+            else if (dy < 5000) {
+                result4 = -2500 * val3;
+                result5 = 2500 * val4;
+            }
+ 
+            else if (dy < 10000) {
+                result4 = -5000 * val3;
+                result5 = 5000 * val4;
+            }
+ 
+            else if (dy < 20000) {
+                result4 = -10000 * val3;
+                result5 = 10000 * val4;
+            }
+            else if (dy < 50000) {
+                result4 = -25000 * val3;
+                result5 = 25000 * val4;
+            }
+ 
+            else if (dy < 100000) {
+                result4 = -50000 * val3;
+                result5 = 50000 * val4;
+            }
+ 
+            else if (dy < 200000) {
+                result4 = -100000 * val3;
+                result5 = 100000 * val4;
+            }
+            else if (dy < 500000) {
+                result4 = -250000 * val3;
+                result5 = 250000 * val4;
+            }
+ 
+            else {
+                for (var i = 6; i <= 300; i++) {
+                    if (dy < Math.pow(10, i)) {
+                        result4 = -Math.pow(10, i) * val3;
+                        result5 = Math.pow(10, i) * val4;
+                        break;
+                    }
+                }
+            }
+ 
+        }
+ 
+        document.getElementById('yMinParameter').value = toFixed(result4);
+        document.getElementById('yMaxParameter').value = toFixed(result5);
+ 
+ 
+        //document.getElementById('xMinParameter').value = FindValue(result2 + "*2");
+        //document.getElementById('xMaxParameter').value = FindValue(result3 + "*2");
+        //document.getElementById('yMinParameter').value = FindValue(result4 + "*2");
+        //document.getElementById('yMaxParameter').value = FindValue(result5 + "*10");
+ 
+        GraphingCalculator();
+ 
+ 
+ 
+    }
+</script>
+
+ 
+ 
+<script type="text/javascript">
+ 
+
+    function MainView2() {
+ 
+        document.getElementById('TextBoxForGraphX1').value = "0";
+ 
+    }
+ 
+ 
+ 
+    function clearrrYvalue() {
+ 
+        document.getElementById('Y1value').value = '';
+ 
+        document.getElementById('Y2value').value = '';
+ 
+        document.getElementById('Y3value').value = '';
+ 
+        document.getElementById('Y4value').value = '';
+ 
+        document.getElementById('Y5value').value = '';
+ 
+    }
+ 
+ 
+    function clearrr() {
+ 
+        document.getElementById('FindYforSpecificX1').value = '';
+ 
+        document.getElementById('FindYforSpecificX2').value = '';
+ 
+        document.getElementById('FindYforSpecificX3').value = '';
+ 
+        document.getElementById('FindYforSpecificX4').value = '';
+ 
+        document.getElementById('FindYforSpecificX5').value = '';
+ 
+    }
+ 
+    function clearVertical() {
+ 
+        document.getElementById('TextBoxForGraphX1').value = '';
+ 
+        document.getElementById('TextBoxForGraphX2').value = '';
+ 
+        document.getElementById('TextBoxForGraphX3').value = '';
+ 
+        document.getElementById('TextBoxForGraphX4').value = '';
+ 
+        document.getElementById('GraphCalcCombine47VersionC').value = '';
+ 
+ 
+    }
+ 
+ 
+ 
+ 
+    function clearrr34() {
+ 
+        document.getElementById('Point1X').value = '';
+        document.getElementById('Point1Y').value = '';
+        document.getElementById('Point2X').value = '';
+        document.getElementById('Point2Y').value = '';
+        document.getElementById('Point3X').value = '';
+        document.getElementById('Point3Y').value = '';
+        document.getElementById('Point4X').value = '';
+        document.getElementById('Point4Y').value = '';
+        document.getElementById('Point5X').value = '';
+        document.getElementById('Point5Y').value = '';
+        document.getElementById('Point6X').value = '';
+        document.getElementById('Point6Y').value = '';
+ 
+ 
+        GraphingCalculator();
+    }
+ 
+    function clearrr35() {
+ 
+        document.getElementById('PointOpen1X').value = '';
+        document.getElementById('PointOpen1Y').value = '';
+        document.getElementById('PointOpen2X').value = '';
+        document.getElementById('PointOpen2Y').value = '';
+        document.getElementById('PointOpen3X').value = '';
+        document.getElementById('PointOpen3Y').value = '';
+        document.getElementById('PointOpen4X').value = '';
+        document.getElementById('PointOpen4Y').value = '';
+        document.getElementById('PointOpen5X').value = '';
+        document.getElementById('PointOpen5Y').value = '';
+        document.getElementById('PointOpen6X').value = '';
+        document.getElementById('PointOpen6Y').value = '';
+ 
+        GraphingCalculator();
+    }
+ 
+ 
+    function clearrr37() {
+ 
+        document.getElementById('PointPolar1X').value = '';
+        document.getElementById('PointPolar1Y').value = '';
+        document.getElementById('PointPolar2X').value = '';
+        document.getElementById('PointPolar2Y').value = '';
+        document.getElementById('PointPolar3X').value = '';
+        document.getElementById('PointPolar3Y').value = '';
+        document.getElementById('PointPolar4X').value = '';
+        document.getElementById('PointPolar4Y').value = '';
+        document.getElementById('PointPolar5X').value = '';
+        document.getElementById('PointPolar5Y').value = '';
+        document.getElementById('PointPolar6X').value = '';
+        document.getElementById('PointPolar6Y').value = '';
+ 
+ 
+        GraphingCalculator();
+    }
+ 
+ 
+ 
+    function clearrr2() {
+        var symbol = '';
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        document.getElementById(FocusID).value = '';
+        return;
+    }
+ 
+ 
+    function Abs() {
+        //document.getElementById('TextBoxForGraphY1').value += "Abs(";     
+        var symbol = "Abs()";
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+	    return;
+    }
+ 
+ 
+ 
+ 
+    function comma() {
+        var symbol = ";";    
+        var FocusID = document.getElementById('CurrentFocusID').value;
+        insertAtCaret(document.getElementById(FocusID), symbol, 0, 0, 0, 0);
+	    return;
+    
+    }
+
+
+</script>        		
+ 		
+ 		 		
+ 
+ 
+ 		
+<script type="text/javascript">
+    function Example1() {
+
+        var ttt = document.getElementById('operationID').value;
+        if (ttt == "+" || ttt == "-" || ttt == "*" || ttt == "/" || ttt == "o") {
+            document.getElementById('Case1box1').value = "3x⁴ + 3x³ - 3x + 5";
+            document.getElementById('Case1box2').value =  "x + 8";
+        }
+
+        PolyOperations();
+
+        return;
+
+    }       
+
+</script>        		
+     		
+
+
+
+
+<script type="text/javascript">
+    function FlipEntries() {
+
+        var ttt = document.getElementById('operationID').value;
+        if (ttt == "+" || ttt == "-" || ttt == "*" || ttt == "/" || ttt == "o") {
+            var temp = document.getElementById('Case1box1').value;
+            document.getElementById('Case1box1').value = document.getElementById('Case1box2').value;
+            document.getElementById('Case1box2').value = temp;
+        }
+
+        return;
+
+    }       
+
+</script>      	 		
+
+
+ 		
+<script type="text/javascript">		
+    function Example4() {		
+ 		
+        var symbol = String.fromCharCode(179);		
+        document.getElementById('TextBoxForGraphY1').value = "2(3.2x + 4/5)" + symbol + "- 4/7";		
+	
+    }		
+ 		
+</script>      		
+ 		
+<script type="text/javascript">		
+    function Example5() {		
+ 		
+        var symbol = String.fromCharCode(179);		
+        document.getElementById('TextBoxForGraphY1').value = "(3.2x + 4/5)/(x + 2)" + symbol;		
+  
+    }		
+ 		
+</script>      		
+ 		
+<script type="text/javascript">		
+    function Example6() {		
+ 		
+        var symbol = String.fromCharCode(179);		
+        document.getElementById('TextBoxForGraphY1').value = "2Abs(3.2x + 4/5) - 6";		
+	
+    }		
+ 		
+</script>   		
+ 		
+<script type="text/javascript">
+    function Reflection(x) {
+        document.getElementById('ReflectionModeIndicator').value = x;
+        GraphingCalculator();
+ 
+    }       
+</script> 		
+ 		
+ 
+ 
+<script type="text/javascript">
+    function ineq1() {
+        var symbol = "  {x " + String.fromCharCode(8804) + " }";
+        var ListFuncOps = ['TextBoxForGraphY1', 'TextBoxForGraphY2', 'TextBoxForGraphY3', 'TextBoxForGraphY4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+    function ineq2() {
+        var symbol = "  {x < " + " }";
+        var ListFuncOps = ['TextBoxForGraphY1', 'TextBoxForGraphY2', 'TextBoxForGraphY3', 'TextBoxForGraphY4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+
+    }
+
+
+    function ineq3() {
+        var symbol = "  {x " + String.fromCharCode(8805) + " }";
+        var ListFuncOps = ['TextBoxForGraphY1', 'TextBoxForGraphY2', 'TextBoxForGraphY3', 'TextBoxForGraphY4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+    function ineq4() {
+        var symbol = "  {x > " + " }";
+        var ListFuncOps = ['TextBoxForGraphY1', 'TextBoxForGraphY2', 'TextBoxForGraphY3', 'TextBoxForGraphY4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+    function ineq5() {
+        var symbol = "  {x " + String.fromCharCode(8800) + " }";
+        var ListFuncOps = ['TextBoxForGraphY1', 'TextBoxForGraphY2', 'TextBoxForGraphY3', 'TextBoxForGraphY4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+    function ineq6() {
+        var symbol = "  {x = " + " }";
+        var ListFuncOps = ['TextBoxForGraphY1', 'TextBoxForGraphY2', 'TextBoxForGraphY3', 'TextBoxForGraphY4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+
+    function ineq1B() {
+        var symbol = "  {y " + String.fromCharCode(8804) + " }";
+        var ListFuncOps = ['TextBoxForGraphX1', 'TextBoxForGraphX2', 'TextBoxForGraphX3', 'TextBoxForGraphX4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+    function ineq2B() {
+        var symbol = "  {y < " + " }";
+        var ListFuncOps = ['TextBoxForGraphX1', 'TextBoxForGraphX2', 'TextBoxForGraphX3', 'TextBoxForGraphX4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+    function ineq3B() {
+        var symbol = "  {y " + String.fromCharCode(8805) + " }";
+        var ListFuncOps = ['TextBoxForGraphX1', 'TextBoxForGraphX2', 'TextBoxForGraphX3', 'TextBoxForGraphX4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+    function ineq4B() {
+        var symbol = "  {y > " + " }";
+        var ListFuncOps = ['TextBoxForGraphX1', 'TextBoxForGraphX2', 'TextBoxForGraphX3', 'TextBoxForGraphX4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+    function ineq5B() {
+        var symbol = "  {y " + String.fromCharCode(8800) + " }";
+        var ListFuncOps = ['TextBoxForGraphX1', 'TextBoxForGraphX2', 'TextBoxForGraphX3', 'TextBoxForGraphX4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+    function ineq6B() {
+        var symbol = "  {y = " + " }";
+        var ListFuncOps = ['TextBoxForGraphX1', 'TextBoxForGraphX2', 'TextBoxForGraphX3', 'TextBoxForGraphX4'];
+        var FocusID = document.getElementById('CurrentFocusID').value;
+
+        for (indx = 0; indx < ListFuncOps.length; indx++) {
+            if (FocusID == ListFuncOps[indx]) {
+                insertAtCaret(document.getElementById(FocusID), symbol,0, 0, -1,0);
+                break;
+            }
+        }
+
+        return;
+    }
+
+
+
+
+    function TrigMode(mode) {
+        if (mode == 0) {
+            document.getElementById('RadianOrDegreeMode').value = 'radian mode';
+            document.getElementById('RadianOrDegreeModeScienCalculator').value = 'radian mode'
+        }
+        else {
+            document.getElementById('RadianOrDegreeMode').value = 'degree mode';
+            document.getElementById('RadianOrDegreeModeScienCalculator').value = 'degree mode'
+        }
+
+
+    }
+
+
+    function ShadingColor(val) {
+        if (val == 1) {
+            document.getElementById('ShadingColorBox').value = 'Black'
+        }
+        else if (val == 2) {
+            document.getElementById('ShadingColorBox').value = 'Red'
+        }
+        else if (val == 3) {
+            document.getElementById('ShadingColorBox').value = 'Lime'
+        }
+        else if (val == 4) {
+            document.getElementById('ShadingColorBox').value = 'Blue'
+        }
+        else if (val == 5) {
+            document.getElementById('ShadingColorBox').value = 'Yellow'
+        }
+        else if (val == 6) {
+            document.getElementById('ShadingColorBox').value = 'Cyan'
+        }
+        else if (val == 7) {
+            document.getElementById('ShadingColorBox').value = 'Magenta'
+        }
+        else if (val == 8) {
+            document.getElementById('ShadingColorBox').value = 'Silver'
+        }
+        else if (val == 9) {
+            document.getElementById('ShadingColorBox').value = 'Maroon'
+        }
+        else if (val == 10) {
+            document.getElementById('ShadingColorBox').value = 'White'
+        }
+    }
+
+
+    function CartesianMode(val) {
+        document.getElementById('CartesianSystemIndicator').value = val;
+        GraphingCalculator();
+    }
+
+    function PolarMode(val) {
+        document.getElementById('PolarSystemIndicator').value = val;
+        GraphingCalculator();
+    }
+
+
+
+</script> 		
+ 		
+    <script type="text/javascript">
+        function dropdownbox2() {
+
+            var val = document.getElementById("mydropdown2").value;
+            if (val == '26B') {
+                window.open("../SyntheticDivision/SyntheticDivisionMain.cshtml", "SyntheticDivisionMain");
+                return;
+            }
+
+            if (val == 1) {
+                window.open("../GraphingCalculator1/CircleGeneralForm2.cshtml", "CircleGeneralForm");
+            }
+            else if (val == 2) {
+                window.open("../_CollegeAlgebra/CompleteSquare2.cshtml", "CompleteSquare");
+            }
+            else if (val == 3) {
+                window.open("../GraphingCalculator1/PolynomialOperation33.cshtml ", "PolynomialOperation33");
+            }
+            else if (val == 4) {
+                window.open("../GraphingCalculator1/CircleGeneralForm3.cshtml ", "CircleGeneralForm3");
+            }
+            else if (val == 5) {
+                window.open("../GraphingCalculator1/ConicGeneral2.cshtml ", "ConicGeneral2 ");
+            }
+            else if (val == 6) {
+                window.open("../GraphingCalculator1/ConicGeneral.cshtml ", "ConicGeneral");
+            }
+            else if (val == 7) {
+                window.open("../GraphingCalculator1/DistanceTwoPoints.cshtml ", "DistanceTwoPoints");
+            }
+            else if (val == 8) {
+                window.open("../GraphingCalculator1/Ellipse.cshtml ", "Ellipse");
+            }
+            else if (val == 9) {
+                window.open("../GraphingCalculator1/FactorTrinomial.cshtml ", "FactorTrinomial ");
+            }
+            else if (val == 10) {
+                window.open("../GraphingCalculator1/FactorTrinomial2.cshtml ", "FactorTrinomial2");
+            }
+            else if (val == 11) {
+                window.open("../GraphingCalculator1/HyperbolaXY.cshtml ", "HyperbolaXY ");
+            }
+            else if (val == 12) {
+                window.open("../GraphingCalculator1/HyperbolaYX.cshtml ", "HyperbolaYX");
+            }
+            else if (val == 13) {
+                window.open("../GraphingCalculator1/LinearEquationWriting2.cshtml ", "LinearEquationWriting2 ");
+            }
+            else if (val == 14) {
+                window.open("../GraphingCalculator1/LogFunction.cshtml ", "LogFunction ");
+            }
+            else if (val == 15) {
+                window.open("../Matrix/MatrixMain.cshtml", "Matrix");
+            }
+            else if (val == 16) {
+                window.open("../GraphingCalculator1/Parabola1.cshtml ", "Parabola1 ");
+            }
+            else if (val == 17) {
+                window.open("../GraphingCalculator1/Parabola1B.cshtml ", "Parabola1B ");
+            }
+            else if (val == 18) {
+                window.open("../GraphingCalculator1/Parabola2.cshtml ", "Parabola2 ");
+            }
+            else if (val == 19) {
+                window.open("../GraphingCalculator1/Parabola2B.cshtml ", "Parabola2B ");
+            }
+            else if (val == 20) {
+                window.open("../GraphingCalculator1/AGraphingCalculator.cshtml ", "AGraphingCalculator ");
+            }
+            else if (val == 21) {
+                window.open("../GraphingCalculator1/PolynomialInequality.cshtml ", "PolynomialInequality ");
+            }
+            else if (val == 22) {
+                window.open("../GraphingCalculator1/PolynomialOperation.cshtml ", "PolynomialOperation ");
+            }
+            else if (val == 23) {
+                window.open("../GraphingCalculator1/PolynomialFactor.cshtml ", "PolynomialFactor ");
+            }
+            else if (val == 24) {
+                window.open("../GraphingCalculator1/QuadraticFormulaNew.cshtml", "QuadraticFormulaNew");
+            }
+            else if (val == 25) {
+                window.open("../GraphingCalculator1/QuadraticFormulaNew22.cshtml", "QuadraticFormulaNew22");
+            }
+            else if (val == 26) {
+                window.open("../GraphingCalculator1/RationalFunction.cshtml", "RationalFunction");
+            }
+
+            else if (val == 27) {
+                window.open("../GraphingCalculator1/SystemInequalities.cshtml", "SystemInequalities");
+            }
+            else if (val == 28) {
+                window.open("../GraphingCalculator1/SystemTwoEquations.cshtml", "SystemTwoEquations");
+            }
+
+            //window.open("../GraphingCalculator1/CircleGeneralForm2.cshtml","CircleGeneralForm","width=800px,height=800px");
+
+            //
+            return;
+        }
+
+
+        function diffquoteexample(casenum) {
+            if (casenum == '1') {
+                document.getElementById('box11').value = '3x² - 3x - 7';
+                FindParam('8');
+            }
+            else if (casenum == '2') {
+                document.getElementById('box11').value = '5x³ - 3x² - 3x - 1';
+                FindParam('8');
+            }
+            else if (casenum == '3') {
+                document.getElementById('box11').value = 'x⁵+2x³ - 5x² - 3x - 1';
+                FindParam('8');
+            }
+            else if (casenum == '4') {
+                document.getElementById('box11').value = '(5x-2)³ - 3(5x-7) - 1';
+                FindParam('8');
+            }
+            else if (casenum == '5') {
+                document.getElementById('box11').value = 'x³ - 3(x+4)² - 3x - 1';
+                FindParam('8');
+            }
+            else if (casenum == '6') {
+                document.getElementById('box12').value = '(3x² - 3x - 7) + (13x² - 23x - 17)';
+                FindParam('7');
+            }
+            else if (casenum == '7') {
+                document.getElementById('box12').value = '(5x³ - 3x² - 3x - 1) - (13x² - 23x - 17)';
+                FindParam('7');
+            }
+            else if (casenum == '8') {
+                document.getElementById('box12').value = '(x⁵+2x³ - 5x² - 3x - 1)*(3x + 4)';
+                FindParam('7');
+            }
+            else if (casenum == '8B') {
+                document.getElementById('box12').value = '(x⁵+2x³ - 5x² - 3x - 1)÷(3x + 4)';
+                FindParam('7');
+            }
+            else if (casenum == '9') {
+                document.getElementById('box12').value = '(5x-2)³ - 3(5x-7) - 1';
+                FindParam('7');
+            }
+            else if (casenum == '10') {
+                document.getElementById('box12').value = 'x³ - 3(x+4)² - 3x - 1';
+                FindParam('7');
+            }
+            else if (casenum == '11') {
+                document.getElementById('box13').value = '3x² - 3x - 7';
+                document.getElementById('box14').value = '13x² - 23x - 17';
+                FindParam('4');
+            }
+            else if (casenum == '12') {
+                document.getElementById('box13').value = '5x³ - 3x² - 3x - 1';
+                document.getElementById('box14').value = '13x² - 23x - 17';
+                FindParam('4');
+            }
+            else if (casenum == '13') {
+                document.getElementById('box13').value = 'x⁵+2x³ - 5x² - 3x - 1';
+                document.getElementById('box14').value = '3x + 4';
+                FindParam('4');
+            }
+            else if (casenum == '14') {
+                document.getElementById('box13').value = '(5x-2)³';
+                document.getElementById('box14').value = '-3(5x-7) - 1';
+                FindParam('4');
+            }
+            else if (casenum == '15') {
+                document.getElementById('box13').value = 'x³ - 3(x+4)²';
+                document.getElementById('box14').value = '-3x - 1';
+                FindParam('4');
+            }
+            else if (casenum == '16') {
+                document.getElementById('box15').value = '3x² - 3x - 7';
+                document.getElementById('box16').value = '13x² - 23x - 17';
+                FindParam('51');
+            }
+            else if (casenum == '17') {
+                document.getElementById('box15').value = '5x³ - 3x² - 3x - 1';
+                document.getElementById('box16').value = '13x² - 23x - 17';
+                FindParam('51');
+            }
+            else if (casenum == '18') {
+                document.getElementById('box15').value = 'x⁵+2x³ - 5x² - 3x - 1';
+                document.getElementById('box16').value = '3x + 4';
+                FindParam('51');
+            }
+            else if (casenum == '19') {
+                document.getElementById('box15').value = '(5x-2)³';
+                document.getElementById('box16').value = '-3(5x-7) - 1';
+                FindParam('51');
+            }
+            else if (casenum == '20') {
+                document.getElementById('box15').value = 'x³ - 3(x+4)²';
+                document.getElementById('box16').value = '-3x - 1';
+                FindParam('51');
+            }
+            else if (casenum == '1bb') {
+                document.getElementById('box11bb').value = 'x - 7';
+                FindParam('8bb');
+            }
+            else if (casenum == '2bb') {
+                document.getElementById('box11bb').value = '3x - 1';
+                FindParam('8bb');
+            }
+            else if (casenum == '3bb') {
+                document.getElementById('box11bb').value = '-6x - 1';
+                FindParam('8bb');
+            }
+            else if (casenum == '4bb') {
+                document.getElementById('box11bb').value = '5x-7';
+                FindParam('8bb');
+            }
+            else if (casenum == '5bb') {
+                document.getElementById('box11bb').value = 'x+4';
+                FindParam('8bb');
+            }
+            else if (casenum == '11b') {
+                document.getElementById('boxk1').value = '3x² - 3x - 7';
+                document.getElementById('boxk2').value = '13x² - 23x - 17';
+                document.getElementById('boxk3').value = 'x² - 3x';
+                document.getElementById('boxk4').value = 'x² - 23x';
+                document.getElementById('plusOrminus').innerHTML = '&nbsp; + &nbsp;'
+
+            }
+            else if (casenum == '12b') {
+                document.getElementById('boxk1').value = '3x² - 3x - 7';
+                document.getElementById('boxk2').value = '13x² - 23x - 17';
+                document.getElementById('boxk3').value = 'x² - 3x';
+                document.getElementById('boxk4').value = 'x² - 23x';
+                document.getElementById('plusOrminus').innerHTML = '&nbsp; - &nbsp;'
+            }
+            else if (casenum == '13b') {
+                document.getElementById('boxk1').value = '3x² - 3x - 7';
+                document.getElementById('boxk2').value = '13x² - 23x - 17';
+                document.getElementById('boxk3').value = 'x² - 3x';
+                document.getElementById('boxk4').value = 'x² - 23x';
+                document.getElementById('plusOrminus').innerHTML = '&nbsp; * &nbsp;'
+
+            }
+            else if (casenum == '14b') {
+                document.getElementById('boxk1').value = '3x² - 3x - 7';
+                document.getElementById('boxk2').value = '13x² - 23x - 17';
+                document.getElementById('boxk3').value = 'x² - 3x';
+                document.getElementById('boxk4').value = 'x² - 23x';
+                document.getElementById('plusOrminus').innerHTML = '&nbsp; ÷ &nbsp;'
+
+            }
+            else if (casenum == '22a') {
+                document.getElementById('boxd1').value = '3x² - 3x - 7';
+                document.getElementById('boxd2').value = '13x² - 23x - 17';
+                document.getElementById('boxd3').value = 'x² - 3x';
+                document.getElementById('boxd4').value = 'x² - 23x';
+                document.getElementById('boxd5').value = '8x² - 3x + 7';
+                document.getElementById('boxd6').value = 'x² - 2x';
+                document.getElementById('plusOrminusd1').innerHTML = '&nbsp; + &nbsp;'
+                document.getElementById('plusOrminusd2').innerHTML = '&nbsp; ÷ &nbsp;'
+
+            }
+            else if (casenum == '22b') {
+                document.getElementById('boxd1').value = '3x² - 3x - 7';
+                document.getElementById('boxd2').value = '13x² - 23x - 17';
+                document.getElementById('boxd3').value = 'x² - 3x';
+                document.getElementById('boxd4').value = 'x² - 23x';
+                document.getElementById('boxd5').value = '8x² - 3x + 7';
+                document.getElementById('boxd6').value = 'x² - 2x';
+                document.getElementById('plusOrminusd1').innerHTML = '&nbsp; - &nbsp;'
+                document.getElementById('plusOrminusd2').innerHTML = '&nbsp; * &nbsp;'
+
+            }
+            else if (casenum == '11f') {
+                document.getElementById('boxf1').value = '4x² - 3x';
+                document.getElementById('boxf2').value = 'x³-6x²+11x-6';
+            }
+            else if (casenum == '12f') {
+                document.getElementById('boxf1').value = '7x² - 3x';
+                document.getElementById('boxf2').value = 'x(x - 4)³(x-7)²';
+            }
+            else if (casenum == '13f') {
+                document.getElementById('boxf1').value = '2x² - 3x';
+                document.getElementById('boxf2').value = '(x² - 3x + 4)²';
+            }
+            else if (casenum == '14f') {
+                document.getElementById('boxf1').value = '5x² + 20x + 6';
+                document.getElementById('boxf2').value = 'x³ + 2x² + x';
+            }
+            else if (casenum == '1h') {
+                document.getElementById('DerivativePoly1').value = '5x² + 20x + 6';
+            }
+            else if (casenum == '2h') {
+                document.getElementById('DerivativePoly1').value = 'x³ + 2x² + x';
+            }
+            else if (casenum == '3h') {
+                document.getElementById('DerivativePoly1').value = '(x² - 3x + 4)²';
+            }
+            else if (casenum == '4h') {
+                document.getElementById('DerivativePoly1').value = 'x(x - 4)³(x-7)²';
+            }
+            else if (casenum == '5h') {
+                document.getElementById('DerivativePoly1').value = '5x²(8x - 4)³(9x-7)²';
+            }
+            else if (casenum == '1g') {
+                document.getElementById('DerivativeOfProduct1').value = '5x² + 20x + 6';
+                document.getElementById('DerivativeOfProduct2').value = '5x + 4';
+            }
+            else if (casenum == '2g') {
+                document.getElementById('DerivativeOfProduct1').value = 'x³ + 2x² + x';
+                document.getElementById('DerivativeOfProduct2').value = '15x + 2';
+            }
+            else if (casenum == '3g') {
+                document.getElementById('DerivativeOfProduct1').value = '(x² - 3x + 4)²';
+                document.getElementById('DerivativeOfProduct2').value = '7x + 4';
+            }
+            else if (casenum == '4g') {
+                document.getElementById('DerivativeOfProduct1').value = 'x(x - 4)³(x-7)²';
+                document.getElementById('DerivativeOfProduct2').value = '8x + 4';
+            }
+            else if (casenum == '1k') {
+                document.getElementById('DerivativeOfQuotient1').value = '5x² + 20x + 6';
+                document.getElementById('DerivativeOfQuotient2').value = '5x + 4';
+            }
+            else if (casenum == '2k') {
+                document.getElementById('DerivativeOfQuotient1').value = 'x³ + 2x² + x';
+                document.getElementById('DerivativeOfQuotient2').value = '15x + 2';
+            }
+            else if (casenum == '3k') {
+                document.getElementById('DerivativeOfQuotient1').value = '(x² - 3x + 4)²';
+                document.getElementById('DerivativeOfQuotient2').value = '7x + 4';
+            }
+            else if (casenum == '4k') {
+                document.getElementById('DerivativeOfQuotient1').value = 'x(x - 4)³(x-7)²';
+                document.getElementById('DerivativeOfQuotient2').value = '8x + 4';
+            }
+
+
+
+        }
+
+
+
+    function DividePoly2(poly1, poly2) {
+        var spc = String.fromCharCode(160);
+        var divsym = String.fromCharCode(8747);
+
+        polytt1 = document.getElementById('box13').value;
+        polytt2 = document.getElementById('box14').value;
+        var Divisor = document.getElementById('box14').value;
+
+        poly1 = AddPolynomial(poly1, "0x^0");
+        poly2 = AddPolynomial(poly2, "0x^0");
+
+
+        if (IsNumericc(poly2)) {
+            var text = DivideByConstant(poly1, poly2);
+            if (text.substring(0, 1) == "+") {
+                text = text.substring(1, text.legth);
+            }
+
+            text = ConvertSymbol(text);
+            var text = '<span style="font-size: large; ">Input: (' + polytt1 + ')&#247;(' + polytt2 + ')</span><br><br>';
+            document.getElementById('outputdiv2').innerHTML = text + '<br><br>';
+
+
+            //ifrm.document.write(
+            text = '<span style="font-size: large; ">Result11: <br>(' + polytt1 + ')&#247;(' + polytt2 + ') = ' + text + '</span><br><br><br><br>';
+            //ifrm.document.close();
+            document.getElementById('outputdiv2').innerHTML += text + '<br><br>';
+
+
+            //document.getElementById('Table5').innerHTML = '';
+
+            return;
+        }
+
+
+
+        var result = "";
+        var trq1 = SplitPoly(poly1); //temp1.split("+");
+        var trq2 = SplitPoly(poly2); //temp2.split("+");
+
+        var deg1 = polyDegree(trq1);
+        var deg2 = polyDegree(trq2);
+
+        if (deg1 < deg2) {
+            alert("Note: Degree of polynomial in the numerator is less than degree of polynomial in the denominator.")
+            return;
+        }
+
+        //alert("deg1 = " + deg1);
+        //alert("deg2 = " + deg2);
+
+        //var text = '<span style="font-size: large; ">Input: (' + polytt1 + ')&#247;(' + polytt2 + ')</span><br><br>';
+        document.getElementById('outputdiv2').innerHTML = '<br><br>';
+
+        var array1 = '';
+        var array2 = '';
+        var array3 = '';
+
+        var nn0 = trq1[0];
+        var pp0 = poly1;
+
+        while (deg1 >= deg2) {
+            var rr0 = DividePoly1(nn0, trq2[0]);
+            //var text2 = "<span style='color: blue'>" + ConvertSymbol(rr0) + "</span>";
+
+            //var text = "(" + ConvertSymbol(nn0) + ")/(" + ConvertSymbol(trq2[0]) + ") = " + text2;
+
+            result += ConvertSymbol(rr0) + "+";
+
+            var rr1 = MultiplyPoly2(rr0, poly2, "2");
+            //text = "(" + ConvertSymbol(rr0) + ")(" + ConvertSymbol(poly2) + ") = " + ConvertSymbol(rr1);
+
+            var poly = rr1;
+
+            if (poly.substring(0, 1) != "-") {
+                poly = "+" + poly;
+            }
+            poly = replaceAll(poly, "-", "~");
+            while (poly.indexOf("+") > -1) {
+                poly = poly.replace("+", "-");
+            }
+            poly = replaceAll(poly, "~", "+");
+
+            if (poly.substring(0, 1) == "+") {
+                poly = poly.substring(1, poly.length);
+            }
+
+            var rr2 = AddPolynomial(pp0, poly);
+
+            if (rr2 == "") { rr2 = "0x^0" };
+            if (rr2.substring(0, 1) == "+") {
+                rr2 = rr2.substring(1, rr2.length);
+            }
+
+            //text = "(" + ConvertSymbol(pp0) + ") - (" + ConvertSymbol(rr1) + ") = " + ConvertSymbol(rr2);
+
+            array1 += ConvertSymbol(pp0) + ";";
+            array2 += ConvertSymbol(rr1) + ";";
+            array3 += ConvertSymbol(rr2) + ";";
+
+
+            var ret = SplitPoly(rr2);
+            //ifrm.document.write('<span style="font-size: large; ">' + '</span><br><br><br><br>');
+
+            pp0 = rr2;
+            nn0 = ret[0];
+            deg1 = polyDegree(ret);
+
+
+        } //end while
+
+
+        var ret = SplitPoly(rr2);
+
+        result = result.substring(0, result.length - 1);
+
+        while (result.indexOf("+-") > -1) {
+            result = result.replace("+-", "-");
+        }
+        var result34 = result;
+
+        //alert('result9999 = ' + result);
+        //document.getElementById('quotient').value = result;
+
+
+        //document.getElementById("Table2").innerHTML += array1 + '<br><br>';
+        //document.getElementById("Table2").innerHTML += array2 + '<br><br>';
+        //document.getElementById("Table2").innerHTML += array3 + '<br><br>';
+
+
+        if (rr2 != "0x^0") {
+            result += ' + <sup>' + ConvertSymbol(rr2) + "</sup><span style='font-size:36px'>/</span><sub>(" + document.getElementById('box14').value + ")</sub>";
+        }
+
+        while (result.indexOf("+-") > -1) {
+            result = result.replace("+-", "-");
+        }
+
+        //text = '<span style="font-size: large; ">' + '</span><br><br><br>';
+        //document.getElementById('outputdiv2').innerHTML += text + '<br><br>';
+        //ifrm.document.write(
+        //text = '<span style="font-size: large; ">Result: <br>(' + document.getElementById('box13').value + ')&#247;(' + document.getElementById('box14').value + ') = ' + result + '</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+        //document.getElementById('outputdiv2').innerHTML += text + '<br><br>';
+
+        var dividend = document.getElementById('box13').value
+        var quotient = result34;
+        var remainder = ConvertSymbol(rr2);
+        var divisor = document.getElementById('box14').value;
+
+        var text = '<table>'
+                + '<tr>'
+                + '<td><div id="a11" style="text-align:center;border-bottom-width: medium ">' + dividend + '</div></td>'
+                + '<td><span class="sub2" style="border:0px; font-size:24px">&nbsp;&nbsp; = &nbsp;&nbsp;</span> </td>'
+                + '<td><span class="sub2" style="border:0px; font-size:24px">' + quotient +'</span> </td>'
+                + '<td><span class="sub2" style="border:0px; font-size:24px">&nbsp;&nbsp; + &nbsp;&nbsp;</span> </td>'
+                + '<td><div id="a12" style="text-align:center;border-bottom-width: medium ">' + remainder + '</div></td>'
+                + '</tr>'
+
+
+                + '<tr>'
+                + '<td><div id="a13" style="border-top-width:5px;border-top-style:solid;border-bottom-style:none;border-right-style:none;border-left-style:none; float: left; border-top-color: black;background-color:white;text-align:center">' + divisor + '</div></td>'
+                + '<td></td>'
+                + '<td></td>'
+                + '<td></td>'
+                + '<td><div id="a14" style="border-top-width:5px;border-top-style:solid;border-bottom-style:none;border-right-style:none;border-left-style:none; float: left; border-top-color: black;background-color:white;text-align:center">' + divisor + '</div></td>'
+                + '</tr>'
+                + '</table>';
+
+
+        document.getElementById('outputdiv2').innerHTML += text + '<br><br>';
+        if (document.getElementById('a11').offsetWidth > document.getElementById('a13').offsetWidth) {
+            document.getElementById('a13').style.width = document.getElementById('a11').offsetWidth + 'px';
+        }
+        if (document.getElementById('a12').offsetWidth > document.getElementById('a14').offsetWidth) {
+            document.getElementById('a14').style.width = document.getElementById('a12').offsetWidth + 'px';
+        }
+
+
+        text = '<span style="font-size: large; color:blue">Quotient = ' + result34 + '</span>';
+        document.getElementById('outputdiv2').innerHTML += text + '<br><br>';
+
+         
+        text = '<span style="font-size: large; ">Remainder = ' + ConvertSymbol(rr2) + '</span>';
+        document.getElementById('outputdiv2').innerHTML += text + '<br><br>';
+
+         
+        text = '<span style="font-size: large; ">Divisor = ' + document.getElementById('box14').value + '</span>';
+        document.getElementById('outputdiv2').innerHTML += text + '<br><br>';
+
+
+         var arr1 = array1.split(";");
+        var arr2 = array2.split(";");
+        var arr3 = array3.split(";");
+
+        var N = arr1.length;
+        var N2 = polytt2.length;
+        var space = '';
+        for (var i = N2; i < 25; i++) {
+            space += spc;
+        }
+
+        return;
+
+    } /////
+
+
+
+
+
+        function Example123() {
+            //return;
+            poly1 = '(x-4)^3/(x^2 + 4x +3)^4';
+            poly1 = '[(x+1)/(x+2)](2x^2 - 5x)';
+            poly1 = '[(x^2 - x - 3)/(x^2 + 1)](x^2 + x + 1)';
+            //poly1 = 'x(1 - 4/(x+3))';
+            //poly1 = 'x^4(2/x - 2/(x+1))';
+            //poly1 = '(3x + 2)(x -5)';
+            //poly1 = '(2x^3 +5x)(x - 3)(x+2)';
+            poly1 = '(2 + 1/x)/(x+3)';
+            var ty = ProcessPoly55(poly1);
+            //alert('ty = ' + ty);
+            return;
+            var poly1 = '2x +8';
+            var poly2 = 'x+4'
+            var ty = DividePoly3(poly1, poly2);
+            alert('ty = ' + ty);
+
+            return;
+            var str = '(-20)(-8x² - 23)';
+            var ty = primefactors(str);
+            alert('ty = ' + ty);
+            return;
+            var poly1 = '(1/2)x + (0)';
+            var ty = ProcessPoly(poly1);
+            alert('ty = ' + ty);
+            return;
+
+            var poly1 = '(A)(x^2-5x+6)+(B)(x^2-4x+3)+(C)(x^2-3x+2)';
+            var ty = ProcessPoly33(poly1);
+            alert('ty = ' + ty);
+
+
+            return;
+            poly1 = '(x-4)^3(x^2 + 4x +3)^4';
+            var ty = partialfraction(poly1);
+            return;
+            
+            var poly1 = 'x^4-6x^3+17x^2-24x+16';
+            poly1 = 'x^4 +8x^2 +16';
+            poly1 = '(x^2 + 2)^3';
+            FactorPoly(poly1);
+            var ty = document.getElementById('polyfactorResult').innerHTML;
+            alert('ty = ' + ty);
+            return;
+            var text = '-3A+-2A+-3B+-1B+-2C+-1C';
+            var gg = combineliketerms(text);
+            return;
+            var str = '2;3;5;1;-2;5'
+            var sol = RREF(str, 2, 3);
+            alert('sol = ' + sol);
+            return;
+            var poly1 = 'x^3-12x^2+48x-64';
+            //var poly1 = '(x-2)^3';
+            //var poly1 = "x³+6x²+11x+6";
+            //var poly1 = "16x^4-134x^3+114x^2+212x";
+            FactorPoly(poly1);
+            var ty = document.getElementById('polyfactorResult').innerHTML;
+            alert('ty = ' + ty);
+            return;
+        }
+
+ </script>  		
+</head>		
+    		
+<body onload="keyboardlayoutMain('panel2'); Evaluate11()"> 		
+ 		
+</body>		
+
+</html>		
+ 		
+
+ <h1>Telescoping Series - Infinite Series </h1>
+<br><br>
+<input id="PartialFraction" value="Partial Fraction"  type="button" style="background-color: #b6ff00;width: 200px;height: 40px; font-size: 24px" onclick="window.open('PartialFraction-Jan2025.html', 'PartialFraction-Jan2025.html')" >  
+
+<input id="FiniteSum" value="Finite Sum"  type="button" style="background-color: #b6ff00;width: 200px;height: 40px; font-size: 24px" onclick="window.open('ABGraphingCalculatorSequence4.html', 'ABGraphingCalculatorSequence4')" >  
+
+<br><br>
+
+<span style="font-size:30px">
+Input Expression: <br><br><br>
+
+
+<img src="signmaSign.png" alt="signmaSign"  style="position:absolute; top:230px; left: 55px"/>
+<input id="startValue"  type="text" value="n = 3" style="position:absolute; top:350px; left: 55px; height:30px; width:70px; font-size:20px" onclick=""/>
+
+
+<table style="padding-left:130px">
+<tr>
+<td style="border-bottom:solid 1px"><input id="value11" type="text" value="1" style = "border:none;text-align:center;font-size:30px;width:150px"></td>
+<td style="position:relative; top:16px">
+<input type="text" value="" style = "border:none;text-align:center;font-size:30px;width:5px">
+<input type="text" value="&mdash;" style = "border:none;text-align:center;font-size:30px;width:25px">
+<input type="text" value="" style = "border:none;text-align:center;font-size:30px;width:5px">
+</td>
+<td style="border-bottom:solid 1px"><input id="value22" type="text" value="3" style = "border:none;text-align:center;font-size:30px;width:150px"></td>
+</tr>
+
+<tr>
+<td><input id="value33"  type="text" value="4n - 8" style = "border:none;text-align:center;font-size:30px;width:150px"></td>
+<td style=""><input type="text" value="" style = "border:none;text-align:center;font-size:30px;width:15px"></td>
+<td style=""><input id="value44" type="text" value="4n + 8" style = "border:none;text-align:center;font-size:30px;width:150px"></td>
+</tr>
+
+
+</table>
+<br><br><br><br>
+Number of terms:
+</span>
+<input id="numTerms" type="text" value="15" style="font-size:22px; width:100px" onclick="" />
+
+<input id = "GenerateTerms" value = "Generate sum of first k terms" type="button" style="font-size:24px; background-color:greenyellow; width:auto; height:40px;border:none" onclick="Evaluate11()" /> 
+
+<input id = "undocanvas" value = "undo canvas" type="button" style="font-size:24px; background-color:none; width:auto; height:40px;border:none" onclick="undocanvas()" /> 
+<input id = "redctx" value = "red" type="button" style="font-size:24px; background-color:red; width:100px; height:40px;border:none" onclick="document.getElementById('colorctx').value='red'" /> 
+<input id = "greenctx" value = "green" type="button" style="font-size:24px; background-color:green; width:100px; height:40px;border:none" onclick="document.getElementById('colorctx').value='green'" /> 
+<input id = "bluectx" value = "blue" type="button" style="font-size:24px; background-color:blue; width:100px; height:40px;border:none" onclick="document.getElementById('colorctx').value='blue'" /> 
+<input id="colorctx" type="text" value="green" style="font-size:22px; width:100px" onclick="" />
+
+
+
+<script>
+function Evaluate11(){
+
+  var kk = document.getElementById('startValue').value;
+  var kk2 = kk.split('=');
+
+   var startVal = parseInt(kk2[1]);
+   var NumOfTerms = parseInt(document.getElementById('numTerms').value);
+
+   document.getElementById('result11').innerHTML = "<br><br>";
+
+   var nn3 = startVal + NumOfTerms ;
+   for (var nn = startVal; nn <= nn3; nn++){
+      var val11 = replaceAll(document.getElementById('value11').value, 'n', '(' + nn + ')');
+      var t11 = FindValue(val11);
+
+      var val22 = replaceAll(document.getElementById('value22').value, 'n', '(' + nn + ')');
+      var t22 = FindValue(val22);
+
+      var val33 = replaceAll(document.getElementById('value33').value, 'n', '(' + nn + ')');
+      var t33 = FindValue(val33);
+
+      var val44 = replaceAll(document.getElementById('value44').value, 'n', '(' + nn + ')');
+      var t44 = FindValue(val44);
+
+      //document.getElementById('result11').innerHTML += t11 + "<br><br>";
+      //document.getElementById('result11').innerHTML += t22 + "<br><br>";
+      //document.getElementById('result11').innerHTML += t33 + "<br><br>";
+      //document.getElementById('result11').innerHTML += t44 + "<br><br>";
+
+      var sign = '&nbsp;&nbsp;&nbsp; + &nbsp;&nbsp;&nbsp;';
+      if(nn == startVal){sign = '&nbsp;&nbsp;&nbsp;&nbsp;'; };
+
+
+      var h11 = '<table  style="float: left" ><tr><td style="position:relative; top:14px">' + sign + '</td><td style="border-bottom:solid 1px;text-align:center">' + t11 + '</td><td style="position:relative; top:14px">&nbsp;&mdash;&nbsp;</td>'
+           + '<td style="border-bottom:solid 1px;text-align:center">' + t22 + '</td>'
+           + '</tr>'
+           + '<tr><td></td><td style="text-align:center">' + t33 + '</td><td></td>'
+           + '<td style="text-align:center">' + t44 + '</td>'
+           + '</tr>'
+           + '</table>';
+
+   document.getElementById('result11').innerHTML += h11 + "";
+
+   }
+
+
+   document.getElementById('result11').innerHTML += "<br><br>";
+   document.getElementById('result11').innerHTML +="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<table style=''><tr><td></td></tr></table><br>";
+
+   //document.getElementById('result11').innerHTML +="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<table style=''><tr><td></td></tr></table><br>";
+
+   //document.getElementById('result11').innerHTML += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<table style=''><tr><td> + . . . +  </td></tr></table><br>";
+   //document.getElementById('result11').innerHTML +="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<table style=''><tr><td></td></tr></table><br>";
+
+   var h11 = '<table style=""><tr><td ><br>&nbsp;&nbsp;&nbsp; + . . . +</td><td></td><td></td>'
+           + '<td style="color:white">...........</td>'
+           + '</tr>'
+           + '<tr><td></td><td style="color:white">..............</td><td></td>'
+           + '<td style="color:white">...................</td>'
+           + '</tr>'
+           + '</table>';
+
+   document.getElementById('result11').innerHTML += h11 + "";
+
+
+
+
+   document.getElementById('textareaResult11').value  = '';
+   for (var nn = 1; nn <= NumOfTerms; nn++){
+      var mm = NumOfTerms - nn;
+      var expr = "(x - " + mm + ")";
+
+      if(nn == NumOfTerms){expr = "(x)"};
+
+   document.getElementById('box77').value = replaceAll(document.getElementById('value11').value, 'n', expr);
+   SimplifyPolyExpr();
+   var a11 = document.getElementById('outputdiv2').innerHTML;
+   var b11 = a11.split('=');
+   //document.getElementById('result11').innerHTML += b11[1] + ";";
+   //document.getElementById('textareaResult11').value += b11[1] + ";";
+   var t11 = b11[1];
+
+   document.getElementById('box77').value = replaceAll(document.getElementById('value22').value, 'n', expr);
+   SimplifyPolyExpr();
+   var a11 = document.getElementById('outputdiv2').innerHTML;
+   var b11 = a11.split('=');
+   //document.getElementById('result11').innerHTML += b11[1] + ";";
+   //document.getElementById('textareaResult11').value += b11[1] + ";";
+   var t22 = b11[1];
+
+
+   document.getElementById('box77').value = replaceAll(document.getElementById('value33').value, 'n', expr);
+   SimplifyPolyExpr();
+   var a11 = document.getElementById('outputdiv2').innerHTML;
+   var b11 = a11.split('=');
+   //document.getElementById('result11').innerHTML += b11[1] + ";";
+   //document.getElementById('textareaResult11').value += b11[1] + ";";
+   var t33 = b11[1];
+
+
+   document.getElementById('box77').value = replaceAll(document.getElementById('value44').value, 'n', expr);
+   SimplifyPolyExpr();
+   var a11 = document.getElementById('outputdiv2').innerHTML;
+   var b11 = a11.split('=');
+   //document.getElementById('result11').innerHTML += b11[1] + ";;;<br>";
+   //document.getElementById('textareaResult11').value += b11[1] + ";;;";
+   var t44 = b11[1];
+
+
+   t11 = replaceAll(t11, '<br>', '');
+   t22 = replaceAll(t22, '<br>', '');
+   t33 = replaceAll(t33, '<br>', '');
+   t44 = replaceAll(t44, '<br>', '');
+
+   t11 = replaceAll(t11, 'x', 'k');
+   t22 = replaceAll(t22, 'x', 'k');
+   t33 = replaceAll(t33, 'x', 'k');
+   t44 = replaceAll(t44, 'x', 'k');
+
+   t11 = replaceAll(t11, '1k', 'k');
+   t22 = replaceAll(t22, '1k', 'k');
+   t33 = replaceAll(t33, '1k', 'k');
+   t44 = replaceAll(t44, '1k', 'k');
+
+
+
+   sign = '&nbsp;&nbsp;&nbsp;&nbsp; + &nbsp;&nbsp;&nbsp;&nbsp;';
+   var h11 = '<table style="float: left"><tr><td style="position:relative; top:14px">' + sign + '</td><td style="border-bottom:solid 1px;text-align:center">' + t11 + '</td><td style="position:relative; top:14px">&nbsp;&mdash;&nbsp;</td>'
+           + '<td style="border-bottom:solid 1px;text-align:center">' + t22 + '</td>'
+           + '</tr>'
+           + '<tr><td></td><td style="text-align:center">' + t33 + '</td><td></td>'
+           + '<td style="text-align:center">' + t44 + '</td>'
+           + '</tr>'
+           + '</table>';
+
+   document.getElementById('result11').innerHTML += h11 + "";
+
+
+  }
+
+
+
+
+
+}
+</script>
+
+<br><br>
+
+<div id='result11' style="font-size:26px; width:1000px; height:auto" contenteditable = "true">asdfasdf</div><br><br>
+
+<br><br><br> 	<br><br><br><br><br><br>
+<br><br><br> 	<br><br><br><br><br><br>
+
+<br><br><br> 	<br><br><br><br><br><br>
+<br><br><br> 	<br><br><br><br><br><br>
+
+<br><br><br> 	<br><br><br><br><br><br>
+<br><br><br> 	<br><br><br><br><br><br>
+
+
+<br><br><br> 		
+ 	
+<textarea id="textareaResult11"  style="font-size:26px">
++ . . .777 ++ . . .777 +
+</textarea>
+	
+
+<input id = "compositionType" type="hidden" size="20" style=" background-color:beige"  /> 	
+<input id = "CurrentFocusID" type="hidden" size="20" style=" background-color:beige"  /> 
+
+
+<div id="DifferenceQuotientPoly333" style="border-style: solid; border-color: #0026ff;width:800px; height:200px;">
+    <span style="font-size: 24px">Simplifying Polynomial and Rational Expressions</span>  <br>
+     <br><br>
+    <span style="font-size: 20px">Input Expression: &nbsp;</span>     
+    <input id="box77" type="text" value="55" style="background-color:beige; width: 450px; height: 40px;font-size: 20px "
+             onclick= 'currentID()' /><br><br>
+    <input   type="button" value="Example 1" style="" onclick="SimplifyPolyexample('1')" onmouseover="display('1')" onmouseout="display2('1')"/>
+    <input   type="button" value="Example 2" style="" onclick="SimplifyPolyexample('2')" onmouseover="display('1')" onmouseout="display2('1')"/>
+    <input   type="button" value="Example 3" style="" onclick="SimplifyPolyexample('3')" onmouseover="display('1')" onmouseout="display2('1')"/>
+    <input   type="button" value="Example 4" style="" onclick="SimplifyPolyexample('4')" onmouseover="display('1')" onmouseout="display2('1')"/>
+    <input   type="button" value="Example 5" style="" onclick="SimplifyPolyexample('5')" onmouseover="display('1')" onmouseout="display2('1')"/>
+    <br>
+    <input   type="button" value="Example 6" style="" onclick="SimplifyPolyexample('6')" onmouseover="display('1')" onmouseout="display2('1')"/>  	
+    <input   type="button" value="Example 7" style="" onclick="SimplifyPolyexample('7')" onmouseover="display('1')" onmouseout="display2('1')"/>  	
+    <input   type="button" value="Example 8" style="" onclick="SimplifyPolyexample('8')" onmouseover="display('1')" onmouseout="display2('1')"/>  	
+    <input   type="button" value="Example 9" style="" onclick="SimplifyPolyexample('9')" onmouseover="display('1')" onmouseout="display2('1')"/>  	
+    <input   type="button" value="Example 10" style="display: none" onclick="SimplifyPolyexample('10')" /> 	
+    
+
+    <input type="button" value="Submit" title="  "		
+        onclick ="SimplifyPolyExpr()"  style="width:90px; height:30px; font-size: large; background-color: #ffd800"/>
+    <input type="button" value="clear" title="  "		
+        onclick ="document.getElementById('box77').value=''"  style="width:90px; height:30px; font-size: large; background-color: #0ff"/><br><br>
+<br><br>
+</div>
+
+ 
+
+<fieldset  style="display:none;left: 10px;top: 15px; width:800px;height: 10px;  border-style: solid; border-color: black; overflow: scroll" >
+<br><br><br> 
+
+
+<div id="DifferenceQuotientPoly4" style="border-style: solid; border-color: #0026ff">
+<span style="font-size: 30px">Dividing Two Polynomials</span> 
+       <br><br> 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      <input id="box13" type="text" value="" style=" background-color:beige; width: 350px; height: 30px;font-size: 20px ; text-align:center"
+           onclick= 'currentID()' /><br>
+      <sup style="font-weight: bolder">______________________________________________________________________</sup><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      
+      <input id="box14" type="text"  value="" style=" text-align:center;background-color:beige; width: 350px; height: 30px;font-size: 20px "
+           onclick= 'currentID()' />
+    <br><br>
+    <input   type="button" value="Example 1" style="" onclick="diffquoteexample('11')" />
+    <input   type="button" value="Example 2" style="" onclick="diffquoteexample('12')" />
+    <input   type="button" value="Example 3" style="" onclick="diffquoteexample('13')" />
+    <input   type="button" value="Example 4" style="" onclick="diffquoteexample('14')" />
+    <input   type="button" value="Example 5" style="" onclick="diffquoteexample('15')" />  
+    <input type="button" value="Submit" title="  "	onclick ="FindParam('4')"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/><br><br>
+</div>
+<br><br><br>
+
+
+<div id="DifferenceQuotientPoly5" style="display:inline-block;border-style: solid; border-color: #0026ff;width:800px">
+<span style="font-size: 30px">Partial Fraction Decomposition</span> 
+       <br><br> 
+
+   <table>
+       <tr>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxf1" type="text"  style="border:0px; float: left; border-top-color: beige;background-color:beige; width: 350px; height: 30px;font-size: 20px; text-align:center "
+              onclick = 'currentID()' />    
+        </td>
+
+      </tr>
+        <tr>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxf2" type="text"  style=" border-top-width:4px;border-left-width:0px;border-right-width:0px;border-bottom-width:0px; float: left; border-top-color: black;background-color:beige; width: 350px; height: 30px;font-size: 20px; text-align:center "
+              onclick = 'currentID()' />    
+        </td>
+
+      </tr>           
+
+
+    </table>
+
+
+
+
+    <br><br>
+    <input   type="button" value="Example 1" style="" onclick="diffquoteexample('11f')" />
+    <input   type="button" value="Example 2" style="" onclick="diffquoteexample('12f')" />
+    <input   type="button" value="Example 3" style="" onclick="diffquoteexample('13f')" />
+    <input   type="button" value="Example 4" style="" onclick="diffquoteexample('14f')" />
+    <input type="button" value="Submit" title="  "	onclick ="partialfraction()"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+
+</div>
+<br><br><br>  
+ 
+<div id="DifferenceQuotientPoly" style="display:none; border-style: solid; border-color: #0026ff">
+<span style="font-size: 22px">Difference Quotient for Polynomial Function</span> 
+<br><br>
+    <input id = "diffquotenotation1" type="radio" name="diffquotenotation" size="20" style=" background-color:beige" checked onclick ="FindParam('8')" /> 	
+    Use &Delta;x notation
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <input id = "diffquotenotation2" type="radio" name="diffquotenotation" size="20" style=" background-color:beige"  onclick ="FindParam('8')" /> 	
+    Use 'h' notation
+    <br><br>
+    <span style="font-size: 24px">Input function f(x) =</span>     
+    <input id="box11" type="text" value="" style="background-color:beige; width: 500px; height: 40px;font-size: 20px "
+             onclick= 'currentID()' />
+
+    <br><br>
+    <input   type="button" value="Example 1" style="" onclick="diffquoteexample('1')" />
+    <input   type="button" value="Example 2" style="" onclick="diffquoteexample('2')" />
+    <input   type="button" value="Example 3" style="" onclick="diffquoteexample('3')" />
+    <input   type="button" value="Example 4" style="" onclick="diffquoteexample('4')" />
+    <input   type="button" value="Example 5" style="" onclick="diffquoteexample('5')" />   
+    <input type="button" value="Submit" title="  "		
+        onclick ="FindParam('8')"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+    	
+<br><br><br>
+</div>
+
+ 
+
+
+
+<div id="DerivativePoly" style="display:none;border-style: solid; border-color: #0026ff">
+    <span style="font-size: 22px">Derivative of Polynomial Function</span> 
+    <br><br>
+    <span style="font-size: 24px">Input polynomial function f(x) =</span>     
+    <input id="DerivativePoly1" type="text" value="" style="background-color:beige; width: 500px; height: 40px;font-size: 20px "
+             onclick= 'currentID()' />
+
+    <br><br>
+    <input   type="button" value="Example 1" style="" onclick="diffquoteexample('1h')" />
+    <input   type="button" value="Example 2" style="" onclick="diffquoteexample('2h')" />
+    <input   type="button" value="Example 3" style="" onclick="diffquoteexample('3h')" />
+    <input   type="button" value="Example 4" style="" onclick="diffquoteexample('4h')" />
+    <input   type="button" value="Example 5" style="" onclick="diffquoteexample('5h')" />   
+    <input type="button" value="Submit" title="  "		
+        onclick ="DerivativePoly()"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+    	
+<br><br><br>
+</div>
+
+
+
+<div id="DerivativeOfProduct" style="display:none;border-style: solid; border-color: #0026ff;width:800px">
+<span style="font-size: 30px">Derivative Of Product of Polynomial Functions</span> 
+       <br><br> 
+
+   <table>
+       <tr>
+        <td>
+            <span style="font-size: 40px;  ">(</span>          
+            <input id="DerivativeOfProduct1" type="text"  style=" border-top-width:0px;border-left-width:0px;border-right-width:0px;border-bottom-width:0px; border-top-color: black;background-color:beige; width: 250px; height: 30px;font-size: 20px; text-align:center "
+              onclick = 'currentID()' />    
+            <span style="font-size: 40px;  ">)</span><span class="sub3" style="border:0px; font-size: 40px;  ">*</span>  
+        </td>
+
+
+        <td>
+            <span style="font-size: 40px;  ">(</span>          
+            <input id="DerivativeOfProduct2" type="text"  style=" border-top-width:0px;border-left-width:0px;border-right-width:0px;border-bottom-width:0px;  border-top-color: black;background-color:beige; width: 250px; height: 30px;font-size: 20px; text-align:center "
+              onclick = 'currentID()' />   
+            <span style="font-size: 40px;  ">)</span>  
+        </td>
+
+      </tr>           
+
+
+    </table>
+
+
+
+
+    <br><br>
+    <input   type="button" value="Example 1" style="" onclick="diffquoteexample('1g')" />
+    <input   type="button" value="Example 2" style="" onclick="diffquoteexample('2g')" />
+    <input   type="button" value="Example 3" style="" onclick="diffquoteexample('3g')" />
+    <input   type="button" value="Example 4" style="" onclick="diffquoteexample('4g')" />
+    <input type="button" value="Submit" title="  "	onclick ="DerivativeOfProduct()"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+
+</div>
+ 
+
+
+<div id="DerivativeOfQuotient" style="display:none;border-style: solid; border-color: #0026ff;width:800px">
+<span style="font-size: 30px">Derivative of Quotient of Polynomial Functions</span> 
+       <br><br> 
+
+   <table>
+       <tr>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="DerivativeOfQuotient1" type="text"  style="border:0px; float: left; border-top-color: beige;background-color:beige; width: 350px; height: 30px;font-size: 20px; text-align:center "
+              onclick = 'currentID()' />    
+        </td>
+
+      </tr>
+        <tr>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="DerivativeOfQuotient2" type="text"  style=" border-top-width:4px;border-left-width:0px;border-right-width:0px;border-bottom-width:0px; float: left; border-top-color: black;background-color:beige; width: 350px; height: 30px;font-size: 20px; text-align:center "
+              onclick = 'currentID()' />    
+        </td>
+
+      </tr>           
+
+
+    </table>
+
+
+
+
+    <br><br>
+    <input   type="button" value="Example 1" style="" onclick="diffquoteexample('1k')" />
+    <input   type="button" value="Example 2" style="" onclick="diffquoteexample('2k')" />
+    <input   type="button" value="Example 3" style="" onclick="diffquoteexample('3k')" />
+    <input   type="button" value="Example 4" style="" onclick="diffquoteexample('4k')" />
+    <input type="button" value="Submit" title="  "	onclick ="DerivativeOfQuotient()"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+
+</div>
+<br><br><br>  
+
+
+
+
+<div id="DifferenceQuotientPoly" style="border-style: solid; border-color: #0026ff">
+    <span style="font-size: 22px">Difference Quotient for Square Root Function</span> 
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <input id = "diffquotenotation1bb" type="radio" name="diffquotenotationbb" size="20" style=" background-color:beige" checked onclick ="FindParam('8bb')" /> 	
+    Use &Delta;x notation
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <input id = "diffquotenotation2bb" type="radio" name="diffquotenotationbb" size="20" style=" background-color:beige"  onclick ="FindParam('8bb')" /> 	
+    Use 'h' notation
+    <br><br>
+    <span style="font-size: 24px; float: left">Input function f(x) =</span> 
+    <span style="font-size: 48px; float: left">&radic;</span>          
+    <input id="box11bb" type="text"  style="border-top-width:5px; float: left; border-top-color: black;background-color:beige; width: 300px; height: 40px;font-size: 20px "
+             onclick= 'currentID()' />
+
+    <br><br>
+
+
+    <br><br>
+    <input   type="button" value="Example 1" style="" onclick="diffquoteexample('1bb')" />
+    <input   type="button" value="Example 2" style="" onclick="diffquoteexample('2bb')" />
+    <input   type="button" value="Example 3" style="" onclick="diffquoteexample('3bb')" />
+    <input   type="button" value="Example 4" style="" onclick="diffquoteexample('4bb')" />
+    <input   type="button" value="Example 5" style="" onclick="diffquoteexample('5bb')" />   
+    <input type="button" value="Submit" title="  "		
+        onclick ="FindParam('8bb')"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+    	
+<br><br><br>
+</div>
+<span style="font-size: 24px"></span>      
+<br><br><br>
+
+<div id="DifferenceQuotientPoly3" style="border-style: solid; border-color: #0026ff">
+    <span style="font-size: 24px">Adding, Subtracting, Multiplying, and Simplifying Polynomial Expressions</span>  <br>
+    <span style="font-size: 18px">For division of polynomials, use "&#247;" ; Example: (5x² - 3x - 1)&#247;(2x+6)</span>  
+
+     <br><br>
+    <span style="font-size: 20px">Input Polynomial Expression =</span>     
+    <input id="box12" type="text" value="" style="background-color:beige; width: 450px; height: 40px;font-size: 20px "
+             onclick= 'currentID()' /><br><br>
+    <input   type="button" value="Addition Example" style="" onclick="diffquoteexample('6')" />
+    <input   type="button" value="Subtraction Example" style="" onclick="diffquoteexample('7')" />
+    <input   type="button" value="Multiplication Example" style="" onclick="diffquoteexample('8')" />
+    <input   type="button" value="Division Example" style="" onclick="diffquoteexample('8B')" /><br>
+    <input   type="button" value="Simplify Expression Example 1" style="" onclick="diffquoteexample('9')" />
+    <input   type="button" value="Simplify Expression Example 2" style="" onclick="diffquoteexample('10')" />   	
+    
+    <input type="button" value="Submit" title="  "		
+        onclick ="FindParam('7')"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/><br><br>
+</div>
+<br><br><br>
+
+<span style="font-size: 24px"></span>      
+<br><br><br>
+<span style="font-size: 24px"></span>      
+<br><br>
+<div id="DifferenceQuotientPoly5" style="border-style: solid; border-color: #0026ff">
+    <span style="font-size: 30px">Composing Polynomial Functions: (f o g)(x) or (g o f)(x)</span> 
+      <br><br> 
+      <span style="font-size :20px; ">Input f(x) = </span>      
+      <input id="box15" type="text" value="" style="  background-color:beige; width: 350px; height: 30px;font-size: 28px ; text-align:center"
+           onclick= 'currentID()' /><br><br>
+      <span style="font-size :20px; ">Input g(x) = </span> 
+      <input id="box16" type="text"  value="" style=" text-align:center;background-color:beige; width: 350px; height: 30px;font-size: 28px "
+           onclick= 'currentID()' />
+    
+    <br><br>
+     <input   type="button" value="Example 1" style="" onclick="diffquoteexample('16')" />
+    <input   type="button" value="Example 2" style="" onclick="diffquoteexample('17')" />
+    <input   type="button" value="Example 3" style="" onclick="diffquoteexample('18')" />
+    <input   type="button" value="Example 4" style="" onclick="diffquoteexample('19')" />
+    <input   type="button" value="Example 5" style="" onclick="diffquoteexample('20')" /> <br>
+    <input type="button" value="Find f o g" title="  "		
+    onclick ="FindParam('51')" style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+    <input type="button" value="Find g o f" title="  "		
+    onclick ="FindParam('52')"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+    <input type="button" value="Find f o f" title="  "		
+    onclick ="FindParam('53')" style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+    <input type="button" value="Find g o g" title="  "		
+    onclick ="FindParam('54')"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/><br><br>
+
+</div>
+<br><br><br>
+<span style="font-size: 22px">Adding/Subtracting/Multiplying/Dividing Two Rational Expressions</span> 
+<div id="DifferenceQuotientPoly4" style="border-style: solid; border-color: #0026ff">
+       <br><br> 
+
+   <table>
+       <tr>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxk1" type="text"  style="border:0px; float: left; border-top-color: beige;background-color:beige; width: 200px; height: 30px;font-size: 20px "
+              onclick = 'currentID()' />    
+        </td>
+        <td> 
+            <span id="plusOrminus" contenteditable="true" class="sub" style="border:0px;font-size: 40px; float: left">&nbsp; + &nbsp;</span>          
+               
+        </td>
+        <td>
+            
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxk2" type="text"  style="border:0px; float: left; border-top-color: beige;background-color:beige; width: 200px; height: 30px;font-size: 20px "
+              onclick = 'currentID()' />    
+            
+        </td>
+
+      </tr>
+        <tr>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxk3" type="text"  style=" border-top-width:4px;border-left-width:0px;border-right-width:0px;border-bottom-width:0px; float: left; border-top-color: black;background-color:beige; width: 200px; height: 30px;font-size: 20px "
+              onclick = 'currentID()' />    
+        </td>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+           </td>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxk4" type="text"  style=" border-top-width:4px;border-left-width:0px;border-right-width:0px;border-bottom-width:0px; float: left; border-top-color: black;background-color:beige; width: 200px; height: 30px;font-size: 20px "
+              onclick = 'currentID()' />    
+        </td>
+
+      </tr>           
+
+
+    </table>
+    
+
+
+    <br><br>
+    <input   type="button" value="Example 1" style="" onclick="diffquoteexample('11b')" />
+    <input   type="button" value="Example 2" style="" onclick="diffquoteexample('12b')" />
+    <input   type="button" value="Example 3" style="" onclick="diffquoteexample('13b')" />
+    <input   type="button" value="Example 4" style="" onclick="diffquoteexample('14b')" />
+    <input type="button" value="Submit" title="  "	onclick ="FindParam('9')"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    <input   type="button" value="+" style="font-size:20px" onclick="document.getElementById('plusOrminus').innerHTML='&nbsp;+&nbsp;'" />
+    <input   type="button" value="-" style="font-size:20px" onclick="document.getElementById('plusOrminus').innerHTML='&nbsp;-&nbsp;'" />
+    <input   type="button" value="*" style="font-size:20px" onclick="document.getElementById('plusOrminus').innerHTML='&nbsp;*&nbsp;'" />
+    <input   type="button" value="÷" style="font-size:20px" onclick="document.getElementById('plusOrminus').innerHTML='&nbsp;÷&nbsp;'" />
+
+</div>
+<br><br><br>
+<span style="font-size: 22px">Adding/Subtracting/Multiplying/Dividing Three Rational Expressions</span> 
+<div id="DifferenceQuotientPoly4b" style="border-style: solid; border-color: #0026ff">
+       <br><br> 
+
+   <table>
+       <tr>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxd1" type="text"  style="border:0px; float: left; border-top-color: beige;background-color:beige; width: 200px; height: 30px;font-size: 20px "
+              onclick = 'currentID()' />    
+        </td>
+        <td> 
+            <span id="plusOrminusd1" onclick = 'currentID()' contenteditable="true" class="sub" style="border:0px;font-size: 40px; float: left">&nbsp; + &nbsp;</span>          
+              
+        </td>
+        <td>
+            
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxd2" type="text"  style="border:0px; float: left; border-top-color: beige;background-color:beige; width: 200px; height: 30px;font-size: 20px "
+              onclick = 'currentID()' />    
+            
+        </td>
+
+        <td> 
+            <span id="plusOrminusd2" onclick = 'currentID()' contenteditable="true" class="sub" style="border:0px;font-size: 40px; float: left">&nbsp; + &nbsp;</span>          
+             
+        </td>
+        <td>
+            
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxd3" type="text"  style="border:0px; float: left; border-top-color: beige;background-color:beige; width: 200px; height: 30px;font-size: 20px "
+              onclick = 'currentID()' />    
+            
+        </td>
+      </tr>
+
+        <tr>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxd4" type="text"  style=" border-top-width:4px;border-left-width:0px;border-right-width:0px;border-bottom-width:0px; float: left; border-top-color: black;background-color:beige; width: 200px; height: 30px;font-size: 20px "
+              onclick = 'currentID()' />    
+        </td>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+           </td>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxd5" type="text"  style=" border-top-width:4px;border-left-width:0px;border-right-width:0px;border-bottom-width:0px; float: left; border-top-color: black;background-color:beige; width: 200px; height: 30px;font-size: 20px "
+              onclick = 'currentID()' />    
+        </td>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+           </td>
+        <td>
+            <span style="font-size: 40px; float: left"></span>          
+            <input id="boxd6" type="text"  style=" border-top-width:4px;border-left-width:0px;border-right-width:0px;border-bottom-width:0px; float: left; border-top-color: black;background-color:beige; width: 200px; height: 30px;font-size: 20px "
+              onclick = 'currentID()' />    
+        </td>
+      </tr>           
+
+
+    </table>
+    
+
+
+    <br><br>
+    <input   type="button" value="Example 1" style="" onclick="diffquoteexample('22a')" />
+    <input   type="button" value="Example 2" style="" onclick="diffquoteexample('22b')" />
+    <input type="button" value="Submit" title="  "	onclick ="PolyOperations22()"  style="width:100px; height:30px; font-size: large; background-color: #ffd800"/>
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    <input   type="button" value="+" style="font-size:20px" onclick="signdd('+')" />
+    <input   type="button" value="-" style="font-size:20px" onclick="signdd('-')" />
+    <input   type="button" value="*" style="font-size:20px" onclick="signdd('*')" />
+    <input   type="button" value="÷" style="font-size:20px" onclick="signdd('÷')" />
+
+</div>
+
+<br><br><br>
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</fieldset>	   
+
+<table>  		
+            <tr>	
+                <td title = "x variable" onclick="xvariable()"  style="border-style: solid; border-width: 1px; border-color: black; text-align: center; width:50px; height:30px; font-size: large">x</td>		
+                <td onclick="sup(2,'x')" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">x<sup>2</sup></td>  		
+                <td onclick="sup(3,'x')" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">x<sup>3</sup></td>   		
+                <td onclick="sup(4,'x')" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">x<sup>4</sup></td>  		 		
+                <td onclick="sup(5,'x')" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">x<sup>5</sup></td>  		
+                <td onclick="sup(6,'x')" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">x<sup>6</sup></td>   		
+                <td onclick="sup(7,'x')" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">x<sup>7</sup></td>  		 		
+                <td onclick="bracket('1')" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">[</td>  		 		
+                <td onclick="bracket('2')" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">]</td>  		 		
+                <td onclick="bracket('3')" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">[ ]</td>  
+              		 		
+            </tr>  
+        </table>
+        <table>
+            <tr>	
+                <td title = "" onclick="leftparenthesis()"  style="border-style: solid; border-width: 1px; border-color: black; text-align: center; width:50px; height:30px; font-size: large">(</td>		
+                <td onclick="rightparenthesis()" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">)</sup></td>  		
+                <td onclick="parentheses()" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">( )</sup></td>   		
+                <td onclick="parentheses3()" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">(/)</sup></td>  		 		
+                <td onclick="parentheses2()" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">( )/( )</sup></td>  		
+                <td onclick="power2()" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">^</sup></td>   		
+                <td onclick="power('21')" style="border-style: solid; border-width: 1px; border-color: black; text-align: center;  
+                    width:50px; height:30px; font-size: large">^( )</sup></td>  		 		
+                <td style="border-style: solid; border-width: 1px; border-color: black; text-align: center; width:106px; 
+                    height:30px; font-size: small">
+                    <input id = "RadianOrDegreeMode" type="text" size="6" value="@RadianOrDegreeMode" 		
+                    style ="height: 30px;  width:160px; left:100px; color: black; font-family: black; font-weight: bold; 		
+                    font-size: 12px; background-color: white; text-align: center; border: 0px; 
+                    visibility: visible"/></td>		  
+                		 		
+            </tr>  
+</table>
+      
+ 
+<div id="panel2" style="left: 5px;top: 200px; width: 640px; height: 260px; overflow-x: hidden;  overflow-y: scroll; border-style: solid">		
+</div>		        
+<br> <br>     
+
+<iframe id ="outputdiv1"  style="display:none; border-style: solid;border-color: black; width: 1200px;height: 700px;overflow:scroll;white-space:nowrap ; font-size: 24px">outputdiv1</iframe>
+<br><br>
+<span style="font-size: 28px; color: blue">Result:<br></span>
+<div id="outputdiv2" style="display:none; border-style: none;border-color: black;  white-space:nowrap ; font-size: 24px">outputdiv2</div> 
+
+<div id="outputdiv3" style="padding: 10px;display: none ;border-style: none;border-color: black; width: 1200px;height: 700px;overflow: scroll; font-size: 24px"><br> 
+           <span style="font-size: 35px; float: left">f(x) = &radic;</span>          
+            <div id="boxt18"  style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white; font-size: 20px "
+             onclick= 'currentID()'>&nbsp;&nbsp;&nbsp;</div>
+            <br><br>
+           <span id="part14" style="font-size: 35px; float: left">f(x + &Delta;x ) = &radic;</span>          
+            <div id="boxt19"  style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white; font-size: 20px "
+             onclick= 'currentID()'>&nbsp;&nbsp;&nbsp;</div>
+            <br><br>   
+            ===========================================================================
+            <br><br>
+            <span style="font-size: 35px; float: left">The Difference Quotient:</span>  
+            <br><br>
+
+    <table>
+       <tr><td><div id="part1" style="text-align:center;border-bottom-width: medium ">f(x + &Delta;x) - f(x)</div></td></tr>
+       <tr><td><div id="part2" style="text-align:center;border-top-style:solid ;border-top-width: 2px; border-top-color: black">&Delta;x</div></td></tr>
+    </table>
+        <br>
+
+    <span class="sub" style="border: 0px;font-size: 35px; float: left"> = &nbsp;</span>  
+    <table>
+       
+       <tr><td><div id="part3" style="text-align:center;border-bottom-width: medium ">
+           <span style="font-size: 35px; float: left">&radic;</span>          
+            <div id="boxt1"  style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white; font-size: 20px "
+             onclick= 'currentID()'>&nbsp;&nbsp;&nbsp;</div>   
+           
+           <span style="font-size: 35px; float: left">&nbsp; - &nbsp; &radic;</span>          
+            <div id="boxt2"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+
+       </div></td></tr>
+       <tr><td><div id="part4" style="text-align:center;border-top-style:solid ;border-top-width: 2px; border-top-color: black">&Delta;x</div></td></tr>
+    </table>
+<br>
+    <span class="sub" style="border: 0px;font-size: 35px; float: left"> = &nbsp;</span>  
+    <table>
+       <tr>
+           <td><div id="part5" style="text-align:center;border-bottom-width: medium ">
+            <span style="font-size: 35px; float: left">(&radic;</span>          
+            <div id="boxt3"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+
+
+           
+           <span style="font-size: 35px; float: left">&nbsp; - &nbsp; &radic;</span>          
+            <div id="boxt4"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+         
+            <span style="font-size: 35px; float: left">)</span> 
+             </div></td>
+           <td><div id="part6" style="text-align:center;border-bottom-width: medium ">
+           <span style="font-size: 35px; float: left">(&radic;</span>          
+            <div id="boxt5"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+  
+              
+           <span style="font-size: 35px; float: left">&nbsp; + &nbsp; &radic;</span>          
+            <div id="boxt6"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+    
+           <span style="font-size: 35px; float: left">)</span> 
+           </div></td>
+       </tr>
+            
+        <tr>
+            <td><div id="part7" style="padding: 12px;text-align:center;border-top-style:solid ;border-top-width: 2px; border-top-color: black">&Delta;x</div></td>
+           <td><div id="part8" style="padding: 10px;text-align:center;border-top-style:solid ;border-top-width: 2px; border-top-color: black">
+           
+            <span style="font-size: 35px; float: left">(&radic;</span>          
+            <div id="boxt7"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+
+           
+           <span style="font-size: 35px; float: left">&nbsp; + &nbsp; &radic;</span>          
+            <div id="boxt8"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+          
+           <span style="font-size: 35px; float: left">)</span> 
+           </div></td>
+        </tr>
+    </table>
+<br>
+    <span class="sub2" style="border: 0px;font-size: 35px; float: left"> = &nbsp;</span>  
+    <table>
+       <tr>
+           <td><div id="part9" style="text-align:center;border-bottom-width: medium ">
+                
+           </div></td>
+       </tr>
+            
+        <tr>
+           <td><div id="part10" style="padding: 10px;text-align:center;border-top-style:solid ;border-top-width: 2px; border-top-color: black">
+           <span id="part35" style="font-size: 35px; float: left">&Delta;x(&radic;</span>          
+            <div id="boxt9"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+
+           
+           <span style="font-size: 35px; float: left">&nbsp; + &nbsp; &radic;</span>          
+            <div id="boxt10"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+         
+           <span style="font-size: 35px; float: left">)</span> 
+           </div></td>
+        </tr>
+    </table>
+
+
+<br>
+    <span class="sub2" style="border: 0px;font-size: 35px; float: left"> = &nbsp;</span>  
+    <table>
+       <tr>
+           <td><div id="part11" style="text-align:center;border-bottom-width: medium ">
+ 
+           </div></td>
+       </tr>
+            
+        <tr>
+           <td><div id="part12" style="padding: 10px;text-align:center;border-top-style:solid ;border-top-width: 2px; border-top-color: black">
+           <span id="part33" style="font-size: 35px; float: left">&Delta;x(&radic;</span>          
+            <div id="boxt11"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+
+           
+           <span style="font-size: 35px; float: left">&nbsp; + &nbsp; &radic;</span>          
+            <div id="boxt12"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+           
+           <span style="font-size: 35px; float: left">)</span> 
+           </div></td>
+        </tr>
+    </table>
+<br>
+    <span class="sub2" style="border: 0px;font-size: 35px; float: left"> = &nbsp;</span>  
+    <table>
+       <tr>
+           <td><div id="part13" style="text-align:center;border-bottom-width: medium ">
+                
+           </div></td>
+       </tr>
+            
+        <tr>
+           <td><div id="part14" style="padding: 10px;text-align:center;border-top-style:solid ;border-top-width: 2px; border-top-color: black">
+           <span style="font-size: 35px; float: left">(&radic;</span>          
+            <div id="boxt13"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+
+           
+           <span style="font-size: 35px; float: left">&nbsp; + &nbsp; &radic;</span>          
+            <div id="boxt14"   style="border-top-width:5px;border-top-style:solid; float: left; border-top-color: black;background-color:white;font-size: 20px "
+             onclick= 'currentID()' >&nbsp;&nbsp;&nbsp;</div> 
+          
+           <span style="font-size: 35px; float: left">)</span> 
+           </div></td>
+        </tr>
+</table>
+<br><br><br><br><br><br>
+</div>
+
+<div id="outputdiv4" style="display:none; border-style: solid;border-color: black; width: 1200px;height: 700px;overflow: scroll; font-size: 24px">
+    <span style="font-size: 40px; float: left">Operations of Rational Expressions</span>    
+    <br><br>
+    <span  class="sub2" style="border:0px;font-size: 40px; float: left">&nbsp;  &nbsp;</span>   
+   <table>
+       <tr>
+        <td>                    
+            <div  id="boxk1bb" class="sub3"     style="border:0px;  border-top-color: beige;background-color:white; font-size: 20px;text-align:center "
+              onclick = 'currentID()' >111111111111</div>    
+        </td>
+        <td> 
+            <span id="plusOrminusbb" class="sub2"    style="border:0px;font-size: 40px;  ">&nbsp; + &nbsp;</span>          
+              
+        </td>
+        <td>                       
+            <div   id="boxk2bb" class="sub3"     style="border:3px;   border-top-color: black;background-color:white;font-size: 20px;text-align:center"
+              onclick = 'currentID()' > 222222222222222</div>  
+        </td>
+
+      </tr>
+
+        <tr>
+        <td>                
+            <div  id="boxk3bb" style="padding:10px;border-top-width:5px;border-top-style:solid;   border-top-color: black;background-color:white; font-size: 20px;text-align:center "
+              onclick = 'currentID()' >333333333</div>  
+        </td>
+        <td></td>
+        <td>
+            <span style="font-size: 40px;  "></span>          
+            <div id="boxk4bb" style="padding:10px;border-top-width:5px;border-top-style:solid;   border-top-color: black;background-color:white; font-size: 20px;text-align:center"
+              onclick = 'currentID()' >5555555</div>  
+        </td>
+
+      </tr>           
+    </table>
+
+    <br><br>
+         
+   <table>
+       <tr>
+        <td><span class="sub2"  style="border:0px;font-size: 40px;  ">&nbsp; = &nbsp;</span> </td>             
+        <td>                 
+            <div id="boxk5bb" class="sub3" style="border:0px;  border-top-color: beige;background-color:white; font-size: 20px;text-align:center "
+              onclick = 'currentID()' >111111111111</div>    
+        </td>
+      </tr>
+
+        <tr>
+        <td></td>
+        <td>
+                   
+            <div   id="boxk6bb" style="padding:10px;border-top-width:5px;border-bottom-style:none;border-right-style:none;border-left-style:none;border-top-style:solid; float: left; border-top-color: black;background-color:white; font-size: 20px;text-align:center"
+              onclick = 'currentID()' >333333333</div>  
+        </td>
+        <td>
+                     
+        </td>
+      </tr>           
+    </table>
+    <br><br>
+    
+   <table>
+       <tr>
+       <td><span  class="sub2" style="border:0px;font-size: 40px;  ">&nbsp; = &nbsp;</span> </td>    
+        <td>                   
+            <div id="boxk7bb" class="sub3"   style="border:0px; border-top-color: beige;background-color:white; font-size: 20px;text-align:center"
+              onclick = 'currentID()' >111111111111</div>    
+        </td>
+      </tr>
+
+        <tr>
+        <td></td>
+        <td>                     
+            <div   id="boxk8bb" style="padding:10px;border-top-width:5px;border-top-style:solid;border-bottom-style:none;border-right-style:none;border-left-style:none; float: left; border-top-color: black;background-color:white; font-size: 20px;text-align:center"
+              onclick = 'currentID()' >333333333</div>  
+        </td>
+      </tr>           
+    </table>
+
+    <br><br>
+         
+   <table>
+       <tr>
+        <td><span  class="sub2" style="border:0px;font-size: 40px;  ">&nbsp; = &nbsp;</span> </td>    
+        <td>
+                
+            <div id="boxk9bb" style="border:0px;  border-top-color: beige;background-color:white; font-size: 20px;text-align:center"
+              onclick = 'currentID()' >111111111111</div>    
+        </td>
+
+      </tr>
+
+        <tr>
+        <td></td>
+        <td>
+             <div   id="boxk10bb" style="padding:10px;border-top-width:5px;border-top-style:solid;border-bottom-style:none;border-right-style:none;border-left-style:none; float: left; border-top-color: black;background-color:white; font-size: 20px;text-align:center"
+              onclick = 'currentID()' >333333333</div>  
+        </td>
+        
+      </tr>           
+    </table>
+
+
+   <table>
+       <tr>
+        <td><span  class="sub2" style="border:0px;font-size: 40px;  ">&nbsp; = &nbsp;</span> </td>    
+        <td>
+                   
+            <div id="boxk11bb" style="border:0px;  border-top-color: beige;background-color:white; font-size: 20px;text-align:center"
+              onclick = 'currentID()' >boxk11bb</div>    
+        </td>
+      </tr>
+
+        <tr>   
+        <td></td>         
+        <td>     
+            <div   id="boxk12bb" style="padding:10px;border-top-width:5px;border-top-style:solid;border-bottom-style:none;border-right-style:none;border-left-style:none; float: left; border-top-color: black;background-color:white; font-size: 20px;text-align:center"
+              onclick = 'currentID()' >boxk1bb</div>  
+        </td>
+        
+      </tr>           
+    </table>
+
+
+</div> 
+<div id="outputdiv5" style="display:none; border-style: solid;border-color: black; width: 1200px;height: 700px;overflow: scroll;white-space: nowrap ;font-size: 24px">
+    <span style="font-size: 40px; float: left">Partial Fraction Decomposition</span> 
+</div> 
+<!--
+<span style="position: absolute; left: 750px; top: 250px;height: 150px;  width:300px; border-style: solid ;">
+    <br>
+    Note: To find asymptotes of a rational function, click on 'Perform Asymptote Analysis'.
+    <br><br>
+    <INPUT TYPE="submit" title="comma" Value="Perform Asymptote Analysis" class="btsblue" onClick="RationalFuncAnalysis()" style="width:200px; height:35px; font-size: 14px; background-color: #ffd800 "/>
+
+</span>
+-->
+
+
+
+
+<div id="NormalImage" style="left: 100px; top:250px;  background-color:  #fff " ></div>
+ 
+<input id = "NumberOfBoxes" type="hidden" size="20" style="position: absolute; left: 800px;top: 15px; width:200px; height: 50px; background-color:beige"  /> 		
+ 
+<button style=" left: 670px;top: 300px;" onclick="window.open('../GraphingCalculator1/AScientificCalculator2.cshtml','calculator'  + Math.random(),'width=700px, height=600px,scrollbars=1')" >
+</button>
+<button style="left: 670px;top: 400px;" onclick="window.open('../GraphingCalculator1/AA1AGraphingCalculatorOct2015.cshtml','graphingcalc' + Math.random(),'width=900px, height=800px,scrollbars=1' )"  >
+</button>
+<fieldset  style="left: 670px;top: 510px; " >	
+    <INPUT id="AlgebraProgram" TYPE="button" title="comma" Value="Factoring Program" class="btsblue" style="width:130px; height:25px; font-size: 14px; background-color: #00ff90"
+        onclick = 'window.open("../GraphingCalculator1/PolynomialFactor.cshtml", "Factor Program","width=900px,height:800px")' />
+    <br>        
+</fieldset>
+
+
+
+<div id="Table2" style="left: 750px; top: 550px;height: 1px;  width:1px; border-style:none ;">
+</div>
+<div id="Table3" style="left: 15px;top:75px; width: 1px; height: 1px; font-size: 20px;  
+    overflow-x: scroll;
+    overflow-y: hidden;
+    white-space: nowrap; 
+    border-style: none;background-color:#fff">		
+</div>
+
+<div id="Table4" style="left: 300px;top:30px; width: 1px; height: 1px; overflow: no-display; border: 0px;background-color:#fff;">		
+</div>	
+<div id="Table5" style="left: 545px; top: 610px;height: 1px;  width:1px; border-style: none; text-align: right ;  overflow-y: no-display; border: 0px;background-color:#eae6e0">		
+</div>
+<iframe id ="iframe2Ellipse" style="position: absolute; left: 747px; top: 530px;height: 1px;  width:1px; border-style: none ; background-color:  #fff;  overflow-y: no-display"> 111</iframe>
+<iframe id ="iframe3Ellipse" style="position: absolute; left: 545px; top: 610px;height: 1px;  width:1px; border-style: none ; background-color:   #fff;  overflow-y: no-display"> 222</iframe>
+<INPUT id="operationID" TYPE="hidden" title="comma" Value="" class="btsblue" style="width:90px; height:25px; font-size: 14px; background-color: #eae6e0"/>
+
+<div id="polyfactorResult" style="display: none" >Result of polynomial factoring</div>
+<INPUT id="storerightsidepartialequation" TYPE="hidden" class="btsblue" />
+
+
+
+<br><br><br><br><br><br><br><br><br><br>
+<div id="outputdiv22" style="position: absolute; border-style: solid;border-color: white;left: 1300px; top: 10px  ;width: 1px;height: 1px;overflow:scroll;white-space:nowrap ; font-size: 24px">outputdiv2</div> 
+ 
+
+<div id="DisplayImage" style="position: absolute;left: 620px; top:10px;   border-style: solid; border-color:green; display: none " >
+    <span style="text-decoration-line: overline ">&#8730;</span> 
+</div>
+
+
+
+<canvas id="canvas11" width="1200" height="1400" style="border:1px solid #000000; position:absolute; top:550px; left:20px" ></canvas>
+
+
+
+<textarea id="textarea11"  style="top:1200px; left:20px; width:1000px; height: 50px; border:solid 2px black; font-size:18px" ></textarea>
+<textarea id="textarea22"  style="top:1300px; left:20px; width:1000px; height: 500px; border:solid 2px black; font-size:18px" ></textarea>
+
+
+<script>
+
+function undocanvas(){
+   //alert('44444');
+   var context = canvas.getContext("2d");
+   context.clearRect(0, 0, canvas.width, canvas.height);
+   var data = document.getElementById('textarea22').value;
+   var dataArray = data.split(';;;');
+
+   document.getElementById('textarea22').value = '';
+   for(ii = 0; ii < dataArray.length-2; ii++){
+      document.getElementById('textarea22').value += dataArray[ii] + ";;;";
+      var hh = dataArray[ii].split(';');
+      context.beginPath();
+      context.lineWidth = 5;
+      context.moveTo(hh[0], hh[1]);
+      context.lineTo(hh[2], hh[3]);
+      context.strokeStyle = 'green';
+      context.stroke();  
+      context.fill();
+   }
+
+}
+
+
+const canvas = document.getElementById('canvas11');
+
+canvas.addEventListener('click', function(event) {
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  //document.getElementById('textarea11').value += x + ';' + y + ';';
+  //document.getElementById('textarea22').value += x + ';' + y + ';';
+
+  //console.log(`x: ${x}, y: ${y}`);
+});
+
+
+canvas.addEventListener('mousedown', function(event) {
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  document.getElementById('textarea11').value += x + ';' + y + ';';
+  document.getElementById('textarea22').value += x + ';' + y + ';';
+
+  //console.log(`x: ${x}, y: ${y}`);
+});
+
+
+  canvas.addEventListener('mouseup', function(event) {
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  document.getElementById('textarea11').value += x + ';' + y + ';';
+  document.getElementById('textarea22').value += x + ';' + y + ';;;';
+
+    var data11 = document.getElementById('textarea11').value;
+    var data11Array = data11.split(';');
+    var nn = data11Array.length;
+    //alert('nn = ' + nn);
+
+    if(nn == 5){      
+        var context = canvas.getContext('2d');
+        context.beginPath();
+        context.lineWidth = 5;
+        context.moveTo(data11Array[0], data11Array[1]);
+        context.lineTo(data11Array[2], data11Array[3]);
+        context.strokeStyle = document.getElementById('colorctx').value;
+        context.stroke();  
+        context.fill();
+        document.getElementById('textarea11').value =  "";
+   }
+
+
+  //console.log(`x: ${x}, y: ${y}`);
+});
+
+
+
+
+
+var clicks = 0;
+var lastClick = [0, 0];
+
+document.getElementById('canvas11').addEventListener('onmousedown', getCursorPosition, false);
+
+function getCursorPosition() {
+     //alert('222');
+    var x = e.clientX;// + document.body.scrollLeft + document.documentElement.scrollLeft;
+    var y = e.clientY;// + document.body.scrollTop + document.documentElement.scrollTop;
+
+    document.getElementById('textarea11').value += x + ';' + y + ';';
+    document.getElementById('textarea22').value += x + ';' + y + ';';
+
+    //return [x, y];
+}
+
+
+
+</script>
+
