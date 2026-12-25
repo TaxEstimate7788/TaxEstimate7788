@@ -794,6 +794,8 @@
 
     function segmentnumber(num) {//Definition of ParabolaNumber of Segments of Graph;
 
+        document.getElementById('distanceDiv').innerHTML = '';
+
         var tt = document.getElementById('NumberOfSegments').value;
         if (num == 1) {
             var tt2 = parseFloat(tt) + 0.5;
@@ -807,7 +809,6 @@
         //}
 
         document.getElementById('NumberOfSegments').value = tt2;
-//alert('tt2 = ' + tt2);
 
 
         //document.getElementById('Exampleivt11').style.backgroundColor = "transparent";
@@ -821,16 +822,23 @@
 
         if(ExampleNum == 1){var Inputfunction  = '(1/8)x^2';};
         if(ExampleNum == 2){var Inputfunction  = '(-1/4)x^2 + 3';};
+
         if(ExampleNum == 3){var Inputfunction  = '(-1/4)x^2 + 3';};
+
         if(ExampleNum == 4){var Inputfunction  = '(-1/4)x^2 + 3';};
+
         if(ExampleNum == 5){var Inputfunction  = '(-1/4)x^2 + 3';};
 
+
+ if(parseInt(ExampleNum) > 2){return;}
 
         if(ExampleNum == 1 || ExampleNum == 2){
             var yyt = replaceAll(Inputfunction, "x", '('+ tt2 + ')');
             var yy = FindValue(yyt); 
 
         }
+
+
 
 
         //var xx = tt2;
@@ -3931,11 +3939,11 @@ Hide</button>
 
     		
 <div id="panellimit"  style="  "  >		
-    <button type="button" id="Exampleivt11" onclick="Example1ivt()">Example 1</button>  
-    <button type="button" id="Exampleivt22" onclick="Example2ivt()">Example 2</button>  
-    <button type="button" id="Exampleivt33" onclick="Example3ivt()">Example 3</button>  
-    <button type="button" id="Exampleivt44" onclick="Example4ivt()">Example 4</button>  
-    <button type="button" id="Exampleivt55" onclick="Example5ivt()">Example 5</button>  
+    <button type="button" id="Exampleivt11" onclick="Example1ivt()" style="width: auto;height:35px;font-size:20px">Example 1</button>  
+    <button type="button" id="Exampleivt22" onclick="Example2ivt()" style="width: auto;height:35px;font-size:20px">Example 2</button>  
+    <button type="button" id="Exampleivt33" onclick="Example3ivt()" style="width: auto;height:35px;font-size:20px">Example 3</button>  
+    <button type="button" id="Exampleivt44" onclick="Example4ivt()" style="width: auto;height:35px;font-size:20px">Example 4</button>  
+    <button type="button" id="Exampleivt55" onclick="Example5ivt()" style="width: auto;height:35px;font-size:20px">Example 5</button>  
     <br><br>
     <span style="font-size: 24px">
 	Definition of Parabola:<br>
@@ -4015,6 +4023,7 @@ function WindowSet(){
          <input id="LimitFunction2" type="text" style="display: none;width: 300px;height:30px; background-color: beige; font-size: 20px"  onclick="currentID()"/>
 </span> 
 
+<div style = "display:none">
        <input id="drawSegmentcheckbox" type="checkbox"  onclick="drawSegment(0)" style="font-size: 20px" /><span style="font-size: 20px;margin-right: 30px">Draw segment on/off 
 
        <br><br>
@@ -4039,6 +4048,11 @@ Number of points:
            <input type="button" value= "&darr;" class="submit" style="height: 35px; width: 35px;  		
                       background-color:   #b6ff00;" onclick ="segmentnumber22(2)"/>    
        <span style="font-size: 20px">
+
+
+
+
+
 
 <br><br>
 <span style="font-size: 20px">
@@ -4065,7 +4079,36 @@ b =
            
    <input type="button" value= "&darr;" class="submit" style="height: 35px; width: 35px;  		
       background-color:   #b6ff00;" onclick ="segmentnumber44(2)"/>    
- 
+
+
+
+
+
+
+
+
+
+
+ </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <script>
     function hypebolacheckbox(num){
@@ -4357,7 +4400,7 @@ function plotPointsBelowXaxis(){
 
 
        <br><br>
-<textarea id="PointArray1">
+<textarea id="PointArray1"  style="display:none">
 -15;28.125;;
 -14.5;26.28125;;
 -14;24.5;;
@@ -4425,11 +4468,11 @@ function plotPointsBelowXaxis(){
 
 </textarea>
 
-<textarea id="PointArray2">
+<textarea id="PointArray2"  style="display:none">
 
 </textarea>
    
-<textarea id="PointArray3">
+<textarea id="PointArray3" style="display:none">
 5.5;-11.739356881873896;;
 6;-12.96148139681572;;
 6.5;-14.170832720768386;;
@@ -4448,7 +4491,7 @@ function plotPointsBelowXaxis(){
 
 
 <br><br>
-    <input type="button" value="List Points(x, y) that equidistant from directrix and focus" style=" background-color: #ffd800;height:25px;font-size: 25px;height: 35px" onclick="findIVT()"/>
+    <input type="button" value="List Points(x, y) that equidistant from directrix and focus" style=" background-color: #ffd800;height:25px;font-size: 25px;height: 35px; display:none" onclick="findIVT()"/>
     <br><br>
     <input id="showderivfnc" type="checkbox"  onclick="findIVT()" style="display: none;font-size: 20px"/>         
 
@@ -5636,9 +5679,9 @@ Vertex (0,0)
     </div>   
 
 
-<div id="KeyboardSlide1"  style="color: silver;font-size: 25px;text-align: center;position:absolute;background-color: white ;top: 5px;left: 577px ; width: 30px; min-height: 730px; "  onclick ="handleEventKeyboard(event,'1')">
+<div id="KeyboardSlide1"  style="display:none; color: silver;font-size: 25px;text-align: center;position:absolute;background-color: white ;top: 5px;left: 577px ; width: 30px; min-height: 730px; "  onclick ="handleEventKeyboard(event,'1')">
  </div> 
-<div id="KeyboardSlide1"  style="color: silver;font-size: 25px;text-align: center;position:absolute;background-color: white ;top: 5px;left: 1340px ; width: 30px; min-height: 730px; "  onclick ="handleEventKeyboard(event,'2')">
+<div id="KeyboardSlide2"  style="display:none; color: silver;font-size: 25px;text-align: center;position:absolute;background-color: white ;top: 5px;left: 1340px ; width: 30px; min-height: 730px; "  onclick ="handleEventKeyboard(event,'2')">
  </div>  
 
 <input id="iframescientcalc" type="button" value="Hide Calculator"   style="display: none;position: absolute;top:10px;left: 600px;height: 70px;width:400px ; background-color: #b6ff00; font-size: 25px"
