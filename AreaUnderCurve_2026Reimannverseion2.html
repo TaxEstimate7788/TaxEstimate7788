@@ -2307,14 +2307,16 @@ function OpenRightSideForm22(num){
             var aa = FindValue(document.getElementById('limitvalue1').value);
             var bb =FindValue( document.getElementById('limitvalue2').value);
 
+
+
             if(document.getElementById('lastwidth22CheckBox').checked){
                 document.getElementById('RiemannSumFormulaXi').value = 'i/n';
-                var ww = parseFloat(document.getElementById('lastwidth22').value);
+                var ww = parseFloat(document.getElementById('lastwidth22').value);//last width;
                 var bb2 = bb - ww;
 
                 var stepsize = (bb2 - aa)/nn; 
 
-                for (var kk = 0; kk < nn; kk++){
+                for (var kk = 0; kk < nn - 1 ; kk++){
                     //var temp1 = replaceAll(formula, "i", "(" + kk + ")");
                     //var tt = FindValue(temp1);
                     tt = kk*stepsize;
@@ -2322,12 +2324,11 @@ function OpenRightSideForm22(num){
                     tt = Math.round(tt*10000000000)/10000000000; 
 
                     text = text + ',' + tt; 
+
                 }    
-   
-                document.getElementById('RiemannSum').value = text.substring(1) + ',' + bb;
 
-
-
+            document.getElementById('RiemannSum').value = text.substring(1) + ',' + bb2  + ',' + bb;
+                
             document.getElementById('textDiv2').innerHTML = 'n = number of subintervals = ' + nn + '<br><br>'
                  + 'Note: As n &rarr; &infin;, ||∆|| = max(∆x<sub>i</sub>) does not approach 0';
 
