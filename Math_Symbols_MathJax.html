@@ -1,0 +1,1532 @@
+  
+<!DOCtype html>		
+ 		
+<html lang="en">	
+<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+	
+    <head>
+		
+<style type="text/css">
+.MathJax_Display { 
+    text-align: left !important;
+    display: inline !important;
+}
+
+  table.math{font:24px georgia, times, serif;border-collapse:collapse;border:none;}
+  td.a{text-align:center;}
+  td.b{padding:0 2px;}
+  td.c{border-top:1px solid #505050;border-left:1px solid #505050;border-bottom:1px solid #505050;}
+  td.d{border-top:1px solid #505050;border-right:1px solid #505050;border-bottom:1px solid #505050;}
+  td.e{text-align:center;border-top:1px solid #505050;}
+</style>
+
+</head>		
+    		
+<body > 		
+ 		
+</body>		
+ 		
+</html>	
+
+<script>
+
+ function insertAtCaret44() {
+     var tableName = 'textDiv5';
+     var space = String.fromCharCode(160);
+     var TextAreaVal = document.getElementById(tableName).value;
+     if (TextAreaVal.trim() == '') {
+        return;
+     }
+
+     document.getElementById(tableName).focus();
+     var val1 = 0;
+     var val2 = 0;
+     var val3 = 0;
+     var val4 = 0;
+     var text = '';
+
+     var element = document.getElementById(tableName);
+
+     var userSelection;
+     if (window.getSelection) {
+         element.focus();
+         userSelection = window.getSelection();
+         userSelection.text = text;
+         element.focus();
+
+         var startPos = element.selectionStart;
+         var endPos = element.selectionEnd;
+
+//alert('startPos.....' + startPos);
+    }
+    return startPos;
+}
+
+
+function symbol(num){
+    //alert(num);
+    var getposition = insertAtCaret44();
+    var text = document.getElementById("textDiv5").value;
+    var firstpart = document.getElementById("textDiv5").value.substring(0, getposition);
+    var secondpart = document.getElementById("textDiv5").value.substring(getposition, text.length);
+
+
+    if(num == 0){
+        var symbol = '<br>' ;
+    }
+
+    if(num == 1){
+        var symbol  = '<b>u</b>';
+    }
+    if(num == 2){
+        var symbol = '<b>v</b>';
+    }
+    if(num == 3){
+        var symbol = '||<b>u</b>||';
+    }
+
+    if(num == 4){
+        var symbol = '||<b>v</b>||';
+    }
+
+    if(num == 5){
+        var symbol = '<span style="font-size:42px">||</span>';
+    }
+
+    if(num == '5b'){
+        var symbol = '<span style="font-size:42px">⟨ ⟩</span>';
+    }
+
+    if(num == 6){
+        var symbol = '√<span style="text-decoration:overline">111</span>';
+    }
+
+
+    if(num == 7){
+        var symbol = '∛<span style="text-decoration:overline">111</span>';
+
+    }
+
+
+    if(num == 8){
+        var symbol = '∜<span style="font-size:42px">555</span>';
+    }
+
+    if(num == 9){
+        var symbol = '∙';
+    }
+
+    if(num == 10){
+        var symbol = '′';
+    }
+    if(num == 11){
+        var symbol = '″';
+    }
+
+    if(num == 12){
+        var symbol = '‴';
+    }
+
+    if(num == 13){
+        var symbol = '<sup>n</sup>';
+    }
+
+    if(num == 14){
+        var symbol = '<sub>i</sub>';
+    }
+
+    if(num == '14b'){
+        var symbol = '<i>i</i>';
+    }
+
+
+    if(num == 15){
+        var symbol = '⟨  ⟩';
+    }
+
+    if(num == 16){
+        var symbol = '||⟨  ⟩||';
+    }
+
+    if(num == 17){
+        var symbol = '<math><mover><mi>SR</mi><mo>&rarr;</mo></mover></math>';
+    }
+
+    if(num == 18){
+        var symbol = '<math><mfrac><mn>3</mn><mn>4</mn></mfrac></math>';
+    }
+
+    if(num == 19){
+        var symbol = '⁰';
+    }
+
+
+    if(num == 20){
+        var symbol = '¹';
+    }
+
+    if(num == 21){
+        var symbol = '²';
+    }
+
+    if(num == 22){
+        var symbol = '³';
+    }
+
+
+    if(num == 23){
+        var symbol = '⁴';
+    }
+
+    if(num == 24){
+        var symbol = '⁵';
+    }
+
+    if(num == 25){
+        var symbol = '⁶';
+    }
+
+
+    if(num == 26){
+        var symbol = '⁷';
+    }
+
+    if(num == 27){
+        var symbol = '⁸';
+    }
+
+    if(num == 28){
+        var symbol = '⁹';
+    }
+
+    if(num == 29){
+        var symbol = '₀';
+    }
+
+    if(num == 30){
+        var symbol = '₁';
+    }
+
+    if(num == 31){
+        var symbol = '₂';
+    }
+
+    if(num == 32){
+        var symbol = '₃';
+    }
+
+    if(num == 33){
+        var symbol = '₄';
+    }
+
+    if(num == 34){
+        var symbol = '₅';
+    }
+
+
+    if(num == 35){
+        var symbol = '₆';
+    }
+
+
+    if(num == 36){
+        var symbol = '₇';
+    }
+
+
+    if(num == 37){
+        var symbol = '₈';
+    }
+
+
+
+    if(num == 38){
+        var symbol = '₉';
+    }
+
+
+if(num == 39){
+        var symbol = '∫';
+ }
+
+if(num == 40){
+        var symbol = '∂';
+ }
+if(num == 41){
+        var symbol = '∆';
+ }
+if(num == 42){
+        var symbol = '∇';
+ }
+if(num == 43){        
+       var symbol = 'ℝ';
+ }
+
+if(num == 44){
+        var symbol = '≤';
+ }
+
+if(num == 45){
+        var symbol = '≥';
+ }
+
+if(num == 46){
+        var symbol = '±';
+ }
+
+if(num == 47){
+        var symbol = '≠';
+ }
+
+if(num == 48){
+        var symbol = '÷'
+ }
+
+if(num == 49){
+        var symbol = 'ƒ⁻¹'
+ }
+if(num == 50){
+        var symbol = '×'
+ }
+if(num == 51){
+        var symbol = '⁽'
+ }
+if(num == 52){
+        var symbol = ''
+ }
+if(num == 53){
+        var symbol = 'ⁱ'
+ }
+if(num == 54){
+        var symbol = 'ⁿ'
+ }
+if(num == 55){
+        var symbol = '⁺'
+ }
+if(num == 56){
+        var symbol = '⁻'
+ }
+if(num == 57){
+        var symbol = '∉'
+ }
+if(num == 58){
+        var symbol = '∈'
+ }
+
+
+    if(num == 59){
+        var symbol = '≈'
+    }
+
+    if(num == 60){
+        var symbol = '∘'
+    }
+    if(num == 61){
+        var symbol = '→'
+    }
+    if(num == 62){
+        var symbol = '↓'
+    }
+    if(num == 63){
+        var symbol = '↔'
+    }
+    if(num == 64){
+        var symbol = '⇒'
+    }
+    if(num == 65){
+        var symbol = '⇔'
+    }
+    if(num == 66){
+        var symbol = '∩'
+    }
+    if(num == 67){
+        var symbol = '∪'
+    }
+
+    if(num == 68){
+        var symbol = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+    }
+
+    if(num == 69){
+        var symbol = 'α';
+    }
+    if(num == 70){
+        var symbol = 'β';
+    }
+    if(num == 71){
+        var symbol = 'θ';
+    }
+    if(num == 72){
+        var symbol = 'μ';
+    }
+    if(num == 73){
+        var symbol = 'π';
+    }
+    if(num == 74){
+        var symbol = 'σ';
+    }
+    if(num == 75){
+        var symbol = 'Σ';
+    }
+
+
+    if(num == 78){
+        var symbol = '(x₁, y₁, z₁) and (x₂, y₂, z₂)';
+    }
+
+    if(num == 79){
+        var symbol = '√<span style="text-decoration:overline">(x₂ - x₁)² + (y₂ - y₁)²</span>';
+    }
+
+    if(num == 80){
+        var symbol = '√<span style="text-decoration:overline">(x₂ - x₁)² + (y₂ - y₁)² + (z₂ - z₁)²</span>';
+    }
+
+    if(num == 'ivec'){
+        var symbol = '<b>i</b>';
+    }
+    if(num == 'jvec'){
+        var symbol = '<b>j</b>';
+    }
+    if(num == 'kvec'){
+        var symbol = '<b>k</b>';
+    }
+    if(num == 'matrix2'){
+        var symbol = '<table style="border-left: 3px solid #333; border-right: 3px solid #333; border-collapse: collapse;">'
+                       +  '<tr><td> 1 </td><td> 2 </td></tr><tr><td> 3 </td><td> 4 </td></tr></table>';
+    }
+
+    if(num == 'matrix3'){
+        var symbol = '<div style="display: flex; align-items: flex-start; gap: 20px;">'
+           + '<p>Text</p>'
+           +'<table style="border-left: 3px solid #333; border-right: 3px solid #333; border-collapse: collapse;">'
+                        +   '<tr><td> 1 </td><td> 2 </td><td> 3 </td></tr>'
+                        +  '<tr><td> 4 </td><td> 5 </td><td> 6 </td></tr>'
+                        + '<tr><td> 7 </td><td>  8 </td><td> 9 </td></tr>'
+                       +   '</table></div>';
+
+    }
+
+
+
+
+//alert('firstpart......' + firstpart);
+
+//alert('secondpart.......' + secondpart);
+
+
+
+   document.getElementById("textDiv5").value = firstpart + symbol + secondpart;
+
+
+
+
+//alert(num+'555');
+
+    document.getElementById("textDiv555").innerHTML = document.getElementById("textDiv5").value;
+
+//alert(num+'77555');
+
+
+
+
+
+}
+
+
+
+function translatesymbol(){
+    document.getElementById("textDiv555").innerHTML = document.getElementById("textDiv5").value;
+}
+
+
+
+function copyToClipboard() {
+   var copyText = document.getElementById("textDiv5");
+   copyText.select();
+   document.execCommand("copy");
+ }
+
+function ItalicMode(){
+   var Text = document.getElementById("textDiv5").value;
+   document.getElementById("textDiv5").value = Text.replaceAll("iii",  "<i>i</i>");
+   Text = document.getElementById("textDiv5").value;
+   document.getElementById("textDiv5").value = Text.replaceAll("brr",  "<br><br>");
+   Text = document.getElementById("textDiv5").value;
+   document.getElementById("textDiv5").value = Text.replaceAll("bbb",  "<b>v</b>");
+
+
+ }
+
+
+onkeyup="insertAtCaret(event,'TableloadTextArea123')" 
+
+</script>
+
+<span style='font-size:40px'>Typing Math Symbols </span><br>
+
+<div id="textDiv5symbols" style="width:900px; height:200px; top: 75px; left: 950px; border-width: 1px; border-color: none; font-size:28px; text-align:left;margin: 20px; display:inline-block; border-style:solid; border-color: black;padding:1px;overflow:scroll ">
+
+<button style='font-size:20px' onclick="symbol(0)">br</button>
+<button style='font-size:20px' onclick="symbol(1)"><b>u</b></button>
+<button style='font-size:20px' onclick="symbol(2)"><b>v</b></button>
+<button style='font-size:20px' onclick="symbol(3)">||<b>u</b>||</button>
+<button style='font-size:20px' onclick="symbol(4)">||<b>v</b>||</button>
+<button style='font-size:20px' onclick="symbol('ivec')"><b>i</b></button>
+<button style='font-size:20px' onclick="symbol('jvec')"><b>j</b></button>
+<button style='font-size:20px' onclick="symbol('kvec')"><b>k</b></button>
+<button style='font-size:20px' onclick="symbol(16)">||⟨  ⟩||</button>
+<button style='font-size:42px' onclick="symbol(5)">||</button>
+<button style='font-size:20px' onclick="symbol(15)">⟨  ⟩</button>
+<button style='font-size:42px' onclick="symbol('5b')">⟨ ⟩</button>
+
+<br>
+<button style='font-size:20px' onclick="symbol(6)">√</button>
+<button style='font-size:20px' onclick="symbol(7)">∛</button>
+<button style='font-size:20px' onclick="symbol(8)">∜</button>
+<button style='font-size:20px' onclick="symbol(9)">∙</button>
+<button style='font-size:20px' onclick="symbol(10)">′</button>
+<button style='font-size:20px' onclick="symbol(11)">″</button>
+<button style='font-size:20px' onclick="symbol(12)">‴</button>
+<button style='font-size:20px' onclick="symbol(13)">sup</button>
+<button style='font-size:20px' onclick="symbol(14)">sub</button>
+<button style='font-size:20px' onclick="symbol('14b')">italic</button>
+<button style='font-size:20px' onclick="symbol(17)">&rarr;vec</button>
+<button style='font-size:20px' onclick="symbol(18)">a/b</button>
+<br>
+<button style='font-size:20px' onclick="symbol(19)">⁰</button>
+<button style='font-size:20px' onclick="symbol(20)">¹</button>
+<button style='font-size:20px' onclick="symbol(21)">²</button>
+<button style='font-size:20px' onclick="symbol(22)">³</button>
+<button style='font-size:20px' onclick="symbol(23)">⁴</button>
+<button style='font-size:20px' onclick="symbol(24)">⁵</button>
+<button style='font-size:20px' onclick="symbol(25)">⁶</button>
+<button style='font-size:20px' onclick="symbol(26)">⁷</button>
+<button style='font-size:20px' onclick="symbol(27)">⁸</button>
+<button style='font-size:20px' onclick="symbol(28)">⁹</button>
+
+&nbsp;
+<button style='font-size:20px' onclick="symbol(29)">₀</button>
+<button style='font-size:20px' onclick="symbol(30)">₁</button>
+<button style='font-size:20px' onclick="symbol(31)">₂</button>
+<button style='font-size:20px' onclick="symbol(32)">₃</button>
+<button style='font-size:20px' onclick="symbol(33)">₄</button>
+<button style='font-size:20px' onclick="symbol(34)">₅</button>
+<button style='font-size:20px' onclick="symbol(35)">₆</button>
+<button style='font-size:20px' onclick="symbol(36)">₇</button>
+<button style='font-size:20px' onclick="symbol(37)">₈</button>
+<button style='font-size:20px' onclick="symbol(38)">₉</button>
+
+
+<br>
+<button style='font-size:20px' onclick="symbol(39)">∫</button>
+<button style='font-size:20px' onclick="symbol(40)">∂</button>
+<button style='font-size:20px' onclick="symbol(41)">∆</button>
+<button style='font-size:20px' onclick="symbol(42)">∇</button>
+<button style='font-size:20px' onclick="symbol(43)">ℝ</button>
+<button style='font-size:20px' onclick="symbol(44)">≤</button>
+<button style='font-size:20px' onclick="symbol(45)">≥</button>
+<button style='font-size:20px' onclick="symbol(46)">±</button>
+<button style='font-size:20px' onclick="symbol(47)">≠</button>
+<button style='font-size:20px' onclick="symbol(48)">÷</button>
+
+
+<button style='font-size:20px' onclick="symbol(49)">ƒ⁻¹</button>
+<button style='font-size:20px' onclick="symbol(50)">×</button>
+<button style='font-size:20px' onclick="symbol(51)">⁽</button>
+<button style='font-size:20px' onclick="symbol(52)">⁾</button>
+<button style='font-size:20px' onclick="symbol(53)">ⁱ</button>
+<button style='font-size:20px' onclick="symbol(54)">ⁿ</button>
+<button style='font-size:20px' onclick="symbol(55)">⁺</button>
+<button style='font-size:20px' onclick="symbol(56)">⁻</button>
+<button style='font-size:20px' onclick="symbol(57)">∉</button>
+<button style='font-size:20px' onclick="symbol(58)">∈</button>
+
+<br>
+<button style='font-size:20px' onclick="symbol(59)">≈</button>
+<button style='font-size:20px' onclick="symbol(60)">∘</button>
+<button style='font-size:20px' onclick="symbol(61)">→</button>
+<button style='font-size:20px' onclick="symbol(62)">↓</button>
+<button style='font-size:20px' onclick="symbol(63)">↔</button>
+<button style='font-size:20px' onclick="symbol(64)">⇒</button>
+<button style='font-size:20px' onclick="symbol(65)">⇔</button>
+<button style='font-size:20px' onclick="symbol(66)">∩</button>
+<button style='font-size:20px' onclick="symbol(67)">∪</button>
+<button style='font-size:20px' onclick="symbol(68)">space5</button>
+
+<br>
+<button style='font-size:20px' onclick="symbol(69)">α</button>
+<button style='font-size:20px' onclick="symbol(70)">β</button>
+<button style='font-size:20px' onclick="symbol(71)">θ</button>
+<button style='font-size:20px' onclick="symbol(72)">μ</button>
+<button style='font-size:20px' onclick="symbol(73)">π</button>
+<button style='font-size:20px' onclick="symbol(74)">σ</button>
+<button style='font-size:20px' onclick="symbol(75)">Σ</button>
+<button style='font-size:20px' onclick="symbol(76)"></button>
+<button style='font-size:20px' onclick="symbol(77)"></button>
+<button style='font-size:20px' onclick="symbol(78)">(x₁, y₁, z₁) and (x₂, y₂, z₂)</button>
+<button style='font-size:20px' onclick="symbol('matrix2')">matrix 2x2</button>
+<button style='font-size:20px' onclick="symbol('matrix3')">matrix 3x3</button>
+<br>
+
+
+
+<span style='font-size:20px' onclick="symbol(79)"><img src = "mathsymbolimage1.png" alt="1111" /></span>
+<span style='font-size:20px' onclick="symbol(80)"><img src = "mathsymbolimage2.png"  /></span>
+
+<br>
+</div>
+
+
+<textarea id="textDiv5" contenteditable="true"     style="width:1000px; height:540px; top: 100px; left: 30px; border-width: 1px; border-color: none; font-size:22px; text-align:left;margin: 20px; display:inline-block; border-style:solid; border-color: black" spellcheck="false"  onkeyup="ItalicMode()">
+</textarea>
+
+<br><br>
+<button style='font-size:20px' onclick="translatesymbol()">Submit</button>
+<button style='font-size:20px' onclick="copyToClipboard()">Copy</button>
+<button style='font-size:20px' onclick="ItalicMode()">Italic</button>
+
+<br><br>
+
+<div id="textDiv555" contenteditable="true"     style="width:900px; height:540px; top: 100px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:left;margin: 20px; display:inline-block; border-style:solid; border-color: black;padding:10px; " >
+
+
+</div>
+<br><br>
+<br><br>
+
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+
+
+<div id="textDiv445" contenteditable="true"  style="width:900px; height:540px; top: 250px; left: 30px; border-width: 1px; border-color: none; font-size:28px; text-align:left;margin: 20px; display:inline-block" >
+
+\begin{aligned}
+
+& \text{}        \\
+
+&  \text{Then, } f′(x) = 0 \text{ for all } x \text{ in } (a, b) \\ \\ 
+
+& \text{If a function } f  \text{is continuous on a closed interval [a, b]}
+
+
+\end{aligned}
+
+
+</div>
+
+
+
+<br><br><br><br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+
+
+
+
+
+
+<h1>Extreme Value Theorem </h1>
+If a function <i>f</i>  is continuous on the closed interval [<i>a</i>, <i>b</i>]. <br>
+Then <i>f</i> attains its maximum value and minimum value at least once in [<i>a</i>, <i>b</i>]. <br>
+That is, there exists numbers <i>c</i> and <i>d</i> in [<i>a</i>, <i>b</i>] such that:<br>
+
+\begin{aligned}
+& f(c) ≤ f(x) ≤ f(d) \ \ \ \ \  \forall x\in [a,b] \\ \\
+\end{aligned}
+
+<img src="ExtremeValueTheorem_image1.png" /><br><br>
+
+Proof:<br>
+<i>f</i> is continuous on [a, b], so <i>f</i> is bounded on [a, b] such that there exist m, M <br>
+such that m ≤ f(x) ≤ M, using the Boundedness Theorem. <br>
+Here, suppose M is the least upper bound of f. <br>
+Now, if there exists c in [a, b] such that f(c) = M, then this implies f attains maximum on [a, b]. 
+We have proved the required result.<br>
+<br>
+Now, assume there is no such c in [a, b], then we have f(x) < M for all x in [a, b]. <br>
+Define a function h(x) = 1 / [M - f(x)] on [a, b]. <br>
+Now, we know that h(x) > 0 because f(x) < M for all x in [a, b] and h is also continuous on [a, b]. <br>
+So, using the boundedness theorem, we have h(x) is bounded on [a, b]. <br>
+This implies there exists K > 0 such that h(x) ≤ K, for all x in [a, b].<br>
+<br>
+⇒ 1 / [M - f(x)] ≤ K<br><br>
+
+⇒ M - f(x) ≥ 1/K<br><br>
+
+Adding f(x) - 1/K on both sides, we have<br><br>
+
+⇒ M - 1/K ≥ f(x)<br><br>
+
+⇒ f(x) ≤ M - 1/K<br><br>
+
+This contradicts the fact that M is the least upper bound of f(x). <br>
+Hence, our assumption that there exists no such c in [a, b] such that f(c) = M is wrong. <br>
+Therefore, f attains its maximum on [a, b].<br><br>
+
+We can prove that f attains its minimum on [a, b] on similar lines.<br><br>
+
+≤ ≥
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+<h1>Rolle's Theorem </h1>
+
+If <br>
+&nbsp;&nbsp;&nbsp; a) <i>f</i> is continuous on the closed interval [<i>a</i>, <i>b</i>], <br>
+&nbsp;&nbsp;&nbsp; b) <i>f</i> is differentiable on the open interval (<i>a</i>, <i>b</i>), <br>
+&nbsp;&nbsp;&nbsp; c) <i>f(a)</i> = <i>f(b)</i><br><br>
+Then there is at least one number <i>c</i> in (<i>a</i>, <i>b</i>) such that <i>f</i>′(<i>c</i>) = 0.<br>
+<br>
+<br>
+
+Case 1: the function is constant, i.e., <i>f(x)</i> =  <i>k</i><br>
+\begin{aligned}
+
+& \text{}        \\
+
+&  \text{Then, } f′(x) = 0 \text{ for all } x \text{ in } (a, b) \\ \\ 
+
+& \text{If a function } f \text{is continuous on a closed interval [a, b]}
+
+
+\end{aligned}
+<br>
+<img src="RolleTheorem_image1.png" />
+<br><br>
+
+
+
+Case 2: the function is constant, i.e., <i>f(x)</i> > <i>f(a)</i><br>
+<h2>The Extreme Value Theorem: </h2><br>
+If <br>
+&nbsp;&nbsp;&nbsp; a) <i>f</i> is continuous on the closed interval [<i>a</i>, <i>b</i>], <br>
+Then <i>f</i>(<i>x</i>) takes on a minimum and a maximum value at some number <i>c</i> in [<i>a</i>, <i>b</i>].
+<br><br>
+
+\begin{aligned}
+
+& \text{}        \\
+
+&  \text{Then, } f′(x) = 0 \text{ for all } x \text{ in } (a, b) \\ \\ 
+
+& \text{If a function } f \text{is continuous on a closed interval [a, b]}
+
+
+\end{aligned}
+<br>
+<img src="RolleTheorem_image1.png" />
+<br>
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<h1>The Mean Value Theorem </h1>
+
+If <i>f</i> is continuous on the closed interval [<i>a</i>, <i>b</i>], and <br>
+<i>f</i> is differentiable on the open interval (<i>a</i>, <i>b</i>), <br><br>
+Then there exists a number <i>c</i> in (<i>a</i>, <i>b</i>) such that 
+
+\begin{aligned}
+& f(b) - f(a) = f′(c)(b - a) \\ \\
+
+& Proof: \\
+& \text{Define } h(x) = f(x) - f(a) - \left[\frac{f(b) - f(a)}{b - a}\right](x - a) \ \ \ \  \text{ for all } x \text{ in } [a, b]. \\ \\
+
+& \text{Differentiating: } h′(x) = f′(x) - \frac{f(b) - f(a)}{b - a}  \\ \\
+
+& \text{Note: } h(a) = f(a) - f(a) - \left[\frac{f(b) - f(a)}{b - a}\right](a - a) = 0 \\
+
+& \ \ \ \ \ \ \ \ \ h(b) = f(b) - f(a) - \left[\frac{f(b) - f(a)}{b - a}\right](b - a) = 0 \\ \\
+
+& \text{Hence, by Rolle's Theorem there exists a number } c \text{ in } (a, b) \text{ such that } h′(c) = 0. \\
+
+& \text{Meaning: } h′(c) = f′(c) - \frac{f(b) - f(a)}{b - a} = 0  \\ \\
+
+& \text{Therefore,  } f(b) - f(a) = f′(c)(b - a)  \\ \\
+
+
+\end{aligned}
+
+
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br>
+<h1> Antiderivative </h1>
+
+\begin{aligned}
+& \text{ }\\
+
+& \text{Definition: a function } F \text{ is an antiderivative of a function } f \text{ if } F′ = f.\\ \\
+
+& \text{Theorem: } \\
+& \text{If } F \text{ and } G \text{ are differentiable functions such that  } F′(x) = G′(x) \text{ for all } x \text{ in a closed interval  } [a, b], \\
+& \text{ then } F(x) = G(x) + C \text{ for some number } C \text{ and all } x \text{ in } [a, b]. \\ \\ 
+
+& \text{Proof: } \\ 
+& \text{Define: } h(x) = G(x) - F(x) \\ \\
+& \text{ then } h′(x) = G′(x) - F′(x) = 0 \text{ for all } x \text{ in } [a, b] \\ \\ 
+& \text{Let } x \text{ be a number such that } a < x ≤ b. \\ \\ 
+& \text{Now apply the Mean Value Theorem to the function } h \text{ and the interval } [a, x]. \\ \\
+& \text{Hence, there exists a number } c \text{ in } (a, x) \text{ such that }: \\ \\
+& h(x) - h(a) = h′(c)(x - a) \\ \\
+& h(x) - h(a) = h′(c)(x - a) = 0 \cdot (x - a) = 0\\ \\
+& h(x) = h(a) \text{ for all } x \text{ in } [a, b] \\ \\
+& \text{So, } G(x) - F(x) = h(x) = h(a) \\ \\ 
+& G(x) = F(x) + h(a) \\ \\ 
+& \text{Let } C \text{ be } h(a). \\ \\
+& G(x) = F(x) + C \\ \\ 
+
+\end{aligned}
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<h1>Antiderivatives </h1>
+\begin{aligned}
+& \text{Theorem: } \\
+
+& \text{If } F(x) \text{ and } G(x) \text{ are antiderivatives of the functions} f(x) \text{ and } g(x), \text{ respectively, } \\ \\
+
+& \text{then:} \\
+& 1) \ F(x) + G(x) \text{ is an antiderivative of } f(x) + g(x) \\ \\
+& 2) \ c \cdot F(x) \text{ is an antiderivative of } c \cdot f(x), \text{ where } c \text{ is any real number.} \\ \\
+
+& Proof: \\
+& \text{Since } F(x) \text{ is an antiderivative of   } f(x), D_x[F(x)] = f(x). \\ \\
+& \text{Since  } G(x) \text{ is an antiderivative of  } g(x), D_x[G(x)] = g(x). \\ \\
+& D_x[F(x) + G(x)] = D_x[F(x)] + D_x[G(x)] = f(x) + g(x) \\ \\  \\ \\
+
+& D_x[c \cdot F(x)] = c \cdot D_x[F(x)] = c \cdot f(x) \\ \\  \\ \\
+
+
+\end{aligned}
+
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<h1>The Mean Value Theorem for  Integrals </h1>
+
+\begin{aligned}
+& \text{Theorem: } \\
+& \text{If a function f is continuous on the closed interval } [a, b], \\
+& \text{ then there exists a number } c \text{ in } [a, b] \text{ such that } \\
+& \int f(x) \cdot dx = f(c)(b - a) \\ \\ 
+
+& Proof: \\
+
+& \text{Case 1: } f(x) = k \text{ is a constant function }.
+
+\end{aligned}
+
+<img src = "MeanValueTheoremForIntegrals_image1.png" />
+
+<br><br>
+\begin{aligned}
+
+& \text{Case 2: } f(x) \text{ is not a constant function  on the interval } [a, b]. \\ \\
+
+& \text{Then by the Extreme Value Theorem, } f \text{ attains its maximum value and minimum value } \\ 
+& \text{ at least once in }  [a, b]. \\ \\
+
+& \text{Let }  m = f(u) \text{ be the minimum value of } f \text{ on the interval } [a, b], \text{ where } u \text{ is in } [a, b]. \\ \\
+
+& \text{Let }  M = f(v) \text{ be the minimum value of } f \text{ on the interval } [a, b], \text{ where } v \text{ is in } [a, b]. \\ \\
+
+
+
+
+& \text{Hence, } \int_{a}^b{m \cdot dx  } <  \int_{a}^b{f(x) \cdot dx  } < \int_{a}^b{M \cdot dx  } \\ \\
+
+& \text{Since, } m \text{ and } M \text{ are constants },   m(b - a) <  \int_{a}^b{f(x) \cdot dx  } < M(b - a) \\ \\  
+
+& \text{Dividing by } b -a , \ \ \ \   m < \frac{1}{b - a} \int_{a}^b{f(x) \cdot dx  } < M \\ \\  
+
+\end{aligned}
+
+<br>
+
+ <div style=" width:800px; height:300px ;top: 65px; left: 7px; border-width: 4px; border-style: groove ;border-color: #000" >
+<h2> Intermediate Value Theorem </h2>
+
+If a function <i>f</i> is continuous on the closed interval [<i>a</i>, <i>b</i>] and <br>
+<i>k</i> is any number between <i>f(a)</i> and <i>f(b)</i>, then there is number <i>c</i> such that <br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<i>f(c) = k </i>
+ 
+</div>
+
+<br>
+\begin{aligned}
+
+& \text{Note: } \frac{1}{b - a} \int_{a}^b{f(x) \cdot dx } \text{ is a number between } f(u) \text{ and } f(v). \\ \\
+
+& \text{By applying the Intermediate Value Theorem we can say that there exists } \\
+
+& \text{ a number } c \text{, strictly between } u \text{ and } v,  \text{ such that } f(c) = \frac{1}{b - a} \int_{a}^b{f(x) \cdot dx }.\\ \\
+
+& \text{Therefore, }  \int_{a}^b{f(x) \cdot dx } = f(c)(b - a).  
+
+
+\end{aligned}
+
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<h1>The Fundamental Theorem of Calculus </h1>
+
+If a function <i>f</i> is continuous on the closed interval [<i>a</i>, <i>b</i>] and <br>
+<i>F</i> is an antiderivative of <i>f</i> on the interval [<i>a</i>, <i>b</i>], then <br> 
+
+\begin{aligned}
+& \int_{a}^b{f(x) dx = F(b) - F(a)}  \\ \\
+& \text{Proof:} \\ \\
+& \text{Let } x_1,  x_2, x_3, ..., x_{n-1}, \text{ be any points in the interval } [a, b] \text{ such that } \\
+& a = x_0 < x_1 < x_2 < x_3 < ... < x_{n-1} < x_n = b \\ \\
+
+
+& \text{Divide the interval } [a, b] \text{ into } n \text{ subintervals}: \\
+& [x_0, x_1], [x_2, x_3], [x_3, x_4], ..., [x_{n-1}, x_n] \\ \\
+& \text{The length of each subinterval is } Δx_i = x_i - x_{i-1}. \\ \\
+
+& \text{Hence, we can write: } \\
+& F(b) - F(a) = F(x_{n}) - F(x_{0}) \\
+& F(b) - F(a) = F(x_{n}) - F(x_{n-1}) + F(x_{n-1}) - F(x_{n-2}) + F(x_{n-2}) - ... \\
+& \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \  \ \ \   - F(x_{2}) + F(x_{2})- F(x_{1}) + F(x_{1}) - F(x_{0}) \\ \\
+& \ \ \ \ \ \ \ \ \ \ \ \ \ = \sum_{i=1}^n{F(x_i) - F(x_{i-1})}  \\ \\
+
+& \text{By the Mean Value Theorem, there exists a number } t_i \\
+& \text{ in the } i \text{th subinterval } (x_i, x_{i-1})
+  \text{ such that } \\ \\
+& F′(t_i) = \frac{F(x_i) - F(x_{i-1})}{x_i - x_{i-1}}. \\ \\
+
+& \text{Hence, } F(x_i) - F(x_{i-1}) = F′(t_i) \cdot [x_i - x_{i-1}] \\ \\
+
+&\text{Since } F(x) \text{ is an antiderivative of } f(x) \text{ on the interval } [a, b], F′(x) = f(x). \\ \\ 
+
+& \text{Hence, } F(x_i) - F(x_{i-1}) = f(t_i) \cdot Δx_i \\ \\
+
+& F(b) - F(a) = \sum_{i=1}^n{F(x_i) - F(x_{i-1})} =  \sum_{i=1}^n{f(t_i) \cdot Δx_i}                    \\ \\
+
+& \text{If we increase the number of subintervals } n  \\ 
+
+& \text{ so that the largest subinterval  width (denoted by  ||Δ||) approaches 0, } \\ 
+
+& \text{then, } \\
+
+& F(b) - F(a) = \lim_{||Δ||→0}\sum_{i=1}^n{f(t_i) \cdot Δx_i}  = \int_{a}^b{f(x) dx  }    \\ \\
+
+\end{aligned}
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<h1>The Second Fundamental Theorem of Calculus </h1>
+Theorem:<br>
+Let <i>f</i> be a continuous function on the closed interval [<i>a</i>, <i>b</i>]. <br>
+If <i>a</i> &le; <i>c</i> &le; <i>b</i>, then for <i>x</i> in [a, b],  <br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 
+ 
+\begin{aligned}
+& D_x\int_{c}^x{f(t) dt } = f(x) \\ \\
+
+& \text{Proof:} \\
+& \text{Let } F \text{ be an antiderivative of } f. \\ \\
+& D_x\int_{c}^x{f(t) dt } = D_x[F(x) - F(c)] \\ \\
+& D_x\int_{c}^x{f(t) dt } = D_x[F(x)] + D_x[F(c)] \\ \\
+& D_x\int_{c}^x{f(t) dt } = f(x) - 0 = f(x) \\ \\
+
+
+ \end{aligned}
+
+
+<br><br><br><br><br><br><br><br><br><br>
+
+Theorem:<br>
+\begin{aligned}
+
+& D_x\int f(x) \cdot dx = f(x) \\ \\
+
+& \text{Proof:} \\
+& \text{Let } F \text{ be an antiderivative of } f. \\ \\
+& D_x\int f(x) \cdot dx  = D_x[F(x) + C] \\ \\
+& D_x\int f(x) \cdot dx  = F′(x) = f(x) \\ \\
+
+\end{aligned}
+
+
+
+<br><br><br><br><br><br><br><br><br><br>
+
+Theorem:<br>
+\begin{aligned}
+
+& \int D_x[f(x)] \cdot dx = f(x) + C \\ \\
+
+& \text{Proof:} \\
+& \text{Let } F \text{ be an antiderivative of } f. \\ \\
+& D_x\int f(x) \cdot dx  = D_x[F(x) + C] \\ \\
+& D_x\int f(x) \cdot dx  = F′(x) = f(x) \\ \\
+
+\end{aligned}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br>
+
+<br><br><br><br><br><br><br><br><br><br><br><br>
+& f(x) = \frac{λ^x \cdot e^{-λ}}{x!} \ \ \ \ \ \ \ \ \ \ x = 0, 1, 2, 3, ... \\ \\
+
+& \text{Recall from Calculus: Taylor Series for } \ e^x = \sum_{k=0}^∞{ \frac{x^k}{k!}} \\ \\
+
+
+
+<table class="math">
+  <tr>
+    <td class="a">1</td>
+    <td class="b" rowspan="2">&times;</td>
+    <td class="c" rowspan="2">&nbsp;</td>
+    <td class="a">8</td>
+    <td class="b" rowspan="2">+</td>
+    <td class="a">1</td>
+    <td class="d" rowspan="2">&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="e">x + 2</td>
+    <td class="e">x + 2</td>
+    <td class="e">x &minus; 1</td>
+  </tr>
+</table>
+
+<table cellspacing="0" cellpadding="0">
+    <tr><td align="center"><i>n</i> <td>
+    <tr><td align="center"><big>∑</big> <td><i>b<sub>n</sub></i>
+    <tr><td align="center"><i>n</i> = 0 <td>
+</table>
+</div>
+
+<br><br>
+<div id="textDiv6"   style="width:900px; height:540px;  top: 250px; left: 10px; border-width: 1px; border-color: none; font-size:28px; text-align:left; display:inline-block" >
+
+$$\sum_{n=0}^n{b_n}$$
+<br>
+$$\sum_{i=0}^n i^2 = \frac{(n^2+n)(2n+1)}{6}$$
+<br>
+$$\sum_{i=0}^n i^2 = \frac{(n^2+n)(2n+1)}{6}$$
+
+$$\frac{(x - h)^2}{a^2} - \frac{(y - k)^2}{b^2} = 1$$
+<br>
+$$\frac{(y - k)^2}{a^2} - \frac{(x - h)^2}{b^2} = 1$$
+<br>
+$$c^2 = a^2 + b^2  $$
+
+For example, x_i^2: $$x_i^2$$,  and log_2^x: $$log_2x$$. 
+
+$$Asymptotes: y = k + \frac{b}{a}(x - h) $$, comments 1 
+$$Asymptotes: y = k - \frac{b}{a}(x - h)$$<br>
+$$Asymptotes: y = k + \frac{a}{b}(x - h)$$
+$$Asymptotes: y = k - \frac{a}{b}(x - h)$$
+
+
+
+<br>
+\begin{aligned}
+\cos 3\theta & = \cos (2 \theta + \theta) \\
+& = \cos 2 \theta \cos \theta - \sin 2 \theta \sin \theta \\
+& = (2 \cos ^2 \theta -1) \cos \theta - (2 \sin \theta\cos \theta ) \sin \theta \\
+& = 2 \cos ^3 \theta - \cos \theta - 2 \sin ^2 \theta \cos \theta \\
+& = 2 \cos ^3 \theta - \cos \theta - 2 (1 - \cos ^2 \theta )\cos \theta \\
+& = 4 \cos ^3 \theta -3 \cos \theta 
+\end{aligned}
+
+
+<br><br><br><br><br><br><br><br><br>
+<h1> Moment Generating Function for Poisson distribution </h1>
+<br>
+Let <i>X</i>  have a Poisson distribution with probability density function (p.d.f)
+<br>
+\begin{aligned}
+& f(x) = \frac{λ^x \cdot e^{-λ}}{x!} \ \ \ \ \ \ \ \ \ \ x = 0, 1, 2, 3, ... \\ \\
+\end{aligned}
+
+Moment Generating Function
+\begin{aligned}
+
+& M(t) = E(e^{t\cdot X}) = \sum_{x=0}^∞{e^{t \cdot x} \cdot f(x)} \\ \\
+
+& M(t) = \sum_{x=0}^∞{e^{t \cdot x} \cdot \frac{λ^x \cdot e^{-λ}}{x!}} \\ \\
+
+& M(t) = \sum_{x=0}^∞{(e^{t})^x \cdot \frac{λ^x \cdot e^{-λ}}{x!}} \\ \\
+
+& M(t) = e^{-λ} \cdot \sum_{x=0}^∞{\frac{(λ \cdot  e^t)^x}{x!}} \\ \\
+
+\end{aligned}
+
+\begin{aligned}
+
+& \text{Recall from Calculus: Taylor Series for } \ e^x = \sum_{k=0}^∞{ \frac{x^k}{k!}} \\ \\
+
+&  M(t) = e^{-λ} \cdot e^{λ \cdot e^t} = e^{-λ + λ \cdot e^t} = e^{λ(e^t - 1)} \\ \\
+
+& M′(t) = e^{λ(e^t - 1)} \cdot λe^t \\ \\
+
+& M′′(t) =  e^{λ(e^t - 1)} \cdot λe^t  + λe^t \cdot e^{λ(e^t - 1)} \cdot λe^t  \\ \\
+  
+& M′(0) = e^{λ(e^0 - 1)} \cdot λe^0 =  λ \\ \\
+
+& M′′(0) =  e^{λ(e^0 - 1)} \cdot λe^0  + λe^0 \cdot e^{λ(e^0 - 1)} \cdot λe^0 = λ + λ^2  \\ \\
+
+& E(X) = M′(0) = λ \\ \\
+
+& \text{Var}(X) =  M′′(0) - [M′(0)]^2 = λ + λ^2 - λ^2 = λ  \\ \\
+
+\end{aligned}
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<h1> Moment Generating Function for Binomial distribution </h1>
+<br>
+Let <i>X</i>  have a Binomial distribution with probability density function (p.d.f)
+<br>
+\begin{aligned}
+& f(x) = \frac{n!}{x!(n - k)!} \cdot p^x \cdot (1 - p)^{n-x} \ \ \ \ \ \ \ \ \ \ x = 0, 1, 2, 3, ..., n \\ \\
+
+& \text{Recall Binomial Expansion: } (a + b)^n = \sum_{k=0}^n{\frac{n!}{x!(n - k)!} \cdot b^x \cdot (a)^{n-x}} \\ \\ 
+
+& \text{Note: } \sum_{k=0}^n{\frac{n!}{x!(n - k)!} \cdot (p \cdot e^t)^x \cdot (1 - p)^{n-x}} = (1 - p + pe^t)^n \\ \\
+
+& \text{Moment Generating Function: }\\ \\
+
+& M(t) = E(e^{t\cdot X}) = \sum_{x=0}^n{e^{t \cdot x} \cdot f(x)} \\ \\
+
+& M(t) =  \sum_{x=0}^n{e^{t\cdot x} \cdot \frac{n!}{x!(n - k)!} \cdot p^x \cdot (1 - p)^{n-x}} \\ \\
+
+& M(t) =  \sum_{x=0}^n{(e^t)^x \cdot \frac{n!}{x!(n - k)!} \cdot p^x \cdot (1 - p)^{n-x}} \\ \\
+
+& M(t) =  \sum_{x=0}^n{\frac{n!}{x!(n - k)!} \cdot (pe^t)^x \cdot (1 - p)^{n-x}}  = (1 - p + pe^t)^n \\ \\
+
+& M′(t) = n(1 - p + pe^t)^{n-1} \cdot [pe^t] \\ \\
+
+& M′′(t) = n(1 - p + pe^t)^{n-1} \cdot [pe^t] + [pe^t][n(n - 1)(1 - p + pe^t)^{n-2} \cdot (pe^t)]  \\ \\
+
+& M′(0) = n \cdot p \\ \\
+
+& M′′(0) = n \cdot p + n(n - 1)p^2 = n \cdot p + n^2 \cdot p^2 - n \cdot p^2 \\ \\ 
+
+& E(X) = M′(0) =  n \cdot p\\ \\
+
+& \text{Var}(X) =  M′′(0) - [M′(0)]^2 = n \cdot p + n^2 \cdot p^2 - n \cdot p^2 - (n \cdot p)^2 = np(1 - p) \\ \\
+
+\end{aligned}
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+<h1> Moment Generating Function for Geometric distribution </h1>
+
+Let <i>X</i>  have a Geometric distribution with probability density function (p.d.f)
+<br>
+\begin{aligned}
+& f(x) = p \cdot (1 -p)^{x-1} \ \ \ \ \ \ \ \ \ \ x = 1, 2, 3, ... \\ \\
+
+& \text{Moment Generating Function: }\\ \\
+
+& M(t) = E(e^{t\cdot X}) = \sum_{x=1}^∞{e^{t \cdot x} \cdot f(x)} \\ \\
+
+& M(t) = \sum_{x=1}^∞{e^{t \cdot x} \cdot p \cdot (1 -p)^{x-1}} \\ \\
+
+& M(t) = \sum_{x=1}^∞{(e^t)^x \cdot p \cdot (1 -p)^{x-1}} \\ \\
+
+& M(t) = \sum_{x=1}^∞{p \cdot (e^t)^{x-1+1} \cdot (1 -p)^{x-1}} \\ \\
+
+& M(t) = \sum_{x=1}^∞{p \cdot (e^t)^1 \cdot (e^t)^{x-1} \cdot (1 -p)^{x-1}} \\ \\
+
+& M(t) = \sum_{x=1}^∞{p \cdot e^t \cdot [e^t \cdot (1 - p)]^{x-1}} \\ \\
+
+&  M(t) =  p \cdot e^t + p \cdot e^t[e^t(1 - p)] + p \cdot e^t[e^t(1-p)]^2 + ...    \\ \\
+
+& \text{Note: This is Geometric Series with 1st term equal to } p \cdot e^t  \\
+
+& \ \ \ \ \ \ \ \ \ \text{ and common ratio } r = e^t(1 - p) \\ \\
+
+& M(t)  = \frac{p \cdot e^t}{1 -  e^t(1 - p)}  \\ \\
+  
+& M′(t) = \frac{(1-e^t+p \cdot e^t)(p \cdot e^t) - (p \cdot e^t)(-e^t + p \cdot e^t)}{(1-e^t+pe^t)^2} = \frac{p \cdot e^t}{(1-e^t+p \cdot e^t)^2} \\ \\
+
+& M′′(t) = \frac{(1-e^t+p \cdot e^t)^2 \cdot (pe^t) - (p \cdot e^t) \cdot 2 \cdot (1-e^t+p \cdot e^t)(-e^t+p \cdot e^t)}{(1-e^t+p \cdot e^t)^4} \\ \\ 
+& M′′(t) = \frac{p \cdot e^t \cdot (1+e^t-p \cdot e^t)}{(1-e^t+p \cdot e^t)^3} \\ \\
+
+& E(X) = M′(0) =  \frac{p \cdot e^0}{1-e^0+p \cdot e^0} = \frac{p}{p^2} = \frac{1}{p} \\ \\
+
+& \text{Var}(X) =  M′′(0) - [M′(0)]^2 = \frac{p(1-p+1)}{(1-1+p)^3} = \frac{2-p}{p^2} -  \frac{1}{p^2} = \ \frac{1-p}{p^2}
+
+
+
+\end{aligned}
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+</div>
+
+
+<div id="textDiv7"   style="width:1080px; height:540px; top: 250px; left: 850px; border-width: 1px; border-color: none; font-size:28px; text-align:left; display:none" >
+
+<br><br>
+1)
+$$\sum_{n=0}^n{b_n}$$
+<br>
+$$\sum_{i=0}^n i^2 = \frac{(n^2+n)(2n+1)}{6}$$
+<br>
+$$\sum_{i=0}^n i^2 = \frac{(n^2+n)(2n+1)}{6}$$
+
+
+<br><br>
+2)For Greek letters, use $$\alpha, \beta, …, \omega: α, β, …, ω.$$
+<br>
+For uppercase letters, use $$\Gamma, \Delta, …, \Omega: Γ, Δ, …, Ω.$$
+Other Greek capital letters are the same as the Latin ones: A,B,E,Z and so on: A,B,E,Z….
+Some Greek letters have variant forms: $$\epsilon \varepsilon ϵ, ε, \phi \varphi$$....... ϕ, φ, and others.
+
+<br><br>
+3) For superscripts and subscripts, use ^ and _. 
+       <br> 
+       For example, x_i^2: $$x_i^2$$,  and log_2^x: $$log_2x$$. 
+   <br> 
+       For the prime symbol, use an apostrophe x' x'' x''': x′ x′′ x′′′.
+
+<br><br>
+4) Groups. Superscripts, subscripts, and other operations apply only to the next “group”. A “group” is either a single symbol, or any formula surrounded by curly braces {…}.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+a) If you do 10^10, you will get a surprise: 1010. 
+<br>
+But 10^{10} gives what you probably wanted: $$10^{10}$$.
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+b) Use curly braces to delimit a formula to which a superscript or subscript applies: x^y^z is an error; 
+<br>
+{x^y}^z is xyz, and x^{y^z} is xyz. Observe the differences between x_i^2 x2i, x_{i^2} xi2 and {x_i}^2 xi2.
+
+<br><br>
+5) Parentheses Ordinary symbols ()[] make parentheses and brackets (2+3)[4+4]. Use \{ and \} for curly braces {}.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+a) These do not scale with the formula in between, so if you write (\frac{\sqrt x}{y^3}) the parentheses will be too small: (x√y3). Using \left(…\right) will make the sizes adjust automatically to the formula they enclose: \left(\frac{\sqrt x}{y^3}\right) is (x√y3)
+.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+b)
+\left and\right apply to all the following sorts of parentheses: ( and ) (x), [ and ] [x], \{ and \} {x}, | |x|
+, \vert |x|, \Vert ∥x∥, \langle and \rangle ⟨x⟩, \lceil and \rceil ⌈x⌉, and \lfloor and \rfloor ⌊x⌋
+. \middle can be used to add additional dividers. There are also invisible parentheses, denoted by .: use \left.x^2\right\rvert_3^5 = 5^2-3^2 to getx2∣∣53=52−32
+
+
+<br><br>
+6) Sums and integrals \sum and \int; the subscript is the lower limit and the superscript is the upper limit, so for example \sum_1^n ∑n1. Don't forget {…} if the limits are more than a single symbol. For example, \sum_{i=0}^\infty i^2 is ∑∞i=0i2.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&bullet; Similarly, \prod ∏, \int ∫, \bigcup ⋃, \bigcap ⋂, \iint ∬, \iiint ∭, \idotsint ∫⋯∫.
+
+<br><br>
+7)
+Fractions There are three ways to make fractions. \frac ab applies to the next two groups, and produces ab
+; for more complicated numerators and denominators use {…}: \frac{a+1}{b+1} is a+1b+1.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+a)If the numerator and denominator are complicated, you may prefer \over, which splits up the group that it is in: {a+1\over b+1} is a+1b+1.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+b) For continued fractions, use \cfrac instead of \frac.
+
+<br><br>
+8)
+Fonts
+Use \mathbb or \Bbb for "blackboard bold": CHNQRZ.<br>
+Use \mathbf for boldface: CHNQRZ chnqrz.<br>
+For expression based characters, use \boldsymbol instead: α<br>
+Use \mathit for italics: CHNQRZ chnqrz.<br>
+Use \pmb for boldfaced italics: CHNQRZCHNQRZ chnqrzchnqrz.<br>
+Use \mathtt for "typewriter" font: CHNQRZ chnqrz.<br>
+Use \mathrm for roman font: CHNQRZ chnqrz.<br>
+Use \mathsf for sans-serif font: CHNQRZ chnqrz.<br>
+Use \mathcal for "calligraphic" letters: CHNQRZ (Uppercase only.)<br>
+Use \mathscr for script letters: CHNQRZ chnqrz<br>
+Use \mathfrak for "Fraktur" (old German style) letters: CHNQRZ chnqrz.<br>
+
+
+<br><br>
+9)
+Radical signs / roots Use sqrt, which adjusts to the size of its argument: \sqrt{x^3} x3−−√
+; \sqrt[3]{\frac xy} xy−−√3. For complicated expressions, consider using {...}^{1/2} instead.
+
+Some special functions such as "lim", "sin", "max", "ln", and so on are normally set in roman font instead of italic font. Use \lim, \sin, etc. to make these: \sin x sinx, not sin x sinx. Use subscripts to attach a notation to \lim: \lim_{x\to 0}limx→0. Nonstandard function names can be set with \operatorname{foo}(x) foo(x).
+
+
+<br><br>
+10)
+Some special functions such as "lim", "sin", "max", "ln", and so on are normally set in roman font instead of italic font. Use \lim, \sin, etc. to make these: \sin x sinx, not sin x sinx. Use subscripts to attach a notation to \lim: \lim_{x\to 0}limx→0. Nonstandard function names can be set with \operatorname{foo}(x) foo(x).
+
+
+<br><br>
+11)
+There are a very large number of special symbols and notations, too many to list here; see the short listing LATEX
+ and AMS
+-LATEX
+ Symbols prepared by Dr. Emre Sermutlu, or the exhaustive listing The Comprehensive LATEX
+ Symbol List by Scott Pakin. Some of the most common include:
+
+\lt \gt \le \ge \neq <
+, >
+, ≤
+, ≥
+,≠
+. You can use \not to put a slash through almost anything: \not\lt ≮
+ but it often looks bad.
+
+\times \div \pm \mp ×
+, ÷
+, ±
+, ∓
+. \cdot is a centered dot: x⋅y
+
+\cup \cap \setminus \subset \subseteq \subsetneq \supset \in \notin \emptyset \varnothing ∪
+, ∩
+, ∖
+, ⊂
+, ⊆
+, ⊊
+, ⊃
+, ∈
+, ∉
+, ∅
+, ∅
+
+{n+1 \choose 2k} or \binom{n+1}{2k} (n+12k)
+
+\to \gets \rightarrow \leftarrow \Rightarrow \Leftarrow \mapsto \implies \iff →
+, ←
+, →
+, ←
+, ⇒
+, ⇐
+, ↦
+, ⟹
+, ⟺
+
+\land \lor \lnot \forall \exists \top \bot \vdash \vDash ∧
+, ∨
+, ¬
+, ∀
+, ∃
+, ⊤
+, ⊥
+, ⊢
+, ⊨
+
+\star \ast \oplus \circ \bullet ⋆
+, ∗
+, ⊕
+, ∘
+, ∙
+
+\approx \sim \simeq \cong \equiv \prec \lhd ≈
+, ∼
+, ≃
+, ≅
+, ≡
+, ≺
+, ⊲
+
+\infty \aleph_0 ∞ℵ0
+ \nabla \partial ∇
+, ∂
+ \Im \Re I
+, R
+
+For modular equivalence, use \pmod like this: a\equiv b\pmod n a≡b(modn)
+. For the binary mod operator, use \bmod like this: a\bmod 17 amod17
+.
+
+Use \dots for the triple dots in a1,a2,…,an
+ and a1+a2+⋯+an
+
+Script lowercase l is \ell ℓ
+.
+
+Detexify lets you draw a symbol on a web page and then lists the TEX
+ symbols that seem to resemble it. These are not guaranteed to work in MathJax, but it's a good place to start. To check that a command is supported, note that MathJax.org maintains a list of currently supported LATEX
+ commands, and one can also check Dr. Carol JVF Burns's page of TEX
+ Commands Available in MathJax.
+
+<br><br>
+12)
+Spaces MathJax usually decides for itself how to space formulas, using a complex set of rules. Putting extra literal spaces into formulas will not change the amount of space MathJax puts in: a␣b and a␣␣␣␣b are both ab
+. To add more space, use \, for a thin space ab
+; \; for a wider space ab
+. \quad and \qquad are large spaces: ab
+, ab
+.
+
+To set plain text, use \text{…}: {x∈s∣x is extra large}
+. You can nest $…$ inside of \text{…}, for example to access spaces.
+
+<br><br>
+13)
+Accents and diacritical marks Use \hat for a single symbol x^
+, \widehat for a larger formula xyˆ
+. If you make it too wide, it will look silly. Similarly, there are \bar x¯
+ and \overline xyz¯¯¯¯¯¯¯¯
+, and \vec x⃗ 
+ and \overrightarrow xy−→
+ and \overleftrightarrow xy←→
+. For dots, as in ddxxx˙=x˙2+xx¨
+, use \dot and \ddot.
+
+<br><br>
+14)
+Special characters used for MathJax interpreting can be escaped using the \ character: \$ $
+, \{ {
+, \} }
+, \_ _
+, \# #
+, \& &
+. If you want \ itself, you should use \backslash (symbol) or \setminus (binary operation) for ∖
+, because \\ is for a new line.
+
+<br>
+
+<br>
+
+</div>
+
+<br>
+<INPUT TYPE="button"  VALUE="Submit" onClick="testingText()" class="btswhite" title = "" style="background-color:  #ffd800; height: 40px;width: 200px;font-size: 20px" />
+<script>
+function testingText(){
+     alert('Text');
+
+          var element = global.document.createElement('testingdiv');
+          element.innerHTML = 'Loading...';
+          global.document.body.appendChild(element);
+          MathJax.Hub.Queue(function() {
+            element.innerHTML = '$y=x^2$';
+            return MathJax.Hub.Typeset(element);
+          });
+
+global.addMathEq = function() {
+
+
+        };
+
+
+
+
+return;
+
+
+
+
+
+    var el = document.getElementById("testingdiv");
+   document.getElementById("testingdiv").innerHTML =  '<span>$$\\begin{gather} s = ut + \\frac{1}{2}  at^{2}\\ \notag \end{gather}$$</span>';
+       document.getElementById("testingdiv").innerHTML += '<br><br> \\($$\sum_{n=0}^n{b_n}$$)\\';
+document.getElementById("testingdiv").innerHTML += '<br><br>' + '$$\\frac{"+a1+"}{"+a2+"}$$';
+       MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+
+   var Text = function(){/*  asdf     */}.toString().slice(15,-1);
+
+  //document.getElementById('testingdiv').innerHTML = Text;
+
+}
+
+</script>
+
+<br>
+<div id="testingdiv">
+
+testing
+</div>
+<br>
+<div id="testingdiv22">
+$$\sum_{n=0}^n{b_n}$$
+<br>
+$$\sum_{i=0}^n i^2 = \frac{(n^2+n)(2n+1)}{6}$$
+<br>
+$$\sum_{i=0}^n i^2 = \frac{(n^2+n)(2n+1)}{6}$$
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
