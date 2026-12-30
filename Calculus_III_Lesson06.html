@@ -1,0 +1,495 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+    <script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+<style type="text/css">
+.MathJax_Display { 
+    text-align: left !important;
+    display: inline !important;
+}
+
+  table.math{font:24px georgia, times, serif;border-collapse:collapse;border:none;}
+  td.a{text-align:center;}
+  td.b{padding:0 2px;}
+  td.c{border-top:1px solid #505050;border-left:1px solid #505050;border-bottom:1px solid #505050;}
+  td.d{border-top:1px solid #505050;border-right:1px solid #505050;border-bottom:1px solid #505050;}
+  td.e{text-align:center;border-top:1px solid #505050;}
+
+
+.tallverticalbar{
+  color: black;
+  font-size:42px;
+}
+</style>
+
+
+    <head>
+        <meta charset="utf-8" />
+        <title>Calculus_III_Lesson06</title>
+        <style type="text/css">
+            input:focus {background-color: beige; border-style: solid;border-color: #0026ff;border-width: 2px}
+            input{background-color: beige;}
+        </style> 
+        <link rel="stylesheet" type="text/css" href="StyleSheet1.css">	
+   
+
+    <script type="text/javascript">
+
+    </script>
+    </head>
+  <body onload="">
+        
+    </body>
+</html>
+
+    <span id="SectionSpan" style="font-size:34px">Calculus III:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   
+        Lesson 6: Quadric Surfaces</span> <br>
+    <br>
+
+    <span style="font-size:24px">    
+      Objective: .
+    </span> 
+
+   <br><br>      
+   <a href="Calculus_II_Lesson31BRubric.pdf" target="Calculus_II_Lesson31BRubric"  style="margin-left:30px; display:none">
+        Grading Rubric for Lesson 01
+   </a> 
+
+   <br><br>      
+
+
+
+<br><br><br><br>
+<!--------Calculators and Formulas-------------->
+
+<a href="https://www.geogebra.org/graphing?lang=en" target="VideoPlottingPoints22" style="font-size:28px; color:blue">2D Graphing Calculator</a>  
+<br><br>
+<a href="https://www.geogebra.org/3d?lang=en" target="VideoPlottingPoints33" style="font-size:28px; color:blue" >3D Graphing Calculator</a>  
+
+<br><br>
+<a href="https://taxestimate7788.github.io/TaxEstimate7788/TrigonometryFormulas.html
+" target="TrigonometryFormulas" style="font-size:28px; color:blue" >Trigonometry Formulas</a>  
+<br><br>
+<a href="https://taxestimate7788.github.io/TaxEstimate7788/DerivativeFormulas.html
+" target="DerivativeFormulas" style="font-size:28px; color:blue" >Derivative Formulas</a>  
+<br><br>
+<a href="https://taxestimate7788.github.io/TaxEstimate7788/IntegrationFormulas.html
+" target="IntegrationFormulas" style="font-size:28px; color:blue" >IntegrationFormulas</a>  
+
+<br><br><br><br>
+
+
+
+
+
+
+<!--------Video Lecture-------------->
+<span style="font-size:32px; color:black; margin-left:10px;  margin-right:450px" >Video Lecture </span> 
+<br>
+
+<div id="VideoLecture" style="display: ;top: 50px;left: 50px;height: 700px;width: 1300px;overflow: scroll;background-color: #fff;border-style: solid;border-color: black;font-size:24px">
+<br><br>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+<br><br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+<br><br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+<br><br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br>
+</div>
+
+
+
+
+
+
+
+
+
+<!--------Lesson Notes-------------->
+<br><br><br><br>  
+<span style="font-size:32px; color:black; margin-left:1px;  margin-right:30px" >Lesson Notes </span> 
+
+<input type="button" value="Open" style="width:100px; height:40px;font-size:24px"   
+onclick="document.getElementById('lessonNotes').style.height = '1500px'" />
+
+<input type="button" value="Close" style="width:100px; height:40px;font-size:24px"   
+onclick="document.getElementById('lessonNotes').style.height = '600px'" />
+
+<br>
+
+<div id="lessonNotes"style="display: ;top: 50px;left: 50px;height: 6000px;width: 1500px;overflow: scroll;background-color: #fff;border-style: solid;border-color: black;font-size:24px; padding-left: 20px">
+<br>
+
+
+<h2>Ellipsoid </h2>
+Graph  <math><mfrac><mn>x²</mn><mn>4</mn></mfrac></math> +
+<math><mfrac><mn>y²</mn><mn>16</mn></mfrac></math> +
+<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 1
+<br><br>
+<img src = "Calculus_III_Lesson06Image1.png" alt = "Calculus_III_Lesson06Image1" />
+<!---google colab graph x^2/4+y^2/16+z^2/36=1; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;;graph z-axis--->
+
+
+
+
+<h2>Ellipsoid </h2>
+Graph  <math><mfrac><mn>x²</mn><mn>4</mn></mfrac></math> +
+<math><mfrac><mn>y²</mn><mn>16</mn></mfrac></math> +
+<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 1
+<br><br>
+<img src = "Calculus_III_Lesson06Image1b.png" alt = "Calculus_III_Lesson06Image1b" />
+<!---google colab graph x^2/49+y^2/16+z^2/25=1; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;;graph z-axis--->
+
+
+<h2>Ellipsoid </h2>
+Graph  <math><mfrac><mn>x²</mn><mn>49</mn></mfrac></math> +
+<math><mfrac><mn>y²</mn><mn>16</mn></mfrac></math> +
+<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 1
+<br><br>
+<img src = "Calculus_III_Lesson06Image1c.png" alt = "Calculus_III_Lesson06Image1c" />
+<!---google colab graph x^2/16+y^2/64+z^2/25=1; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;;graph z-axis--->
+
+
+
+<br><br><br><br><br><br>
+
+<h2>Hyperboloid of One Sheet </h2>
+Graph <math><mfrac><mn>x²</mn><mn>4</mn></mfrac></math> +
+<math><mfrac><mn>y²</mn><mn>16</mn></mfrac></math> -
+<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 1
+<br><br>
+<img src = "Calculus_III_Lesson06Image2.png" alt = "Calculus_III_Lesson06Image2" />
+
+<!---google colab graph x^2/4+y^2/16-z^2/36=1; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;;graph z-axis--->
+
+<br><br><br><br>
+Graph <math><mfrac><mn>x²</mn><mn>4</mn></mfrac></math> -
+<math><mfrac><mn>y²</mn><mn>16</mn></mfrac></math> +
+<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 1
+<br><br>
+<img src = "Calculus_III_Lesson06Image3.png" alt = "Calculus_III_Lesson06Image3" />
+
+<!---google colab graph x^2/4-y^2/16+z^2/36=1; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;;graph z-axis--->
+
+
+<br><br><br><br>
+Graph <math><mfrac><mn>x²</mn><mn>4</mn></mfrac></math> -
+<math><mfrac><mn>y²</mn><mn>16</mn></mfrac></math> +
+<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 1
+<br><br>
+<img src = "Calculus_III_Lesson06Image4.png" alt = "Calculus_III_Lesson06Image4" />
+
+<!---google colab graph -x^2/4+y^2/16+z^2/36=1; graph points (0,0,0); graph plane z=0;graph x-axis--->
+
+<br><br><br><br><br><br>
+
+<h2>Hyperboloid of Two Sheet </h2>
+Graph <math><mfrac><mn>x²</mn><mn>4</mn></mfrac></math> -
+<math><mfrac><mn>y²</mn><mn>16</mn></mfrac></math> -
+<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 1
+<br><br>
+<img src = "Calculus_III_Lesson06Image5.png" alt = "Calculus_III_Lesson06Image5" />
+
+<!---google colab graph x^2/4-y^2/16-z^2/36=1; graph points (0,0,0); graph plane z=0;graph z-axis--->
+
+
+<br><br><br><br>
+Graph 
+-<math><mfrac><mn>x²</mn><mn>4</mn></mfrac></math> -
+<math><mfrac><mn>y²</mn><mn>16</mn></mfrac></math> +
+<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 1
+<br><br>
+<img src = "Calculus_III_Lesson06Image6.png" alt = "Calculus_III_Lesson06Image6" />
+
+<!---google colab graph -x^2/4-y^2/16+z^2/36=1; graph points (0,0,0); graph plane z=0;graph z-axis--->
+
+
+
+<br><br><br><br>
+Graph 
+-<math><mfrac><mn>x²</mn><mn>4</mn></mfrac></math> +
+<math><mfrac><mn>y²</mn><mn>49</mn></mfrac></math> -
+<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 1
+<br><br>
+<img src = "Calculus_III_Lesson06Image7.png" alt = "Calculus_III_Lesson06Image7" />
+
+<!---google colab graph -x^2/4+y^2/49-z^2/36=1; graph points (0,0,0); graph plane z=0;graph y-axis--->
+
+
+
+<br><br><br><br><br><br>
+<h2>Elliptic Cone </h2>
+Graph 
+<math><mfrac><mn>x²</mn><mn>4</mn></mfrac></math> +
+<math><mfrac><mn>y²</mn><mn>49</mn></mfrac></math> -
+<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 0
+<br><br>
+<img src = "Calculus_III_Lesson06Image8.png" alt = "Calculus_III_Lesson06Image8" />
+
+<!---google colab graph x^2/4+y^2/49-z^2/36=0; graph points (0,0,0); graph plane z=0;graph z-axis--->
+
+
+<br><br><br><br>
+Graph 
+<math><mfrac><mn>x²</mn><mn>4</mn></mfrac></math>
+ -<math><mfrac><mn>y²</mn><mn>49</mn></mfrac></math> 
++<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 0
+<br><br>
+<img src = "Calculus_III_Lesson06Image9.png" alt = "Calculus_III_Lesson06Image9" />
+
+<!---google colab graph x^2/4-y^2/49+z^2/36=0; graph points (0,0,0); graph plane z=0;graph y-axis--->
+
+
+<br><br><br><br>
+Graph 
+-<math><mfrac><mn>x²</mn><mn>49</mn></mfrac></math>
+ +<math><mfrac><mn>y²</mn><mn>16</mn></mfrac></math> 
++<math><mfrac><mn>z²</mn><mn>36</mn></mfrac></math> = 0
+<br><br>
+<img src = "Calculus_III_Lesson06Image10.png" alt = "Calculus_III_Lesson06Image10" />
+
+<!---google colab graph -x^2/49+y^2/16+z^2/36=0; graph points (0,0,0); graph plane z=0;graph x-axis--->
+
+
+
+
+
+<br><br><br><br><br><br>
+<h2>Elliptic Paraboloid </h2>
+Graph 
+y = 
+<math><mfrac><mn>x²</mn><mn>25</mn></mfrac></math> 
++<math><mfrac><mn>z²</mn><mn>25</mn></mfrac></math> 
+<br><br>
+<img src = "Calculus_III_Lesson06Image11.png" alt = "Calculus_III_Lesson06Image11" />
+
+<!---google colab graph y = x^2/25 + z^2/25; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+
+<br><br><br><br>
+
+Graph 
+z = x² + y² 
+<br><br>
+<img src = "Calculus_III_Lesson06Image11b.png" alt = "Calculus_III_Lesson06Image11b" />
+
+<!---google colab graph z = x^2 + y^2; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+
+
+
+<br><br><br><br>
+
+Graph 
+x = x = <math><mfrac><mn>y²</mn><mn>16</mn></mfrac></math> + 
+<math><mfrac><mn>z²</mn><mn>16</mn></mfrac></math>
+
+<br><br>
+<img src = "Calculus_III_Lesson06Image11c.png" alt = "Calculus_III_Lesson06Image11c" />
+
+<!---google colab graph z = x^2 + y^2; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+
+
+
+
+
+<br><br><br><br><br><br>
+<h2>Cylinders </h2>
+Graph 
+ <math><mfrac><mn>x²</mn><mn>25</mn></mfrac></math> 
++<math><mfrac><mn>y²</mn><mn>25</mn></mfrac></math> 
+=  1
+<br><br>
+<img src = "Calculus_III_Lesson06Image12.png" alt = "Calculus_III_Lesson06Image12" />
+
+<!---google colab graph x^2/25 + y^2/25 = 1; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+
+<br><br><br><br>
+Graph 
+ <math><mfrac><mn>y²</mn><mn>25</mn></mfrac></math> 
++<math><mfrac><mn>z²</mn><mn>25</mn></mfrac></math> 
+=  1
+<br><br>
+<img src = "Calculus_III_Lesson06Image13.png" alt = "Calculus_III_Lesson06Image13" />
+
+<!---google colab graph x^2/25 + y^2/25 = 1; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+
+<br><br><br><br>
+Graph 
+ <math><mfrac><mn>x²</mn><mn>25</mn></mfrac></math> 
++<math><mfrac><mn>z²</mn><mn>25</mn></mfrac></math> 
+=  1
+<br><br>
+<img src = "Calculus_III_Lesson06Image14.png" alt = "Calculus_III_Lesson06Image14" />
+
+<!---google colab graph x^2/25 + y^2/25 = 1; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+
+<br><br><br><br><br><br>
+
+<h2>Parabolas (Rain Gutters) </h2>
+
+Graph z = y²
+<br><br>
+<img src = "Calculus_III_Lesson06Image15.png" alt = "Calculus_III_Lesson06Image15" />
+
+<!---google colab graph z = y^2; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+
+
+<br><br><br><br>
+Graph z = x²
+<br><br>
+<img src = "Calculus_III_Lesson06Image16.png" alt = "Calculus_III_Lesson06Image16" />
+
+<!---google colab graph z = x^2; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+
+
+<br><br><br><br>
+Graph y = x²
+<br><br>
+<img src = "Calculus_III_Lesson06Image17.png" alt = "Calculus_III_Lesson06Image17" />
+
+<!---google colab graph y = x^2; graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+
+
+<br><br><br><br><br><br>
+
+<h2>Sine Waves </h2>
+
+Graph z = sin(x)
+<br><br>
+<img src = "Calculus_III_Lesson06Image18.png" alt = "Calculus_III_Lesson06Image18" />
+
+<!---google colab graph z = sin(x); graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+<br><br><br><br>
+
+Graph z = sin(y)
+<br><br>
+<img src = "Calculus_III_Lesson06Image19.png" alt = "Calculus_III_Lesson06Image19" />
+
+<!---google colab graph z = sin(y); graph point (0,0,0); graph plane z=0;graph x-axis;graph y-axis;graph z-axis--->
+
+
+
+<h2></h2> 
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+
+
+
+<h2></h2> 
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+
+
+
+<h2></h2> 
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+
+
+
+
+
+   <br><br><br><br><br><br><br><br><br><br><br><br>
+</div>
+
+
+<br><br><br><br>
+<div
+
+
+
+
+
+
+
+<!--------Homework Problems-------------->
+
+<span style="font-size:34px"> Homework Problems </span>   <br>
+      
+<div id="HomeworkProblems"style="top: 50px;left: 50px;height: 6000px;width: 1500px;overflow: scroll; background-color: #fff;border-style: solid;border-color: black;font-size:24px">
+<br><br>
+
+Homework Problems
+
+
+
+
+<img src="Calculus_II_Lesson_32.png" alt="Calculus_II_Lesson_32"/><br>
+
+<br><br><br><br>  <br><br><br><br>  <br><br><br><br>  <br><br><br><br>  <br><br><br><br>  
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
