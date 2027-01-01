@@ -144,13 +144,22 @@ onclick="document.getElementById('lessonNotes').style.height = '600px'" />
 <br>
 
 
-<h2>Cross Product fo Two Space Vectors in Space </h2>
+<h1>Cross Product fo Two Space Vectors in Space </h1>
 <br><br>
+
+
+<h2>Definition of Cross Product fo Two Space Vectors in Space </h2>
+
 Let <b>u</b> = ⟨u₁, u₂, u₃⟩ and <b>v</b> = ⟨v₁, v₂, v₃⟩
 <br><br>
 <b>u</b>×<b>v</b> is defined as follows:
 <br><br>
-<div style="display: flex; align-items: flex-start; gap: 20px;"><p><b>u</b>×<b>v</b> =</p><table style="border-left: 3px solid #333; border-right: 3px solid #333; border-collapse: collapse;"><tr><td> <b>i</b>&nbsp;</td><td> <b>j&nbsp;</b> </td><td> <b>k</b>&nbsp; </td></tr><tr><td>u₁&nbsp;</td><td> u₂&nbsp; </td><td> u₃&nbsp; </td></tr><tr><td> v₁&nbsp; </td><td>  v₂&nbsp; </td><td> v₃&nbsp; </td></tr></table>
+<div style="display: flex; align-items: flex-start; gap: 20px;">
+<p><b>u</b>×<b>v</b> =</p>
+<table style="border-left: 3px solid #333; border-right: 3px solid #333; border-collapse: collapse;">
+<tr><td> <b>i</b>&nbsp;</td><td> <b>j&nbsp;</b> </td><td> <b>k</b>&nbsp; </td></tr>
+<tr><td>u₁&nbsp;</td><td> u₂&nbsp; </td><td> u₃&nbsp; </td></tr>
+<tr><td> v₁&nbsp; </td><td>  v₂&nbsp; </td><td> v₃&nbsp; </td></tr></table>
 </div>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;=
@@ -160,9 +169,11 @@ and
 <br><br>
 ||<b>u</b>×<b>v</b>|| = √<span style="text-decoration:overline">(u₂v₃ - u₃v₂)² - (u₁v₃ - u₃v₁)² + (u₁v₂ - u₂v₁)²</span>
 
+
+
+
 <br><br><br><br>
-Example:
-<br><br>
+<h3>Example 1 </h3>
 Let <b>u</b> = ⟨1, 2, 3⟩ and <b>v</b> = ⟨5, 7, 9⟩
 <br><br>
 <b>u</b>×<b>v</b> = 
@@ -174,7 +185,18 @@ Let <b>u</b> = ⟨1, 2, 3⟩ and <b>v</b> = ⟨5, 7, 9⟩
 <br><br><br>
 ||<b>u</b>×<b>v</b>|| =√<span style="text-decoration:overline">(-3)² + (6)² + (-3)²</span> = √<span style="text-decoration:overline">54</span>
 
-<br><br><br><br>
+<br><br>
+<img src = "Calculus_III_Lesson04Image4.png" alt = "Calculus_III_Lesson04Image4" />
+<!----
+google colab graph vectors ⟨1, 2, 3⟩, ⟨5, 7, 9⟩, ⟨-3, 6, -3⟩;
+plot (0,0,0); graph x-axis,y-axis,z-axis; ax.view_init(elev=20, azim=30)
+--->
+
+
+
+
+
+<br><br><br><br><br><br>
 Claim: <b>u</b>×<b>v</b> is  orthogonal to <b>u</b> and <b>u</b>×<b>v</b> is  orthogonal to <b>v</b>.
 <br><br>
 Proof:
@@ -193,8 +215,7 @@ Similarly, <br>
 (<b>u</b>×<b>v</b>)∙<b>v</b> = ⟨u₂v₃ - u₃v₂, - u₁v₃ + u₃v₁, u₁v₂ - u₂v₁⟩.⟨v₁, v₂, v₃⟩ = 0
 <br><br><br><br>
 
-Example:
-<br><br>
+<h3>Example 2 </h3>
 Let <b>u</b> = ⟨1, 2, 3⟩ and <b>v</b> = ⟨5, 7, 9⟩
 <br><br>
 Let <b>u</b> = ⟨1, 2, 3⟩ and <b>v</b> = ⟨5, 7, 9⟩
@@ -203,12 +224,54 @@ Let <b>u</b> = ⟨1, 2, 3⟩ and <b>v</b> = ⟨5, 7, 9⟩
 <br><br>
 (<b>u</b>×<b>v</b>)∙<b>u</b> = ⟨-3, 6. -3⟩⟨1, 2, 3⟩ = -3 + 12 - 9 = 0
 <br><br>
-(<b>u</b>×<b>v</b>)∙<b>u</b> = ⟨-3, 6. -3⟩⟨5, 7, 9⟩ = -15 + 42 - 27 = 0
+(<b>u</b>×<b>v</b>)∙<b>u</b> = ⟨-3, 6, -3⟩⟨5, 7, 9⟩ = -15 + 42 - 27 = 0
 <br><br>
 Therefore, <b>u</b>×<b>v</b> and <b>u</b> are orthogonal;
 and <b>u</b>×<b>v</b> and <b>v</b> are orthogonal.
 
+<br><br>
+<img src = "Calculus_III_Lesson04Image4.png" alt = "Calculus_III_Lesson04Image4" />
+<!----
+google colab graph vectors ⟨1, 2, 3⟩, ⟨5, 7, 9⟩, ⟨-3, 6, -3⟩;
+plot (0,0,0); graph x-axis,y-axis,z-axis; ax.view_init(elev=20, azim=30)
+--->
+
+
+
+
 <br><br><br><br>
+<h3>Example 3 </h3>
+Let <b>u</b> = ⟨-1, -4, 6⟩ and <b>v</b> = ⟨7, 8, 9⟩
+<br><br>
+<b>u</b>×<b>v</b> = [(-4)∙9 - 6∙8)]<b>i</b> - [(-1)∙9 - 6∙7]<b>j</b> + [(-1)∙8 - (-4)∙7)]<b>k</b> 
+= -84<b>i</b> + 51<b>j</b> + 20<b>k</b>
+<br><br>
+(<b>u</b>×<b>v</b>)∙<b>u</b> = ⟨-84, 51, 20⟩⟨-1, -4, 6⟩ = (-84)(-1) + (51)(-4) + (20)(6) = 0
+<br><br>
+(<b>u</b>×<b>v</b>)∙<b>u</b> = ⟨-84, 51, 20⟩⟨7, 8, 9⟩ = (-84)(7) + (51)(8) + (20)(9) = 0
+
+<br><br>
+Therefore, <b>u</b>×<b>v</b> and <b>u</b> are orthogonal;
+and <b>u</b>×<b>v</b> and <b>v</b> are orthogonal.
+<br><br>
+<img src = "Calculus_III_Lesson04Image5.png" alt = "Calculus_III_Lesson05Image5" />
+<!----
+google colab graph vectors ⟨-1, -4, 6, ⟨7, 8, 9⟩, ⟨-84, 51, 20⟩;
+plot (0,0,0); graph x-axis,y-axis,z-axis; ax.view_init(elev=20, azim=30)
+--->
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br><br><br>
+
 <h2>Area of Parallelogram and Cross Product </h2>
 
 <img src = "Calculus_III_Lesson04Image1.png" alt = "Calculus_III_Lesson04Image1" />
@@ -259,7 +322,7 @@ Hence,<br>
 
 <br><br>
 <br><br>
-Example:
+<h3>Example 4 </h3>
 <br><br>
 Let <b>u</b> = ⟨1, 2, 3⟩ and <b>v</b> = ⟨5, 7, 9⟩.
 <br><br>
@@ -285,7 +348,7 @@ Area of parallelogram = ||<b>u</b>×<b>v</b>|| = √<span style="text-decoration
 
 <br><br>
 <br><br>
-Example:
+<h3>Example 5 </h3>
 <br><br>
 Let <b>u</b> = ⟨1, 2, 3⟩ and <b>v</b> = ⟨5, 7, 9⟩.
 <br><br>

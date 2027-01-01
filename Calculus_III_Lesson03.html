@@ -146,13 +146,18 @@ onclick="document.getElementById('lessonNotes').style.height = '600px'" />
 
 <h1>The Dot Product of Two Vectors</h1>
 
-Let<b>u</b> = ⟨u₁, u₂⟩  and <b>v</b> = ⟨v₁, v₂⟩<br><br>
+<h2>Definition of Dot Product of Two Vectors</h2>
+Let <b>u</b> = ⟨u₁, u₂⟩  and <b>v</b> = ⟨v₁, v₂⟩<br><br>
 The dot product of <b>u</b> and <b>v</b> is u₁∙v₁ + u₂∙v₂.<br><br>
 <br><br>
 Let <b>u</b> = ⟨u₁, u₂, u₃⟩  and <b>v</b> = ⟨v₁, v₂, v₃⟩<br><br>
 The dot product of <b>u</b> and <b>v</b> is u₁∙v₁ + u₂∙v₂ + u₃∙v₃<br><br>
 Note: Dot product of two vectors is a scalar quantity.
+
+
 <br><br><br><br>
+<h3>Example 1</h3>
+
 Let <b>u</b> = ⟨2, 3⟩  and <b>v</b> = ⟨4, 5⟩<br><br>
 The dot product of <b>u</b> and <b>v</b> is 2∙4 + 3∙5 = 23.<br><br>
 <br><br>
@@ -176,8 +181,8 @@ Let <b>v</b> = ⟨v₁, v₂, v₃⟩<br><br>
 <br><br>
 |<b>v</b>∙<b>v</b> = ⟨v₁, v₂, v₃⟩∙⟨v₁, v₂, v₃⟩ = (v₁)² + (v₂)² + (v₃ )² = <b>||v||</b>²<br><br>
 
-<br><br>
 
+<br><br><br><br><br>
 
 <h2>Angle Between Two Vectors </h2> 
 
@@ -206,6 +211,7 @@ From Law of the cosines: ||<b>v</b> - <b>u</b>||² = ||<b>u</b>||² + ||<b>v</b>
 
 
 <br><br><br>
+<h3>Example 2</h3>
 
 Let <b>v</b> = ⟨1, 2, 3⟩ and <b>u</b> = ⟨4, 6, 9⟩
 <br><br>
@@ -222,26 +228,113 @@ cosθ = <b>u</b>∙<b>v</b>/(||<b>u</b>||∙||<b>v</b>||) = 43/√<span style="t
 <br><br>
 θ = cos⁻¹(0.9965030155175412)= 0.083654342807899 radian = 4.79304078°
 
+
+<br><br>
+<img src = "Calculus_III_Lesson03Image6.png" alt = "Calculus_III_Lesson03Image6" />
+<br><br>
+<!----
+google colab graph vectors ⟨1, 2, 3⟩, ⟨4, 6, 9⟩;
+plot (0,0,0); graph x-axis,y-axis,z-axis; ax.view_init(elev=20, azim=30)
+---->
+
+
+
+
 <br><br><br>
+<h3>Example 3</h3>
+
+Let <b>v</b> = ⟨-2,  5,  -6⟩ and <b>u</b> = ⟨3,  7 , 12⟩
+<br><br>
+Then <b>u</b>∙<b>v</b> = (-2)(3) + (5)(7) + (-6)(12) = -43
+<br><br>
+||<b>u</b>||= √<span style="text-decoration:overline">(-2)² + (5)² + (-6)²</span>
+= √<span style="text-decoration:overline">65</span>
+<br><br>
+||<b>v</b>||= √<span style="text-decoration:overline">(3)² + (7)² + (12)²</span>
+= √<span style="text-decoration:overline">202</span>
+<br><br>
+cosθ = <b>u</b>∙<b>v</b>/(||<b>u</b>||∙||<b>v</b>||) = -43/√<span style="text-decoration:overline">65</span>√<span style="text-decoration:overline">202</span> = 
+-0.3753
+<br><br>
+θ = cos⁻¹(-0.3753)= 1.955 radians = 112.04°
+
+
+<br><br>
+<img src = "Calculus_III_Lesson03Image7.png" alt = "Calculus_III_Lesson03Image7" />
+<br><br>
+<!----
+google colab graph vectors ⟨-2, 5, -6⟩, ⟨3, 7 ,12⟩; plot (0,0,0); graph x-axis,y-axis,z-axis; ax.view_init(elev=20, azim=30)
+---->
+
+
+
+
+
+
+
+<br><br><br><br><br>
 
 <h2>Definition of Orthogonal </h2> 
 
 <b>u</b> and <b>v</b> are orthogonal (perpendicular) if <b>u</b>∙<b>v</b> = 0.
 <br><br>
+
+<h3>Example 4</h3>
+
 Let <b>u</b> = ⟨1, 2, 3⟩ and <b>v</b> = ⟨4, 7, 9⟩
 <br><br> 
 <b>u</b>∙<b>v</b> = ⟨1, 2, 3⟩∙⟨4, 7, 9⟩ = 4 + 14 + 27 = 45
 <br><br>
 Hence, <b>u</b> and <b>v</b> are not orthogonal.
+<br><br>
+<img src = "Calculus_III_Lesson03Image8.png" alt = "Calculus_III_Lesson03Image8" />
+<br><br>
+
+<!----
+google colab graph vectors ⟨1, 2, 3⟩∙⟨4, 7, 9⟩ ; plot (0,0,0); graph x-axis,y-axis,z-axis; ax.view_init(elev=20, azim=30)
+---->
+
+
+
 <br><br><br>
+<h3>Example 5</h3>
+
 Let <b>i</b> = ⟨1, 0, 0⟩ and <b>j</b> = ⟨0, 1, 0⟩
 <br><br> 
 <b>i</b>∙<b>i</b> = ⟨1, 0, 0⟩∙⟨0, 1, 0⟩ = 0 + 0 + 0 = 0
 <br><br>
 Hence, <b>i</b> and <b>j</b> are orthogonal.
+<br><br>
+<img src = "Calculus_III_Lesson03Image9.png" alt = "Calculus_III_Lesson03Image9" />
+<br><br>
+
+<!----
+google colab graph vectors ⟨1, 0, 0⟩, ⟨0, 1, 0⟩ ; plot (0,0,0); graph x-axis,y-axis,z-axis; ax.view_init(elev=20, azim=30)
+---->
+
 
 
 <br><br><br>
+<h3>Example 6</h3>
+
+Let <b>i</b> = ⟨-1, -4, 2⟩ and <b>j</b> = ⟨2, 5, 11⟩         -2 + -20  + 22 
+<br><br> 
+<b>i</b>∙<b>i</b> = ⟨-1, -4, 2⟩∙⟨2, 5, 11⟩ = -2 - 20 + 22 = 0
+<br><br>
+Hence, <b>i</b> and <b>j</b> are orthogonal.
+<br><br>
+<img src = "Calculus_III_Lesson03Image10.png" alt = "Calculus_III_Lesson03Image10" />
+<br><br>
+<!----
+google colab graph vectors ⟨-1, -4, 2⟩, ⟨2, 5, 11⟩ ; plot (0,0,0); graph x-axis,y-axis,z-axis; ax.view_init(elev=20, azim=30)
+---->
+
+
+
+
+
+
+<br><br><br><br><br><br>
 <h2>Vector Addition and Subtraction (Graphical Method)</h2> 
 Triangle Law:<br>
 Slide the tail of <b>v</b> next to the head of <b>u</b> without changing length or angle.<br>
@@ -262,7 +355,10 @@ Slide the tail of <b>v</b> next to the tail of <b>u</b> without changing length 
 <img src = "Calculus_III_Lesson03Image2.png" alt = "Calculus_III_Lesson03Image2" />
 
 
-<br><br><br>
+
+
+
+<br><br><br><br><br><br>
 <h2>Projection and Vector Components</h2>
 <img src = "Calculus_III_Lesson03Image3.png" alt = "Calculus_III_Lesson03Image3" />
 <br><br>
@@ -292,36 +388,90 @@ Note: <b>w₂</b> and <b>v</b> are orthogonal.  Hence, <b>w₂</b>∙<b>v</b> = 
 <i>k</i> = <b>u</b>∙<b>v</b>/||<b>v</b>||²  &nbsp;&nbsp;&nbsp;Note: <b>v</b>∙<b>v</b> = ||<b>v</b>||²
 <br><br>
 Therefore, <b>w₁</b> = <i>k</i>∙<b>v</b> = (<b>u</b>∙<b>v</b>/||<b>v</b>||²)<b>v</b>.
+
+
+
 <br><br><br><br>
-Example:<br><br>
+<h3>Example 7</h3>
 Let <b>u</b> = ⟨3, 4⟩ and <b>v</b> = ⟨1, 7⟩
 <br> <br>
 <b>u</b>∙<b>v</b> = 3 + 28 = 31
 <br><br>
-||<b>v</b>||² = √<span style="text-decoration:overline">1² + 7²</span> =
-√<span style="text-decoration:overline">50</span>
+||<b>v</b>||² = 1² + 7² = 50
 <br><br>
 <b>w₁</b> = projection of <b>u</b> onto <b>v</b> = proj<sub><b>v</b></sub><b>u</b>
-= (<b>u</b>∙<b>v</b>/||<b>v</b>||²)<b>v</b> = (31/√<span style="text-decoration:overline">50</span>)⟨1, 7⟩
-=<span style="font-size:42px">⟨</span>
-31/√<span style="text-decoration:overline">50</span>,  
-217/√<span style="text-decoration:overline">50</span>
-<span style="font-size:42px">⟩</span>
+= (<b>u</b>∙<b>v</b>/||<b>v</b>||²)<b>v</b> = (31/50)⟨1, 7⟩ = ⟨31/50, 217/50⟩
 
 <br><br>
-<b>w₂</b> = <b>u</b> - <b>w₁</b> = ⟨3, 4⟩ - 
+<b>w₂</b> = <b>u</b> - <b>w₁</b> = ⟨3, 4⟩ - ⟨31/50, 217/50⟩ = ⟨119/50, -17/50⟩
+
+<br><br>
+<img src = "Calculus_III_Lesson03Image11.png" alt = "Calculus_III_Lesson03Image11" />
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<h3>Example 8</h3>
+
+Let <b>u</b> = ⟨1, 2, 3⟩ and <b>v</b> = ⟨3, -2, 7⟩
+<br> <br>
+<b>u</b>∙<b>v</b> = (1)(3) + (2)(-2) + (3)(7) = 20
+<br><br>
+||<b>v</b>||² = (3)² + (-2)² + (7)² = 62
+
+<br><br>
+<b>w₁</b> = projection of <b>u</b> onto <b>v</b> = proj<sub><b>v</b></sub><b>u</b>
+= (<b>u</b>∙<b>v</b>/||<b>v</b>||²)<b>v</b> = (20/62)∙⟨3, -2, 7⟩ = 
 <span style="font-size:42px">⟨</span>
-31/√<span style="text-decoration:overline">50</span>,  
-217/√<span style="text-decoration:overline">50</span>
-<span style="font-size:42px">⟩</span>
-= <span style="font-size:42px">⟨</span>
-3 - 31/√<span style="text-decoration:overline">50</span>,  
-4 - 217/√<span style="text-decoration:overline">50</span>
+30/31, -20/31, 70/31
 <span style="font-size:42px">⟩</span>
 
 <br><br>
+<img src = "Calculus_III_Lesson03Image4.png" alt = "Calculus_III_Lesson03Image4" />
+
+<!-----
+√<span style="text-decoration:overline"></span> =
+√<span style="text-decoration:overline">50</span>
+find projection of vector u⟨1, 2, 3⟩ onto vector v⟨3, -2, 7⟩
+google colab graph vectors u(1,2,3) and v(3,-2,7); draw projection of u onto v;plot (0,0,0); graph x-axis,y-axis,z-axis
+------>
+
+
+
+
+
+
+
+
+<br><br><br><br>
+<h3>Example 9</h3>
+Let <b>u</b> = ⟨-1, 6, 9⟩ and <b>v</b> = ⟨1, -2, 4⟩
+<br> <br>
+<b>u</b>∙<b>v</b> = (-1)(1) + (6)(-2) + (9)(4) = 23
+<br><br>
+||<b>v</b>||² = (1)² + (-2)² + (4)² = 21
 
 <br><br>
+<b>w₁</b> = projection of <b>u</b> onto <b>v</b> = proj<sub><b>v</b></sub><b>u</b>
+= (<b>u</b>∙<b>v</b>/||<b>v</b>||²)<b>v</b> 
+= (23/21)∙⟨1, -2, 4⟩ = 
+<span style="font-size:42px">⟨</span>
+23/21, -46/21, 92/21
+<span style="font-size:42px">⟩</span>
+
+
+<img src = "Calculus_III_Lesson03Image5.png" alt = "Calculus_III_Lesson03Image5" />
+<!-----
+
+google colab graph vectors u(-1,6,9) and v(1,-2,4); draw projection of u onto v;plot (0,0,0); graph x-axis,y-axis,z-axis
+------>
+
+
 
 <br><br>
 
